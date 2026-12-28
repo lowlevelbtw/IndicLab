@@ -2,6 +2,8 @@ name: IndicLab candidate engineering CI
 
 on:
   push:
+    branches-ignore:
+      - evidence/original-unicode18-runtime
   pull_request:
   workflow_dispatch:
 
