@@ -1,0 +1,896 @@
+{
+  "reportVersion": 1,
+  "kind": "harfbuzz-diagnostic",
+  "toolVersion": "0.1.0-alpha.8",
+  "profile": "hi-Deva",
+  "corpusDigest": "3205e8481bf7c0f3c206818a315e472d24b6dd4389b050491809cf3ad01b0f3e",
+  "status": "observation",
+  "engineVersion": "10.2.0",
+  "versionProvenance": "explicit-executable-self-report",
+  "executableSha256": "db8edad9117a6584f0bf4b6fd216c2ef2057e52ed805cc768ebebbf4336ba813",
+  "font": {
+    "file": "NotoSerifDevanagari-Regular.ttf",
+    "family": "IndicLab Serif Devanagari",
+    "version": "2.001",
+    "devanagariMainBlockCmapCount": 128,
+    "sha256": "662c3cd6e17dd0561f53fe28ce6c32d7d64e650119f4bb0428fc50206bbc46fe"
+  },
+  "settings": {
+    "direction": "ltr",
+    "script": "deva",
+    "language": "hi",
+    "clusterLevel": 0,
+    "clusterUnit": "utf8-byte-offset",
+    "fontSize": "upem",
+    "featureSettings": "HarfBuzz font defaults; no overrides",
+    "outputFormat": "json",
+    "glyphNames": false,
+    "singleParagraph": true
+  },
+  "platform": "linux",
+  "architecture": "x64",
+  "nodeVersion": "v24.24.0",
+  "selectedCases": 17,
+  "observations": [
+    {
+      "id": "FNT-001",
+      "category": "fallback",
+      "caseDigest": "ff01217344978d7f466a87ec87581f1748b90a3d97e0eee789386e8410818718",
+      "scalars": [
+        "0048",
+        "0069",
+        "006E",
+        "0064",
+        "0069",
+        "0020",
+        "0939",
+        "093F",
+        "0902",
+        "0926",
+        "0940"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 0,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 596,
+          "ay": 0
+        },
+        {
+          "glyph": 0,
+          "cluster": 1,
+          "dx": 0,
+          "dy": 0,
+          "ax": 596,
+          "ay": 0
+        },
+        {
+          "glyph": 0,
+          "cluster": 2,
+          "dx": 0,
+          "dy": 0,
+          "ax": 596,
+          "ay": 0
+        },
+        {
+          "glyph": 0,
+          "cluster": 3,
+          "dx": 0,
+          "dy": 0,
+          "ax": 596,
+          "ay": 0
+        },
+        {
+          "glyph": 0,
+          "cluster": 4,
+          "dx": 0,
+          "dy": 0,
+          "ax": 596,
+          "ay": 0
+        },
+        {
+          "glyph": 3,
+          "cluster": 5,
+          "dx": 0,
+          "dy": 0,
+          "ax": 260,
+          "ay": 0
+        },
+        {
+          "glyph": 613,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        },
+        {
+          "glyph": 88,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 471,
+          "ay": 0
+        },
+        {
+          "glyph": 838,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        },
+        {
+          "glyph": 73,
+          "cluster": 15,
+          "dx": 0,
+          "dy": 0,
+          "ax": 464,
+          "ay": 0
+        },
+        {
+          "glyph": 32,
+          "cluster": 15,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "FNT-002",
+      "category": "fallback",
+      "caseDigest": "9bbd5ec628ed827d7d366aa485ea8e4d729b9b3fba937df0dc236999244cbff1",
+      "scalars": [
+        "0915",
+        "093C"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 212,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 711,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "FNT-003",
+      "category": "fallback",
+      "caseDigest": "01c5cde3b0319e9da01c83998bb7b66891e1d5246b7a7de7178bcd5f64179c8f",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "093F"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 604,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        },
+        {
+          "glyph": 90,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 695,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "FNT-004",
+      "category": "fallback",
+      "caseDigest": "72f92cc1209bfbf7b7470f42216a431364a755a8738b2210e990080f3fe6c2c2",
+      "scalars": [
+        "20B9",
+        "0967",
+        "0968",
+        "0969"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 718,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 559,
+          "ay": 0
+        },
+        {
+          "glyph": 115,
+          "cluster": 3,
+          "dx": 0,
+          "dy": 0,
+          "ax": 423,
+          "ay": 0
+        },
+        {
+          "glyph": 116,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 439,
+          "ay": 0
+        },
+        {
+          "glyph": 117,
+          "cluster": 9,
+          "dx": 0,
+          "dy": 0,
+          "ax": 457,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "FNT-005",
+      "category": "fallback",
+      "caseDigest": "b09e5038d3ef172823e3bdb47c5ee762ad4c5744ff9cd2d822f93d2809455dd6",
+      "scalars": [
+        "1F469",
+        "200D",
+        "1F4BB",
+        "0020",
+        "092E",
+        "0947",
+        "0932"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 0,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 596,
+          "ay": 0
+        },
+        {
+          "glyph": 3,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        },
+        {
+          "glyph": 0,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 596,
+          "ay": 0
+        },
+        {
+          "glyph": 3,
+          "cluster": 11,
+          "dx": 0,
+          "dy": 0,
+          "ax": 260,
+          "ay": 0
+        },
+        {
+          "glyph": 80,
+          "cluster": 12,
+          "dx": 0,
+          "dy": 0,
+          "ax": 556,
+          "ay": 0
+        },
+        {
+          "glyph": 39,
+          "cluster": 12,
+          "dx": -85,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        },
+        {
+          "glyph": 83,
+          "cluster": 18,
+          "dx": 0,
+          "dy": 0,
+          "ax": 655,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "FNT-006",
+      "category": "fallback",
+      "caseDigest": "3d7538ba7bc50f43bb1db28d4e9acefb394590cfd15ad7058dfd53deb8812f36",
+      "scalars": [
+        "0958",
+        "0940",
+        "0020",
+        "0915",
+        "093C",
+        "0940"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 212,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 711,
+          "ay": 0
+        },
+        {
+          "glyph": 673,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        },
+        {
+          "glyph": 3,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 260,
+          "ay": 0
+        },
+        {
+          "glyph": 212,
+          "cluster": 7,
+          "dx": 0,
+          "dy": 0,
+          "ax": 711,
+          "ay": 0
+        },
+        {
+          "glyph": 673,
+          "cluster": 7,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "FNT-007",
+      "category": "fallback",
+      "caseDigest": "0dfdeecb6a96989568a90d8fd78978aa48932db85f4d2a34be68c74a06cbcd43",
+      "scalars": [
+        "25CC",
+        "093F",
+        "0020",
+        "0905",
+        "0940"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 31,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        },
+        {
+          "glyph": 717,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 596,
+          "ay": 0
+        },
+        {
+          "glyph": 3,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 260,
+          "ay": 0
+        },
+        {
+          "glyph": 5,
+          "cluster": 7,
+          "dx": 0,
+          "dy": 0,
+          "ax": 686,
+          "ay": 0
+        },
+        {
+          "glyph": 32,
+          "cluster": 7,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "FNT-008",
+      "category": "fallback",
+      "caseDigest": "1393835ed549d0cdd4af9ef06565710e96b7b832159081e5a31139d4425fca12",
+      "scalars": [
+        "20B9",
+        "0031",
+        "0032",
+        "002E",
+        "0035",
+        "0030",
+        "0020",
+        "0967",
+        "0968",
+        "002E",
+        "096B",
+        "0966"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 718,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 559,
+          "ay": 0
+        },
+        {
+          "glyph": 733,
+          "cluster": 3,
+          "dx": 0,
+          "dy": 0,
+          "ax": 559,
+          "ay": 0
+        },
+        {
+          "glyph": 734,
+          "cluster": 4,
+          "dx": 0,
+          "dy": 0,
+          "ax": 559,
+          "ay": 0
+        },
+        {
+          "glyph": 730,
+          "cluster": 5,
+          "dx": 0,
+          "dy": 0,
+          "ax": 250,
+          "ay": 0
+        },
+        {
+          "glyph": 737,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 559,
+          "ay": 0
+        },
+        {
+          "glyph": 732,
+          "cluster": 7,
+          "dx": 0,
+          "dy": 0,
+          "ax": 559,
+          "ay": 0
+        },
+        {
+          "glyph": 3,
+          "cluster": 8,
+          "dx": 0,
+          "dy": 0,
+          "ax": 260,
+          "ay": 0
+        },
+        {
+          "glyph": 115,
+          "cluster": 9,
+          "dx": 0,
+          "dy": 0,
+          "ax": 423,
+          "ay": 0
+        },
+        {
+          "glyph": 116,
+          "cluster": 12,
+          "dx": 0,
+          "dy": 0,
+          "ax": 459,
+          "ay": 0
+        },
+        {
+          "glyph": 730,
+          "cluster": 15,
+          "dx": 0,
+          "dy": 0,
+          "ax": 250,
+          "ay": 0
+        },
+        {
+          "glyph": 119,
+          "cluster": 16,
+          "dx": 0,
+          "dy": 0,
+          "ax": 513,
+          "ay": 0
+        },
+        {
+          "glyph": 114,
+          "cluster": 19,
+          "dx": 0,
+          "dy": 0,
+          "ax": 461,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-001",
+      "category": "shaping",
+      "caseDigest": "fd6d7be2e3646f1c976de90b5afaa1f8eb41484fd25d314e5d2b604812907900",
+      "scalars": [
+        "0915",
+        "093F"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 601,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        },
+        {
+          "glyph": 55,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 711,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-002",
+      "category": "shaping",
+      "caseDigest": "1f7ae01af9368988aff603c257472efb6f1b412b9c1ad63821281d0a414cf0d7",
+      "scalars": [
+        "0930",
+        "094D",
+        "0915"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 55,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 711,
+          "ay": 0
+        },
+        {
+          "glyph": 249,
+          "cluster": 0,
+          "dx": -210,
+          "dy": 1,
+          "ax": 0,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-003",
+      "category": "shaping",
+      "caseDigest": "dbc1048f119f4bddd4ff7dd4fcb72531699043d2fe3d9df209160ee91afe795d",
+      "scalars": [
+        "0936",
+        "094D",
+        "0930",
+        "0943"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 355,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 639,
+          "ay": 0
+        },
+        {
+          "glyph": 35,
+          "cluster": 0,
+          "dx": -5,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-004",
+      "category": "shaping",
+      "caseDigest": "9ff22fdd07f92bb0405a63d2a17c04064053cd5e53ea47a1578c1844c15ce1b4",
+      "scalars": [
+        "091F",
+        "094D",
+        "0935",
+        "093F"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 66,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 463,
+          "ay": 0
+        },
+        {
+          "glyph": 104,
+          "cluster": 0,
+          "dx": -123,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        },
+        {
+          "glyph": 601,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        },
+        {
+          "glyph": 84,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 503,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-005",
+      "category": "shaping",
+      "caseDigest": "dfd3cb68eb85e296978696c75dbb8a3ef64248b373a0f9193a208be2b48f8f98",
+      "scalars": [
+        "0915",
+        "0901"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 55,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 711,
+          "ay": 0
+        },
+        {
+          "glyph": 102,
+          "cluster": 0,
+          "dx": -293,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-006",
+      "category": "shaping",
+      "caseDigest": "c21144e574886a6bbb6120e7395a0a148cf9782ab6946b27b116a6d23f83dbc1",
+      "scalars": [
+        "0930",
+        "094D",
+        "0915",
+        "094D",
+        "0930",
+        "0940"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 326,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 711,
+          "ay": 0
+        },
+        {
+          "glyph": 685,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 246,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-007",
+      "category": "shaping",
+      "caseDigest": "a646459bc308f59beef7d669ad7fc7cb81d45371b76cf272f74b3b0d4d0d75e2",
+      "scalars": [
+        "0921",
+        "093C",
+        "0941",
+        "0902"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 225,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 518,
+          "ay": 0
+        },
+        {
+          "glyph": 695,
+          "cluster": 0,
+          "dx": -191,
+          "dy": -159,
+          "ax": 0,
+          "ay": 0
+        },
+        {
+          "glyph": 101,
+          "cluster": 0,
+          "dx": -111,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-008",
+      "category": "shaping",
+      "caseDigest": "0287045a1c54d7214285ac1ef1c663373cb20f54f6aab763988128eaef568a47",
+      "scalars": [
+        "0915",
+        "094D",
+        "200D",
+        "0937",
+        "0941"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 252,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 546,
+          "ay": 0
+        },
+        {
+          "glyph": 3,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        },
+        {
+          "glyph": 86,
+          "cluster": 9,
+          "dx": 0,
+          "dy": 0,
+          "ax": 530,
+          "ay": 0
+        },
+        {
+          "glyph": 33,
+          "cluster": 9,
+          "dx": -2,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    },
+    {
+      "id": "SHP-009",
+      "category": "shaping",
+      "caseDigest": "76efa8577cf98e411786127248d9f077d01ad37feb47dd0062f956fa64d7e0c3",
+      "scalars": [
+        "0915",
+        "094D",
+        "200C",
+        "0937",
+        "0942"
+      ],
+      "status": "observation",
+      "glyphs": [
+        {
+          "glyph": 55,
+          "cluster": 0,
+          "dx": 0,
+          "dy": 0,
+          "ax": 711,
+          "ay": 0
+        },
+        {
+          "glyph": 104,
+          "cluster": 0,
+          "dx": -293,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        },
+        {
+          "glyph": 3,
+          "cluster": 6,
+          "dx": 0,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        },
+        {
+          "glyph": 86,
+          "cluster": 9,
+          "dx": 0,
+          "dy": 0,
+          "ax": 530,
+          "ay": 0
+        },
+        {
+          "glyph": 34,
+          "cluster": 9,
+          "dx": -2,
+          "dy": 0,
+          "ax": 0,
+          "ay": 0
+        }
+      ],
+      "stderrByteLength": 0
+    }
+  ],
+  "omittedCases": 0,
+  "disclaimer": "Trusted local hb-shape reported glyph positions only; no conformance, browser fallback/IME, linguistic visual review, or assertion. Executable identity and version are not independently certified.",
+  "exitCode": 0
+}
