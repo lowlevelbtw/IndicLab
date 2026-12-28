@@ -11,7 +11,7 @@
 | G4 human | BLOCKED: zero authentic native-review approvals; no two real IME configurations, no human linguistic or visual signoff. |
 | G5 security | Local bounded-input/output, path, escaping, contract and mutation checks must pass. Dependency audit and static review are recorded with scope; no claim that testing establishes security or OS isolation of trusted adapters. |
 | G6 distribution | Clean installation, TypeScript build, native tests, offline tarball consumer, data/asset hashes, dependency inventory, SBOM, and exact-version evidence. Registry release remains gated by G0 and G8. |
-| G7 usefulness | PARTIAL: [external component evaluation](packet05-external-component-evidence.md) executed three independent application components and three segmentation libraries. Two cluster-policy discrepancies observed, not two adjudicated new defects. Genuine developer feedback and confirmed distinct uncovered application defects remain pending; do not claim usefulness from synthetic outputs alone. |
+| G7 usefulness | PARTIAL: the [original follow-up](packet05-original-g7-followup.md) records five public feedback threads and five evaluated application components total, plus three segmentation libraries. Reproduced cluster-policy discrepancies are not adjudicated new defects. Independent IndicLab developer feedback and two confirmed distinct uncovered application defects remain pending; no adoption or usefulness claim follows from synthetic results alone. |
 | G8 signoff | BLOCKED: independent actual-version review and explicit owner release approval required. |
 
 ## Local development checks
