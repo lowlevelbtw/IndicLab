@@ -1,0 +1,8 @@
+2026-12-28T15:21:06.4643964Z Traceback (most recent call last):
+2026-12-28T15:21:06.4645847Z   File "/home/runner/work/IndicLab/IndicLab/evidence/Unicode18NightlyReport.py", line 34, in <module>
+2026-12-28T15:21:06.4646966Z     insist(r["adapter"]["unicodeVersion"] == "18.0", "Adapter version mismatch")
+2026-12-28T15:21:06.4647876Z     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T15:21:06.4648658Z   File "/home/runner/work/IndicLab/IndicLab/evidence/Unicode18NightlyReport.py", line 13, in insist
+2026-12-28T15:21:06.4649238Z     raise AssertionError(reason)
+2026-12-28T15:21:06.4649655Z AssertionError: Adapter version mismatch
+2026-12-28T15:21:06.4788324Z ##[error]Process completed with exit code 1.

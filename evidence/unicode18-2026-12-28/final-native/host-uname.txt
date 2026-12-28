@@ -1,0 +1,1 @@
+Linux ip-10-0-133-41 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux

@@ -1,0 +1,105 @@
+name: Original Unicode 18 runtime diagnostic
+on:
+  push:
+    branches:
+      - evidence/original-unicode18-runtime
+permissions:
+  contents: read
+jobs:
+  node-nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: 517f56bd30a949568eae37edc0ff1f0559da86f5091234eaaa4cd960b7ae2078
+      NIGHTLY: v28.0.0-nightly2026122893d30516a5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          check-latest: false
+          package-manager-cache: false
+      - name: Compile exact current package with supported pinned toolchain
+        run: |
+          git diff --exit-code "$BASE" -- src vendor corpus web package.json package-lock.json tsconfig.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Verify official nightly digest and actual Unicode profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/indiclab-unicode18-native"
+          mkdir -p "$out" "$RUNNER_TEMP/node-nightly"
+          git rev-parse HEAD > "$out/workflow-commit.txt"
+          printf '%s\n' "$BASE" > "$out/source-base.txt"
+          uname -a > "$out/host-uname.txt"
+          url="https://nodejs.org/download/nightly/$NIGHTLY"
+          archive="node-$NIGHTLY-linux-x64.tar.xz"
+          curl --fail --location --silent --show-error --max-time 120 --retry 2 "$url/SHASUMS256.txt" -o "$RUNNER_TEMP/node-nightly/SHASUMS256.txt"
+          curl --fail --location --silent --show-error --max-time 120 --retry 2 "$url/$archive" -o "$RUNNER_TEMP/node-nightly/$archive"
+          cd "$RUNNER_TEMP/node-nightly"
+          grep -Fx "68211044aa85fecf46459f813bb6b4a4b748d4dd4527b14f9f4d6b42e9010ec8  $archive" SHASUMS256.txt | tee "$out/official-checksum.txt" | sha256sum -c -
+          tar -xJf "$archive"
+          bin="$PWD/node-$NIGHTLY-linux-x64/bin/node"
+          "$bin" -p 'JSON.stringify(process.versions)' | tee "$out/process-versions.json"
+          "$bin" -e 'if(process.version!==process.env.NIGHTLY || process.versions.unicode!=="18.0" || typeof Intl.Segmenter!=="function") throw new Error("Unexpected actual runtime profile")'
+          printf '%s\n' "$bin" > "$RUNNER_TEMP/indiclab-nightly-path.txt"
+      - name: Execute original exact CLI standards and strict-profile candidate workflows
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/indiclab-unicode18-native"
+          bin="$(cat "$RUNNER_TEMP/indiclab-nightly-path.txt")"
+          for data in 17.0.0 18.0.0; do
+            set +e
+            "$bin" --max-old-space-size=256 dist/cli/index.js standards --unicode "$data" > "$out/standards-$data.json" 2> "$out/standards-$data.stderr"
+            code=$?
+            set -e
+            printf '%s\n' "$code" > "$out/standards-$data.exit"
+          done
+          for profile in 17.0.0 18.0.0; do
+            set +e
+            "$bin" dist/cli/index.js run --allow-seed-draft --suite text --strict-profile "$profile" --format json > "$out/candidates-$profile.json" 2> "$out/candidates-$profile.stderr"
+            code=$?
+            set -e
+            printf '%s\n' "$code" > "$out/candidates-$profile.exit"
+          done
+          python3 evidence/Unicode18NightlyReport.py "$out" | tee "$out/summary.json"
+          (cd "$out" && sha256sum ./* > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: unicode18-native-nightly-evidence
+          path: ${{ runner.temp }}/indiclab-unicode18-native/
+          if-no-files-found: error
+          retention-days: 30
+  icu4j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Independent official ICU4J 79.1 Unicode18 published-row diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/indiclab-unicode18-icu4j"
+          mkdir -p "$out"
+          java -version > "$out/java-version.txt" 2>&1
+          uname -a > "$out/host-uname.txt"
+          curl --fail --location --silent --show-error --max-time 120 --retry 2 https://github.com/unicode-org/icu/releases/download/release-79.1/icu4j-79.1.jar -o "$RUNNER_TEMP/icu4j-79.1.jar"
+          echo "28b292e60d0d00c496bae88a15b2615f89f781be13670aeac9dc90f189570e07  $RUNNER_TEMP/icu4j-79.1.jar" | sha256sum -c - | tee "$out/icu-digest-verification.txt"
+          java --class-path "$RUNNER_TEMP/icu4j-79.1.jar" evidence/Unicode18Icu4j.java vendor/unicode/18.0.0 > "$out/summary.json" 2> "$out/mismatches.stderr" || { cat "$out/summary.json" "$out/mismatches.stderr"; exit 1; }
+          cat "$out/summary.json"
+          (cd "$out" && sha256sum ./* > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: unicode18-icu4j-evidence
+          path: ${{ runner.temp }}/indiclab-unicode18-icu4j/
+          if-no-files-found: error
+          retention-days: 30

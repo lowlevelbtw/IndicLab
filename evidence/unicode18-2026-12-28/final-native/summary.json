@@ -1,0 +1,276 @@
+{
+  "candidates": {
+    "17.0.0": {
+      "exitCode": 2,
+      "nonPass": [
+        {
+          "id": "GRA-001",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-002",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-003",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-004",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-005",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-006",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-007",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-008",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-009",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "GRA-010",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "NOR-001",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "NOR-002",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "NOR-003",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "NOR-004",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "NOR-005",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "NOR-006",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "NOR-007",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "NOR-008",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "TRU-001",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "TRU-002",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "TRU-003",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "TRU-004",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "TRU-005",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "TRU-006",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "TRU-007",
+          "verdict": "version-mismatch"
+        },
+        {
+          "id": "TRU-008",
+          "verdict": "version-mismatch"
+        }
+      ],
+      "summary": {
+        "countsByVerdict": {
+          "error": 0,
+          "fail": 0,
+          "needs-review": 0,
+          "observation": 0,
+          "pass": 0,
+          "unsupported": 0,
+          "version-mismatch": 26
+        },
+        "optionalCases": 0,
+        "requiredCases": 26,
+        "requiredFailed": 0,
+        "requiredIncomplete": 26,
+        "requiredPassed": 0,
+        "totalCases": 26
+      }
+    },
+    "18.0.0": {
+      "exitCode": 0,
+      "nonPass": [],
+      "summary": {
+        "countsByVerdict": {
+          "error": 0,
+          "fail": 0,
+          "needs-review": 0,
+          "observation": 0,
+          "pass": 26,
+          "unsupported": 0,
+          "version-mismatch": 0
+        },
+        "optionalCases": 0,
+        "requiredCases": 26,
+        "requiredFailed": 0,
+        "requiredIncomplete": 0,
+        "requiredPassed": 26,
+        "totalCases": 26
+      }
+    }
+  },
+  "matchProfilePass": true,
+  "scope": "Published Unicode rows and draft required text candidates on official experimental Node nightly only; not a supported runtime, stable corpus, or linguistic approval.",
+  "standards": {
+    "17.0.0": {
+      "exitCode": 2,
+      "grapheme": {
+        "available": true,
+        "checks": 766,
+        "duplicateRows": 2,
+        "mismatches": 4,
+        "rows": 766,
+        "samples": [
+          {
+            "actual": [
+              0,
+              2
+            ],
+            "expected": [
+              0,
+              1,
+              2
+            ],
+            "line": 171
+          },
+          {
+            "actual": [
+              0,
+              3
+            ],
+            "expected": [
+              0,
+              2,
+              3
+            ],
+            "line": 172
+          },
+          {
+            "actual": [
+              0,
+              3
+            ],
+            "expected": [
+              0,
+              2,
+              3
+            ],
+            "line": 781
+          },
+          {
+            "actual": [
+              0,
+              3
+            ],
+            "expected": [
+              0,
+              2,
+              3
+            ],
+            "line": 782
+          }
+        ]
+      },
+      "normalization": {
+        "checks": 400680,
+        "duplicateRows": 13,
+        "mismatches": 0,
+        "rows": 20034,
+        "samples": []
+      },
+      "status": "version-mismatch"
+    },
+    "18.0.0": {
+      "exitCode": 0,
+      "grapheme": {
+        "available": true,
+        "checks": 853,
+        "duplicateRows": 2,
+        "mismatches": 0,
+        "rows": 853,
+        "samples": []
+      },
+      "normalization": {
+        "checks": 403420,
+        "duplicateRows": 13,
+        "mismatches": 0,
+        "rows": 20171,
+        "samples": []
+      },
+      "status": "pass"
+    }
+  },
+  "versions": {
+    "acorn": "8.19.2",
+    "ada": "4.1.1",
+    "amaro": "1.3.0",
+    "ares": "1.34.9",
+    "brotli": "1.2.1",
+    "cldr": "49.0",
+    "icu": "79.1",
+    "igname": "0.1.0",
+    "libffi": "3.8.3",
+    "lief": "1.0.0",
+    "llhttp": "9.5.0",
+    "merve": "1.2.3",
+    "modules": "156",
+    "napi": "10",
+    "nbytes": "0.1.5",
+    "ncrypto": "0.0.1",
+    "nghttp2": "1.71.0",
+    "nghttp3": "",
+    "ngtcp2": "",
+    "node": "28.0.0-nightly2026122893d30516a5",
+    "openssl": "4.1.1",
+    "simdjson": "5.4.1",
+    "simdutf": "7.7.0",
+    "sqlite": "3.55.0",
+    "tz": "2026f",
+    "undici": "8.14.1",
+    "unicode": "18.0",
+    "uv": "1.52.1",
+    "uvwasi": "0.0.23",
+    "v8": "15.9.128.73-node.8",
+    "zlib": "1.4-2ca6c6d",
+    "zstd": "1.6.0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gate": "Original 60-text fixture after-startup performance target",
+  "targetMs": 2000,
+  "pass": true,
+  "repeats": 3,
+  "medianMs": 18.532387999999997,
+  "worstMs": 19.06057,
+  "maxRssKiB": 70724,
+  "deterministicBodyAndTimestampNullEnvelope": true,
+  "scope": "Independent synthetic 60 distinct text fixtures (30 normalization and 30 truncation) from unchanged p5-engineering-worker.mjs. Separate original-corpus text selection is 26 assertions, not a 60-assertion corpus and not an actual Unicode 18 compatible target.",
+  "actualCorpus": {
+    "selectedTextCount": 26,
+    "passed": 16,
+    "versionMismatch": 10,
+    "reportExit": 2
+  },
+  "dedicatedPhysicalMachineNotClaimed": true
+}

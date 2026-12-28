@@ -1,0 +1,75 @@
+{
+  "unicodeDataVersion": "17.0.0",
+  "runtimeUnicode": "18.0",
+  "icu": "79.1",
+  "node": "v28.0.0-nightly2026122893d30516a5",
+  "segmentationRequestedLocale": "und",
+  "segmentationResolvedLocale": "en-US",
+  "status": "version-mismatch",
+  "exitCode": 2,
+  "scope": "Published data rows only; not full Unicode conformance or linguistic review. Version mismatch rows are differential observations, never conformance assertions.",
+  "normalization": {
+    "rows": 20034,
+    "duplicateRows": 13,
+    "checks": 400680,
+    "mismatches": 0,
+    "samples": []
+  },
+  "grapheme": {
+    "rows": 766,
+    "duplicateRows": 2,
+    "checks": 766,
+    "mismatches": 4,
+    "available": true,
+    "samples": [
+      {
+        "line": 171,
+        "expected": [
+          0,
+          1,
+          2
+        ],
+        "actual": [
+          0,
+          2
+        ]
+      },
+      {
+        "line": 172,
+        "expected": [
+          0,
+          2,
+          3
+        ],
+        "actual": [
+          0,
+          3
+        ]
+      },
+      {
+        "line": 781,
+        "expected": [
+          0,
+          2,
+          3
+        ],
+        "actual": [
+          0,
+          3
+        ]
+      },
+      {
+        "line": 782,
+        "expected": [
+          0,
+          2,
+          3
+        ],
+        "actual": [
+          0,
+          3
+        ]
+      }
+    ]
+  }
+}

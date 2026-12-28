@@ -1,0 +1,860 @@
+{
+  "generatedAt": "2026-12-28T15:22:49.955Z",
+  "bodyDigest": "8a01c684b842997fa2cc70656b2e1830db290ba03db8e73b8fe30d0e6cc46b51",
+  "body": {
+    "adapter": {
+      "capabilities": [
+        "normalization",
+        "grapheme",
+        "truncation"
+      ],
+      "environment": {
+        "arch": "x64",
+        "icuVersion": "79.1",
+        "nodeUnicodeVersion": "18.0",
+        "nodeVersion": "v28.0.0-nightly2026122893d30516a5",
+        "platform": "linux",
+        "segmentationRequestedLocale": "und",
+        "segmentationResolvedLocale": "en-US"
+      },
+      "id": "indiclab-node-native",
+      "unicodeVersion": "18.0.0",
+      "version": "0.1.0-alpha.11"
+    },
+    "corpusDigest": "3205e8481bf7c0f3c206818a315e472d24b6dd4389b050491809cf3ad01b0f3e",
+    "exitCode": 0,
+    "mode": "seed-draft",
+    "profile": "hi-Deva",
+    "reportVersion": 1,
+    "results": [
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            4
+          ]
+        },
+        "caseDigest": "a128bc6580de701f3a27b9eedc5f1c1f37453539e0cbae5e3ac1346043d0f277",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            4
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-001",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 4,
+        "utf16Length": 4,
+        "utf8ByteLength": 12,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        "caseDigest": "380ef7efbd02064064770021d93215b7c05502aed3d309aeeacf5c858a97c7d3",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            1,
+            2,
+            6
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-002",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 6,
+        "utf16Length": 6,
+        "utf8ByteLength": 18,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            3,
+            4
+          ]
+        },
+        "caseDigest": "5f28164f1a9473dbebbf34389b83ca86eab593d3c65eb6202a6c3b499c2ba131",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            3,
+            4
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-003",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 4,
+        "utf16Length": 4,
+        "utf8ByteLength": 12,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            4
+          ]
+        },
+        "caseDigest": "bc476b55518abe3b6bd6d0c9c0494ec733bdfafd82f932c505d54fe5d07731a2",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            4
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-004",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 4,
+        "utf16Length": 4,
+        "utf8ByteLength": 12,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            2
+          ]
+        },
+        "caseDigest": "b10caed4c00fb29ae43b4e67776d3362dd46e32c090a612ba7bc758a9b2f1bd4",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            2
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-005",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 2,
+        "utf16Length": 2,
+        "utf8ByteLength": 6,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        "caseDigest": "21bded0953f445411940f12b638d43c028a3a95080ab54f910675cb709f5ba32",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-006",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 5,
+        "utf16Length": 6,
+        "utf8ByteLength": 14,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0
+          ]
+        },
+        "caseDigest": "62793f9aba390fea690a8677477d14289c7a98ed3b5377db816e319756ba4002",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-007",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 0,
+        "utf16Length": 0,
+        "utf8ByteLength": 0,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            2,
+            4,
+            6
+          ]
+        },
+        "caseDigest": "f9407b31ab0b2377a0761b06282291afba697acfe06da6c1633d03a4df119a46",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-008",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 6,
+        "utf16Length": 6,
+        "utf8ByteLength": 14,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            1,
+            3
+          ]
+        },
+        "caseDigest": "dc32b2516e253dd26d7613cbf5363c622c167d4ea925819f5034a4af0b9b5e7b",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            1,
+            3
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-009",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 3,
+        "utf16Length": 3,
+        "utf8ByteLength": 9,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalarBoundaries": [
+            0,
+            3,
+            5,
+            6
+          ]
+        },
+        "caseDigest": "6e07cc834df116ccfda558cfa9bf3f311efdfbb25bd4c8e3b89811d60058ec7b",
+        "category": "grapheme",
+        "expected": {
+          "scalarBoundaries": [
+            0,
+            3,
+            5,
+            6
+          ],
+          "unicode": "18.0.0"
+        },
+        "id": "GRA-010",
+        "message": "Observed scalar boundaries match candidate expected boundaries.",
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 6,
+        "utf16Length": 8,
+        "utf8ByteLength": 20,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0915",
+            "093C"
+          ]
+        },
+        "caseDigest": "4e22b986174e6381b451ec7dd44cd3cc4e5a911d8a95fd8ba099c3b1e009eef2",
+        "category": "normalization",
+        "expected": {
+          "form": "NFC",
+          "scalars": [
+            "0915",
+            "093C"
+          ]
+        },
+        "id": "NOR-001",
+        "message": "Observed scalars match candidate expected NFC scalars.",
+        "observations": {
+          "idempotent": true
+        },
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 1,
+        "utf16Length": 1,
+        "utf8ByteLength": 3,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0915",
+            "093C"
+          ]
+        },
+        "caseDigest": "2a5955ed97a42a05d2a4d7bd2aba58357aab9110fa8eced732a5b1a185bd091f",
+        "category": "normalization",
+        "expected": {
+          "form": "NFC",
+          "scalars": [
+            "0915",
+            "093C"
+          ]
+        },
+        "id": "NOR-002",
+        "message": "Observed scalars match candidate expected NFC scalars.",
+        "observations": {
+          "idempotent": true
+        },
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 2,
+        "utf16Length": 2,
+        "utf8ByteLength": 6,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "092B",
+            "093C"
+          ]
+        },
+        "caseDigest": "863d3e80eb383acbb50f04d59055f8d996ea9e7c1bce0fb3128df4fb36919485",
+        "category": "normalization",
+        "expected": {
+          "form": "NFC",
+          "scalars": [
+            "092B",
+            "093C"
+          ]
+        },
+        "id": "NOR-003",
+        "message": "Observed scalars match candidate expected NFC scalars.",
+        "observations": {
+          "idempotent": true
+        },
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 1,
+        "utf16Length": 1,
+        "utf8ByteLength": 3,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0921",
+            "093C"
+          ]
+        },
+        "caseDigest": "dbab567a9569266fed57fb8c720ebaf7457aa8e66b62325066c5f0b24c16f861",
+        "category": "normalization",
+        "expected": {
+          "form": "NFC",
+          "scalars": [
+            "0921",
+            "093C"
+          ]
+        },
+        "id": "NOR-004",
+        "message": "Observed scalars match candidate expected NFC scalars.",
+        "observations": {
+          "idempotent": true
+        },
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 1,
+        "utf16Length": 1,
+        "utf8ByteLength": 3,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0915",
+            "093C",
+            "094D"
+          ]
+        },
+        "caseDigest": "8d4062b1df59fa3e2680653500ab1f7b725b24c1aa4a572b75896c10c1a9c641",
+        "category": "normalization",
+        "expected": {
+          "form": "NFC",
+          "scalars": [
+            "0915",
+            "093C",
+            "094D"
+          ]
+        },
+        "id": "NOR-005",
+        "message": "Observed scalars match candidate expected NFC scalars.",
+        "observations": {
+          "idempotent": true
+        },
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 3,
+        "utf16Length": 3,
+        "utf8ByteLength": 9,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0929"
+          ]
+        },
+        "caseDigest": "ac673604661ad6184e8a602227f47d8caab4e9fdd948b2061401a949ebce1cf1",
+        "category": "normalization",
+        "expected": {
+          "form": "NFC",
+          "scalars": [
+            "0929"
+          ]
+        },
+        "id": "NOR-006",
+        "message": "Observed scalars match candidate expected NFC scalars.",
+        "observations": {
+          "idempotent": true
+        },
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 2,
+        "utf16Length": 2,
+        "utf8ByteLength": 6,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0916",
+            "093C",
+            "093E",
+            "00C5"
+          ]
+        },
+        "caseDigest": "6715a68bf08db3bd951d192bee335993d3310fec6ecc0466b344d4b5bbae14fa",
+        "category": "normalization",
+        "expected": {
+          "form": "NFC",
+          "scalars": [
+            "0916",
+            "093C",
+            "093E",
+            "00C5"
+          ]
+        },
+        "id": "NOR-007",
+        "message": "Observed scalars match candidate expected NFC scalars.",
+        "observations": {
+          "idempotent": true
+        },
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 4,
+        "utf16Length": 4,
+        "utf8ByteLength": 9,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0917",
+            "093C",
+            "093C",
+            "0042"
+          ]
+        },
+        "caseDigest": "ebff3f2fc4b51fc4c80f561d1d1aa5c780ba0a7c433c0263a55e43297a8d501a",
+        "category": "normalization",
+        "expected": {
+          "form": "NFC",
+          "scalars": [
+            "0917",
+            "093C",
+            "093C",
+            "0042"
+          ]
+        },
+        "id": "NOR-008",
+        "message": "Observed scalars match candidate expected NFC scalars.",
+        "observations": {
+          "idempotent": true
+        },
+        "oracle": "standard-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 3,
+        "utf16Length": 3,
+        "utf8ByteLength": 7,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": []
+        },
+        "caseDigest": "6c1c99afec6fdcc949341c58057cde6cdbd93863e76300f82b825aca979013dd",
+        "category": "truncation",
+        "expected": {
+          "budget": 1,
+          "scalars": [],
+          "unit": "utf8"
+        },
+        "id": "TRU-001",
+        "message": "Observed truncated scalars match candidate policy expectation.",
+        "observations": {
+          "policy": "largest whole grapheme prefix fitting the budget"
+        },
+        "oracle": "policy-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 5,
+        "utf16Length": 5,
+        "utf8ByteLength": 13,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0915",
+            "093F"
+          ]
+        },
+        "caseDigest": "b81cb97102b7d3f7eea1c7260d82f7c4460e72a529e3b2d0df1293bb30acd048",
+        "category": "truncation",
+        "expected": {
+          "budget": 6,
+          "scalars": [
+            "0915",
+            "093F"
+          ],
+          "unit": "utf8"
+        },
+        "id": "TRU-002",
+        "message": "Observed truncated scalars match candidate policy expectation.",
+        "observations": {
+          "policy": "largest whole grapheme prefix fitting the budget"
+        },
+        "oracle": "policy-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 3,
+        "utf16Length": 3,
+        "utf8ByteLength": 9,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": []
+        },
+        "caseDigest": "813dc35a1bfeb30ef2b6748bf017b5fc6fa5e35329bb5bb910dafdaf91a724a6",
+        "category": "truncation",
+        "expected": {
+          "budget": 8,
+          "scalars": [],
+          "unit": "utf8"
+        },
+        "id": "TRU-003",
+        "message": "Observed truncated scalars match candidate policy expectation.",
+        "observations": {
+          "policy": "largest whole grapheme prefix fitting the budget"
+        },
+        "oracle": "policy-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 5,
+        "utf16Length": 5,
+        "utf8ByteLength": 15,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "1F600"
+          ]
+        },
+        "caseDigest": "69ba26aa79e78941e45d0b49e6aaad4f839ad1543e86dc66298c15b2318ed5bb",
+        "category": "truncation",
+        "expected": {
+          "budget": 4,
+          "scalars": [
+            "1F600"
+          ],
+          "unit": "utf8"
+        },
+        "id": "TRU-004",
+        "message": "Observed truncated scalars match candidate policy expectation.",
+        "observations": {
+          "policy": "largest whole grapheme prefix fitting the budget"
+        },
+        "oracle": "policy-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 3,
+        "utf16Length": 4,
+        "utf8ByteLength": 10,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0915",
+            "094D",
+            "200C"
+          ]
+        },
+        "caseDigest": "c895417ca44a24d94f25c001c5b973bc5c39462516429f0e514fd9e02909734a",
+        "category": "truncation",
+        "expected": {
+          "budget": 9,
+          "scalars": [
+            "0915",
+            "094D",
+            "200C"
+          ],
+          "unit": "utf8"
+        },
+        "id": "TRU-005",
+        "message": "Observed truncated scalars match candidate policy expectation.",
+        "observations": {
+          "policy": "largest whole grapheme prefix fitting the budget"
+        },
+        "oracle": "policy-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 5,
+        "utf16Length": 5,
+        "utf8ByteLength": 13,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0915",
+            "094D",
+            "0937",
+            "0020"
+          ]
+        },
+        "caseDigest": "01ce1792e32a070d2addab6522ec81da764e7d241150212a7baedc9a088e5f76",
+        "category": "truncation",
+        "expected": {
+          "budget": 20,
+          "scalars": [
+            "0915",
+            "094D",
+            "0937",
+            "0020"
+          ],
+          "unit": "utf8"
+        },
+        "id": "TRU-006",
+        "message": "Observed truncated scalars match candidate policy expectation.",
+        "observations": {
+          "policy": "largest whole grapheme prefix fitting the budget"
+        },
+        "oracle": "policy-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 7,
+        "utf16Length": 9,
+        "utf8ByteLength": 21,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "092E",
+            "093E"
+          ]
+        },
+        "caseDigest": "654a3ff27e4cc200b64a02790b5f5003061120190809a1d248a0f2a960f8cc7b",
+        "category": "truncation",
+        "expected": {
+          "budget": 7,
+          "scalars": [
+            "092E",
+            "093E"
+          ],
+          "unit": "utf8"
+        },
+        "id": "TRU-007",
+        "message": "Observed truncated scalars match candidate policy expectation.",
+        "observations": {
+          "policy": "largest whole grapheme prefix fitting the budget"
+        },
+        "oracle": "policy-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 6,
+        "utf16Length": 6,
+        "utf8ByteLength": 14,
+        "verdict": "pass"
+      },
+      {
+        "actual": {
+          "scalars": [
+            "0915",
+            "093C",
+            "094D",
+            "0937",
+            "0041"
+          ]
+        },
+        "caseDigest": "fc3eb584fb4a3fb739131256ba4181f7e99c66b8cd9506099f8f43d6a0d5c8ed",
+        "category": "truncation",
+        "expected": {
+          "budget": 13,
+          "scalars": [
+            "0915",
+            "093C",
+            "094D",
+            "0937",
+            "0041"
+          ],
+          "unit": "utf8"
+        },
+        "id": "TRU-008",
+        "message": "Observed truncated scalars match candidate policy expectation.",
+        "observations": {
+          "policy": "largest whole grapheme prefix fitting the budget"
+        },
+        "oracle": "policy-candidate",
+        "required": true,
+        "requiresNativeReview": false,
+        "review": "candidate",
+        "revision": 1,
+        "scalarCount": 5,
+        "utf16Length": 5,
+        "utf8ByteLength": 13,
+        "verdict": "pass"
+      }
+    ],
+    "reviewDisclaimer": "SEED DRAFT MODE: Candidate fixtures are unreviewed (0 native-speaker approvals) and do not constitute standards conformance or production approval.",
+    "strictProfile": "18.0.0",
+    "summary": {
+      "countsByVerdict": {
+        "error": 0,
+        "fail": 0,
+        "needs-review": 0,
+        "observation": 0,
+        "pass": 26,
+        "unsupported": 0,
+        "version-mismatch": 0
+      },
+      "optionalCases": 0,
+      "requiredCases": 26,
+      "requiredFailed": 0,
+      "requiredIncomplete": 0,
+      "requiredPassed": 26,
+      "totalCases": 26
+    },
+    "toolVersion": "0.1.0-alpha.11"
+  }
+}
