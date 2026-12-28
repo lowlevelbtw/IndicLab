@@ -1,0 +1,36 @@
+name: IndicLab original macOS 15 Intel evidence fallback
+
+on:
+  push:
+    branches: ['evidence/technical-gates-macos15-intel']
+
+permissions:
+  contents: read
+
+jobs:
+  macos15-intel-smoke:
+    timeout-minutes: 12
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact evidence candidate and actual runner
+        run: |
+          test "$(git rev-parse HEAD^)" = "99146a311a674ccfa8c657ddd5bd0c43801d0c45560dd404810fb385ce9e39d1"
+          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/ci.yml' ':(exclude).github/workflows/original-macos15-evidence.yml'
+          sw_vers
+          uname -m
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          check-latest: false
+          package-manager-cache: false
+      - run: node --version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node dist/cli/index.js validate --allow-seed-draft
+      - run: node dist/cli/index.js assets verify
+      - run: npm run pack:smoke
