@@ -2,6 +2,7 @@ name: IndicLab candidate engineering CI
 
 on:
   push:
+    branches-ignore: ['evidence/technical-gates-macos15']
   pull_request:
   workflow_dispatch:
 
