@@ -1,6 +1,6 @@
 {
   "name": "indiclab",
-  "version": "0.1.0-alpha.10",
+  "version": "0.1.0-alpha.11",
   "private": true,
   "description": "Candidate-only application-level regression harness for Indian-language software",
   "type": "module",

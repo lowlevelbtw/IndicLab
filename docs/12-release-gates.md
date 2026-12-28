@@ -1,13 +1,13 @@
 # Packet 05 release checklist
 
-**Status: alpha.10 source development preview. Registry release not approved.** Alpha.10 preserves whitespace in parsed JUnit diagnostics; the exact prior alpha.9 source passed [all six core jobs](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350065). Fresh exact-version package and diagnostic runs are required.
+**Status: alpha.11 source development preview. Registry release not approved.** Alpha.11 enforces explicitly requested strict Unicode profiles for required app-policy checks; the exact prior alpha.10 source passed [all six core jobs](https://github.com/lowlevelbtw/IndicLab/actions/runs/52300194976). Fresh exact-version package and diagnostic runs are required.
 
 | Gate | Requirement and current disposition |
 |---|---|
 | G0 owner | Source preview approved with Apache-2.0 for original materials; third-party notices retained. Separate registry name and release authorization remain pending. |
 | G1 integrity | Development candidate only: 67 case IDs / 60 exact unique scalar arrays; 37 historical cases preserved; all draft, ledger empty. Local fixture/schema/manifest tests are not stable corpus review. |
 | G2 correctness | Native candidate assertion checks and version-gated official published Unicode data rows; required grapheme checks are incomplete on Unicode 17 for draft Unicode 18 oracles. Mutation and boundary evidence is separate. Full conformance is not claimed. |
-| G3 browsers | COMPLETE for exact prior alpha.9 hosted synthetic diagnostics: [browser run 52297350146](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350146) on commit 24a33c0f3284d76ab2b7e05f6094e8c9d9e0ae90da8290627eaaba18605e9338 repeated the 41-fixture observation matrix three times on Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5. No visual correctness, branded browser, real mobile or physical IME evidence. |
+| G3 browsers | COMPLETE for exact prior alpha.10 hosted synthetic diagnostics: [browser run 52300194952](https://github.com/lowlevelbtw/IndicLab/actions/runs/52300194952) on commit e75839eb92b2d144184f9676497ad82907fa280d62b958e19123427bc8e28a10 repeated the 41-fixture observation matrix three times on Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5. No visual correctness, branded browser, real mobile or physical IME evidence. |
 | G4 human | BLOCKED: zero authentic native-review approvals; no two real IME configurations, no human linguistic or visual signoff. |
 | G5 security | Local bounded-input/output, path, escaping, contract and mutation checks must pass. Dependency audit and static review are recorded with scope; no claim that testing establishes security or OS isolation of trusted adapters. |
 | G6 distribution | Clean installation, TypeScript build, native tests, offline tarball consumer, data/asset hashes, dependency inventory, SBOM, and exact-version evidence. Registry release remains gated by G0 and G8. |

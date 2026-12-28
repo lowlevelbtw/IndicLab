@@ -1,6 +1,10 @@
+# Current checkpoint (alpha.11) — strict profile consistency
+
+A caller-selected strict Unicode profile requires an exact declared adapter version for every required candidate assertion, including app-policy truncation. This version gate does not establish conformance, and version-neutral policy checks without an explicit strict profile remain unchanged. Optional observations are nonassertive. Fresh exact-version CI is required.
+
 # Current checkpoint (alpha.10) — JUnit diagnostic fidelity
 
-XML parsing now preserves TAB, LF and CR in adapter metadata and diagnostic attributes, rather than replacing them with spaces. XML-illegal code points continue to be represented by placeholders; JSON remains the canonical full report. Fresh exact-version CI and external human release gates remain required.
+XML parsing now preserves TAB, LF and CR in adapter metadata and diagnostic attributes, rather than replacing them with spaces. XML-illegal code points continue to be represented by placeholders; JSON remains the canonical full report. Exact alpha.10 CI passed (see release checklist); external human release gates remain required.
 
 # Current checkpoint (alpha.9) — explicit application chunk policies
 

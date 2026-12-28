@@ -1,7 +1,7 @@
 # IndicLab
 
 Candidate-only application-level regression harness for Indian-language software,
-starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.10); not a
+starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.11); not a
 published release.** 67 unreviewed case IDs, 60 distinct exact scalar sequences, 26 machine assertion candidates, 41 observations. No native-speaker review or real IME evidence. Stable mode
 refuses all candidate corpora.
 
@@ -44,7 +44,11 @@ The default expanded candidate pack is hash-checked against its manifest before 
 The text suite executes normalization, grapheme boundaries and cluster-safe
 truncation against candidate expectations. On Unicode 17 or 16, candidate grapheme
 cases requiring Unicode 18 report **version-mismatch** and exit 2, even if a
-different runtime appears to return the same boundaries. The authoritative data
+different runtime appears to return the same boundaries. An explicit
+`--strict-profile` applies to all selected required assertions, including truncation
+policies: a different or unknown runtime Unicode version yields exit 2. Without
+an explicit strict profile, app-policy checks remain independent of the declared
+Unicode standard version. Optional observations remain nonassertive. The authoritative data
 suites run every published normalization and grapheme data row for the selected
 Unicode version. Only matching runtime versions can pass; mismatch runs
 produce differential observations. Passing published rows is not full Unicode
@@ -66,7 +70,7 @@ and install the tarball using its actual absolute path:
 
 ```sh
 npm init -y
-npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.10.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.11.tgz
 npm exec --offline -- indiclab --version
 ```
 
@@ -130,7 +134,7 @@ are separately licensed; see [NOTICE](NOTICE.md) and the preserved
 
 ## Development and release gates
 
-This is a public source development preview, not a registry package or production-readiness certification. Follow [the release checklist](docs/12-release-gates.md) and the [CI documentation](docs/packet05-ci.md) for the executable local checks. The original [CI proposal](docs/05-ci-release.md) is retained unmodified. The exact previous public alpha.9 source passed all six hosted core jobs ([core run 52297350065](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350065)) and the real three-engine synthetic observation workflow ([browser run 52297350146](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350146)): 41 observations per engine, three repeats on pinned Chromium, Firefox and WebKit. This is not visual correctness, native-speaker approval, real IME or physical device evidence. Alpha.10 preserves TAB, LF and CR in parsed JUnit diagnostic attributes; fresh exact-version CI is required. Human review, independent application usefulness and package release remain separate gates.
+This is a public source development preview, not a registry package or production-readiness certification. Follow [the release checklist](docs/12-release-gates.md) and the [CI documentation](docs/packet05-ci.md) for the executable local checks. The original [CI proposal](docs/05-ci-release.md) is retained unmodified. The exact previous public alpha.10 source passed all six hosted core jobs ([core run 52300194976](https://github.com/lowlevelbtw/IndicLab/actions/runs/52300194976)) and the real three-engine synthetic observation workflow ([browser run 52300194952](https://github.com/lowlevelbtw/IndicLab/actions/runs/52300194952)): 41 observations per engine, three repeats on pinned Chromium, Firefox and WebKit. This is not visual correctness, native-speaker approval, real IME or physical device evidence. Alpha.11 enforces explicitly requested strict Unicode profiles on all required checks, including app-policy truncation. Fresh exact-version CI is required. Human review, independent application usefulness and package release remain separate gates.
 
 ## Browser Lab (candidate observations only)
 

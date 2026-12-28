@@ -34,7 +34,7 @@ import {
   validateCaseEntry,
 } from './validation.js';
 
-export const TOOL_VERSION = '0.1.0-alpha.10';
+export const TOOL_VERSION = '0.1.0-alpha.11';
 
 const VALID_CATEGORY_SET = new Set<string>(PROBE_CATEGORIES);
 const VALID_PROFILE_SET = new Set<string>(SUPPORTED_PROFILES);
@@ -730,6 +730,15 @@ export async function runCases(
         actual = res.actual;
         observations = res.observations;
       }
+    } else if (
+      required &&
+      normalizedStrictProfile !== null &&
+      normalizedAdapterUnicode !== normalizedStrictProfile
+    ) {
+      // App-policy checks have no implicit Unicode version requirement, but
+      // an explicitly requested strict profile must still match the adapter.
+      verdict = 'version-mismatch';
+      message = `Strict profile ${normalizedStrictProfile} required, but adapter declared Unicode ${normalizedAdapterUnicode ?? 'unknown'}.`;
     } else {
       const res = await executeIsolatedProbe(
         validAdapter,

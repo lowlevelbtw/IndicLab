@@ -62,6 +62,73 @@ describe('Packet 02 native text implementation', () => {
     assert.equal(checkAppTextTarget({roundtrip:s=>s,truncate:s=>s.slice(0,1)},input,expected,'utf8',15).exactTruncation,false);
     assert.throws(()=>checkAppTextTarget({roundtrip:()=> '\uD800',truncate:()=>expected},input,expected,'utf8',15));
   });
+  it('enforces an explicit strict Unicode profile for required truncation policies', async () => {
+    const loaded = loadCorpus('corpus/hi-Deva.candidate.json', {mode:'seed-draft'});
+    const cases = loaded.corpus.cases.filter(c => c.category === 'truncation');
+    assert.equal(cases.length, 8);
+    let calls = 0;
+    const adapter = {
+      id: 'policy-test', version: '0.0.1', capabilities: ['truncation'],
+      unicodeVersion: '17.0.0', environment: {},
+      probe(c) { calls++; return {kind:'assertion', actualScalars: [...c.expected.scalars]}; },
+    };
+    for (const unicodeVersion of ['17.0.0', null, undefined]) {
+      const mismatch = await runCases(cases, {...adapter, unicodeVersion}, {mode:'seed-draft', strictProfile:'18.0.0'});
+      assert.equal(mismatch.body.exitCode, 2);
+      assert.equal(mismatch.body.summary.countsByVerdict['version-mismatch'], cases.length);
+      assert.equal(mismatch.body.summary.requiredPassed, 0);
+      assert.equal(calls, 0);
+    }
+    const unsupported = await runCases(cases, {...adapter, capabilities:[]}, {mode:'seed-draft', strictProfile:'18.0.0'});
+    assert.equal(unsupported.body.exitCode, 2);
+    assert.equal(unsupported.body.summary.countsByVerdict.unsupported, cases.length);
+    assert.equal(calls, 0);
+
+    const match = await runCases(cases, {...adapter, unicodeVersion:'17.0'}, {mode:'seed-draft', strictProfile:'17.0.0'});
+    assert.equal(match.body.exitCode, 0);
+    assert.equal(match.body.summary.requiredPassed, cases.length);
+    assert.equal(calls, cases.length);
+
+    // Without an explicit profile, policy assertions remain independent of any
+    // declared Unicode standard version.
+    const unversioned = await runCases(cases, {...adapter, unicodeVersion:null}, {mode:'seed-draft'});
+    assert.equal(unversioned.body.exitCode, 0);
+    assert.equal(unversioned.body.summary.requiredPassed, cases.length);
+    assert.equal(calls, 2*cases.length);
+  });
+
+  it('keeps optional observations nonassertive and exit 2 precedence in mixed strict runs', async () => {
+    const loaded = loadCorpus('corpus/hi-Deva.candidate.json', {mode:'seed-draft'});
+    const cases = loaded.corpus.cases.filter(c => ['NOR-001','GRA-001','TRU-001','SHP-001'].includes(c.id));
+    assert.equal(cases.length, 4);
+    const observed = [];
+    const adapter = {
+      id: 'mixed-policy-test', version: '0.0.1',
+      capabilities: ['normalization','grapheme','truncation','shaping'],
+      unicodeVersion: '17.0.0', environment: {},
+      probe(c) {
+        observed.push(c.id);
+        if (c.oracle === 'observation') return {kind:'observation'};
+        if (c.category === 'normalization') return {kind:'assertion', actualScalars:[]};
+        if (c.category === 'truncation') return {kind:'assertion', actualScalars:[...c.expected.scalars]};
+        throw new Error('Unexpected grapheme probe');
+      },
+    };
+    const matching = await runCases(cases, adapter, {mode:'seed-draft', strictProfile:'17.0.0'});
+    assert.equal(matching.body.exitCode, 2);
+    assert.deepEqual(matching.body.summary.countsByVerdict, {
+      pass:1, fail:1, observation:1, 'needs-review':0, unsupported:0, 'version-mismatch':1, error:0,
+    });
+    assert.deepEqual(observed.sort(), ['NOR-001','SHP-001','TRU-001']);
+    observed.length = 0;
+    const mismatch = await runCases(cases, adapter, {mode:'seed-draft', strictProfile:'18.0.0'});
+    assert.equal(mismatch.body.exitCode, 2);
+    assert.deepEqual(mismatch.body.summary.countsByVerdict, {
+      pass:0, fail:0, observation:1, 'needs-review':0, unsupported:0, 'version-mismatch':3, error:0,
+    });
+    assert.deepEqual(observed, ['SHP-001']);
+  });
+
   it('candidate run fails closed on Unicode-version mismatch and stable refusal', async () => {
     const loaded=loadCorpus('corpus/hi-Deva.seed.json',{mode:'seed-draft'});
     const adapter=createNodeTextAdapter();

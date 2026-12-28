@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.11 — strict Unicode profile consistency
+- When explicitly requested, a strict Unicode profile now applies to all required assertions, including truncation; mismatched or unknown adapter Unicode versions remain incomplete (exit 2).
+- Retain version-neutral app-policy checks without a strict profile, optional observation semantics, and required assertion failure/incomplete precedence.
+
 ## 0.1.0-alpha.10 — JUnit diagnostic fidelity
 - Preserve TAB, LF and CR in parsed XML attributes and text with numeric character references, including CRLF evidence.
 - Add a regression covering actual runner output for error and observation messages and adapter names. Existing XML markup escaping and prohibited-code-point placeholders remain unchanged.

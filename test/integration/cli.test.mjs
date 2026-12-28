@@ -18,12 +18,26 @@ describe('CLI integration tests', () => {
   it('prints help and version with exit 0', () => {
     const h = runCliProc(['--help']);
     assert.equal(h.status, 0);
-    assert.match(h.stdout, /IndicLab 0\.1\.0-alpha\.10/);
+    assert.match(h.stdout, /IndicLab 0\.1\.0-alpha\.11/);
     assert.match(h.stdout, /--allow-seed-draft/);
 
     const v = runCliProc(['--version']);
     assert.equal(v.status, 0);
-    assert.match(v.stdout, /^indiclab 0\.1\.0-alpha\.10/);
+    assert.match(v.stdout, /^indiclab 0\.1\.0-alpha\.11/);
+  });
+
+  it('refuses an explicit nonmatching strict profile for native truncation policies', () => {
+    const runtimeVersion = process.versions.unicode;
+    assert.ok(runtimeVersion);
+    const requestedVersion = runtimeVersion.startsWith('18.') ? '17.0.0' : '18.0.0';
+    const res = runCliProc(['run','--allow-seed-draft','--category','truncation',
+      '--strict-profile',requestedVersion,'--format','json']);
+    assert.equal(res.status, 2);
+    const report = JSON.parse(res.stdout);
+    assert.equal(report.body.strictProfile, requestedVersion);
+    assert.equal(report.body.summary.requiredPassed, 0);
+    assert.equal(report.body.summary.requiredCases, 8);
+    assert.equal(report.body.summary.countsByVerdict['version-mismatch'], 8);
   });
 
   it('refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft', () => {

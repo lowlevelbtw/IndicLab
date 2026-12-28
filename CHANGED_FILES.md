@@ -1,3 +1,9 @@
+# Alpha.11 strict-version consistency changes vs alpha.10
+
+- src/core/runner.ts / test/unit/node-text.test.mjs / test/integration/cli.test.mjs
+- package.json / package-lock.json / scripts/pack-smoke.mjs (version only)
+- README.md / PROJECT_STATE.md / KNOWN_LIMITATIONS.md / CHANGELOG.md / docs/12-release-gates.md / CHANGED_FILES.md / SHA256SUMS.txt
+
 # Alpha.10 report fidelity changes vs alpha.9
 
 - src/reporters/junit.ts / test/unit/runner-reporters.test.mjs
