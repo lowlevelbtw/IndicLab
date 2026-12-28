@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.9 — explicit application chunk-policy diagnostics
+- Reject sparse scalar-boundary arrays in the truncation API.
+- Add an independent-boundary chunk verification helper with precise cumulative offsets, invalid boundaries, and zero-based over-budget chunk indexes; unassessable grapheme budgets are null.
+- Preserve runtime `verifyChunks` behavior, all candidate/Unicode profiles, human review requirements and original historical materials.
+
 ## 0.1.0-alpha.8 — independent watchdog reliability correction
 - Separate Node import/readiness startup from the original 1500/3000 ms actual-operation watchdogs. Preserve FIFO/path/output negative controls and direct production file-reader rejection; add controlled delayed-startup and stuck-operation controls.
 - No change to production filesystem bounds or candidate/human/browser/release gates.

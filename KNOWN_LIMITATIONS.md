@@ -1,3 +1,7 @@
+# Current checkpoint (alpha.9) — explicit application chunk policies
+
+`verifyChunksByBoundaries` enforces the caller's explicit, structurally valid scalar boundary policy and never calls the host segmenter. It is not an independent conformance oracle or a linguistic attestation. Cluster-alignment or grapheme-budget evidence is unassessable as declared when reassembly fails or reference cuts split a cluster; the latter budget is reported as null. Existing corpus, Unicode mismatch, human review and physical IME gates remain unchanged. Earlier alpha.8 browser/HarfBuzz evidence below is historical until exact alpha.9 CI is complete.
+
 # Current checkpoint (alpha.8) — Packet 05 development candidate
 
 The candidate corpus remains 67 records / 60 distinct exact scalar sequences, with 26 machine assertion candidates and 41 observations. No native-reviewed corpus, trusted reviewer approvals, real IME evidence, or registry release is claimed. A declared runtime Unicode-version mismatch intentionally returns incomplete (exit 2), not success or a conformance regression.

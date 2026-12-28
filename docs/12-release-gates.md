@@ -1,6 +1,6 @@
 # Packet 05 release checklist
 
-**Status: public alpha.8 source development preview. Registry release not approved.**
+**Status: public alpha.9 source development preview. Registry release not approved.** Alpha.9 adds an explicit chunk policy helper and sparse boundary rejection; earlier alpha.8 evidence remains scoped to the original tested source. Fresh package and diagnostic runs are required.
 
 | Gate | Requirement and current disposition |
 |---|---|

@@ -58,7 +58,7 @@ try {
   const execCli = args => spawnSync(process.execPath,[cliBin,...args],{cwd:consumerDir,encoding:'utf8'});
   const helpRun = execCli(['--help']);
   assert.equal(helpRun.status, 0, `CLI --help failed: ${helpRun.stderr}`);
-  assert.match(helpRun.stdout, /IndicLab 0\.1\.0-alpha\.8/);
+  assert.match(helpRun.stdout, /IndicLab 0\.1\.0-alpha\.9/);
 
   const stableRefuse = execCli(['validate']);
   assert.equal(stableRefuse.status, 2, 'Default stable mode must refuse candidate seed');
@@ -109,11 +109,15 @@ try {
   fs.writeFileSync(
     consumerScript,
     `import assert from 'node:assert/strict';
-import { decodeScalars, scalarOffsetToUtf16, utf16OffsetToScalar, validateCorpus } from 'indiclab';
+import { decodeScalars, scalarOffsetToUtf16, utf16OffsetToScalar, validateCorpus, verifyChunksByBoundaries } from 'indiclab';
 import { startBrowserLab } from 'indiclab/browser';
 import { verifyReviewLedger } from 'indiclab/review';
 assert.equal(typeof verifyReviewLedger,'function');
 assert.equal(typeof startBrowserLab,'function');
+const chunk = verifyChunksByBoundaries('क्षि😀', ['क्','षि','😀'], [0,4,5], 'utf8', 6);
+assert.equal(chunk.reassembled,true);
+assert.equal(chunk.preservesClusters,false);
+assert.deepEqual(chunk.invalidBoundaryOffsets,[2]);
 const d = decodeScalars(['0041', '1F600', '0915', '094D', '0937', '093F']);
 assert.equal(d.scalarCount, 6);
 assert.equal(d.utf16Length, 7);

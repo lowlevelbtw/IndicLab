@@ -1,7 +1,7 @@
 # IndicLab
 
 Candidate-only application-level regression harness for Indian-language software,
-starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.8); not a
+starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.9); not a
 published release.** 67 unreviewed case IDs, 60 distinct exact scalar sequences, 26 machine assertion candidates, 41 observations. No native-speaker review or real IME evidence. Stable mode
 refuses all candidate corpora.
 
@@ -66,7 +66,7 @@ and install the tarball using its actual absolute path:
 
 ```sh
 npm init -y
-npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.8.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.9.tgz
 npm exec --offline -- indiclab --version
 ```
 
@@ -95,6 +95,23 @@ Save the example as `demo.mjs`, then run `node demo.mjs`. This demonstrates
 the helper contract using IndicLab itself; in real regression tests, replace
 the callbacks with your application's actual functions and independently
 specify the expected values.
+
+For chunking regressions, alpha.9 also accepts independently specified scalar
+boundaries instead of silently consulting the host segmenter:
+
+```js
+import { verifyChunksByBoundaries } from 'indiclab';
+const report = verifyChunksByBoundaries('क्षि😀', ['क्', 'षि', '😀'], [0, 4, 5], 'utf8', 6);
+// report.reassembled === true; report.withinBudget === true
+// report.preservesClusters === false; report.invalidBoundaryOffsets = [2]
+```
+
+The caller supplies the independently reviewed or explicitly chosen boundary
+policy for the exact input. This helper reports cumulative scalar offsets,
+invalid boundary offsets and zero-based over-budget chunk indexes without
+normalizing text or calling `Intl.Segmenter`. A grapheme budget that cannot
+be assessed because reassembly or reference alignment failed is `null`, not a
+false pass. The existing `verifyChunks` runtime-observation helper is unchanged.
 
 CLI exit codes: 0 command succeeded/all selected required checks passed,
 1 required assertion failed, 2 invalid/incomplete/version mismatch (takes

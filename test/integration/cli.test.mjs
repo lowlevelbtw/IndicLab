@@ -18,12 +18,12 @@ describe('CLI integration tests', () => {
   it('prints help and version with exit 0', () => {
     const h = runCliProc(['--help']);
     assert.equal(h.status, 0);
-    assert.match(h.stdout, /IndicLab 0\.1\.0-alpha\.8/);
+    assert.match(h.stdout, /IndicLab 0\.1\.0-alpha\.9/);
     assert.match(h.stdout, /--allow-seed-draft/);
 
     const v = runCliProc(['--version']);
     assert.equal(v.status, 0);
-    assert.match(v.stdout, /^indiclab 0\.1\.0-alpha\.8/);
+    assert.match(v.stdout, /^indiclab 0\.1\.0-alpha\.9/);
   });
 
   it('refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft', () => {
