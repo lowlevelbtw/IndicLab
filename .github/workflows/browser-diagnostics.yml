@@ -1,8 +1,16 @@
-name: Optional pinned browser diagnostics (manual)
+name: Pinned browser diagnostics
 
-# Explicit dispatch only. Does not publish, buy services, or claim human visual or IME review.
+# Explicit dispatch or relevant source changes. No publication or human/IME claim.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/browser-diagnostics.yml"
+      - "scripts/p5-browser.mjs"
+      - "ci/browser-toolchain/**"
+      - "src/browser/**"
+      - "web/**"
+      - "corpus/**"
 
 permissions:
   contents: read
