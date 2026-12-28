@@ -21,6 +21,18 @@ npm run pack:smoke
 ```sh
 node dist/cli/index.js assets verify
 node dist/cli/index.js list --allow-seed-draft --profile hi-Deva
+node dist/cli/index.js run --allow-seed-draft --category normalization
+```
+
+Run the diagnostic commands individually. On the pinned Unicode 17 runtime
+the full candidate text suite writes a report but exits 2 (16 passes, ten
+Unicode-version mismatches), Unicode 17 standards exits 0, and Unicode 18
+standards exits 2. Report conversion exits 0 for a valid report. Exit 2 here
+is an intentional incomplete result, not a conformance failure. Do not chain
+expected nonzero commands with `&&` or a fail-fast shell script; use new
+output paths.
+
+```sh
 node dist/cli/index.js run --allow-seed-draft --suite text --format json --out report.json
 node dist/cli/index.js report --input report.json --format junit --out report.xml
 node dist/cli/index.js standards --unicode 17.0.0
@@ -40,11 +52,25 @@ conformance (additional normalization invariants outside the listed rows remain
 unaudited). See `vendor/unicode/manifest.json` for exact sources, hashes, counts
 and third-party license.
 
-A narrower candidate-only normalization workflow can succeed on this runtime:
+## Install the local development package
+
+This preview is not on the registry. After the source build above, create
+the local tarball:
 
 ```sh
-node dist/cli/index.js run --allow-seed-draft --category normalization
+npm pack
 ```
+
+In a separate new application directory, initialize the application (if needed)
+and install the tarball using its actual absolute path:
+
+```sh
+npm init -y
+npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.8.tgz
+npm exec --offline -- indiclab --version
+```
+
+The package has zero runtime dependencies; optional browser tools are separate.
 
 For library consumers, the Node adapter and trusted app-policy helpers expose
 native observations, scalar coordinates, all four budget units, explicit
@@ -54,14 +80,21 @@ clusters. Candidate fixture expectations are independent of the runtime under
 test; never derive your app's expected answer from the same implementation.
 
 ```js
+import assert from 'node:assert/strict';
 import { checkAppTextTarget, truncateGraphemeSafe } from 'indiclab';
 const actual = truncateGraphemeSafe('😀कि', 'utf8', 4); // '😀'
 const result = checkAppTextTarget(
   { roundtrip: s => s, truncate: (s, unit, budget) => truncateGraphemeSafe(s, unit, budget) },
   '😀कि', '😀', 'utf8', 4
 );
-// Expected independently specified by the caller.
+assert.equal(actual, '😀');
+assert.deepEqual(result, { exactRoundtrip: true, exactTruncation: true });
 ```
+
+Save the example as `demo.mjs`, then run `node demo.mjs`. This demonstrates
+the helper contract using IndicLab itself; in real regression tests, replace
+the callbacks with your application's actual functions and independently
+specify the expected values.
 
 CLI exit codes: 0 command succeeded/all selected required checks passed,
 1 required assertion failed, 2 invalid/incomplete/version mismatch (takes
@@ -80,7 +113,7 @@ are separately licensed; see [NOTICE](NOTICE.md) and the preserved
 
 ## Development and release gates
 
-This is a public source development preview, not a registry package or production-readiness certification. Follow [the release checklist](docs/12-release-gates.md) and the [CI documentation](docs/packet05-ci.md) for the executable local checks. The original [CI proposal](docs/05-ci-release.md) is retained unmodified. The native browser matrix, human review and package release gates remain independent of green local tests.
+This is a public source development preview, not a registry package or production-readiness certification. Follow [the release checklist](docs/12-release-gates.md) and the [CI documentation](docs/packet05-ci.md) for the executable local checks. The original [CI proposal](docs/05-ci-release.md) is retained unmodified. The exact public alpha.8 source commit passed all six hosted core jobs ([core run 52248733234](https://github.com/lowlevelbtw/IndicLab/actions/runs/52248733234)) and the real three-engine synthetic observation workflow ([browser run 52248733166](https://github.com/lowlevelbtw/IndicLab/actions/runs/52248733166)): 41 observations per engine, three repeats on pinned Chromium, Firefox and WebKit. This is not visual correctness, native-speaker approval, real IME or physical device evidence. Human review, independent application usefulness and package release remain separate gates.
 
 ## Browser Lab (candidate observations only)
 

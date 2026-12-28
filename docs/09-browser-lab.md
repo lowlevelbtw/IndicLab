@@ -1,9 +1,11 @@
 # Packet 03: local browser observation lab
 
-**Candidate diagnostic preview. No verified browser engine or physical IME
-observations are claimed for this development checkpoint.** A working server,
-TypeScript build, JavaScript syntax and API tests are not evidence that any real
-browser rendered a fixture. Browser binaries must be independently available.
+**Candidate diagnostic preview.** The exact public alpha.8 [browser run 52248733166](https://github.com/lowlevelbtw/IndicLab/actions/runs/52248733166)
+verified 41 synthetic observations per engine in three complete repeats on
+Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5. This is not visual
+correctness, branded browser, real mobile or physical IME evidence. A working
+server, TypeScript build, syntax and API tests alone do not establish actual
+browser execution.
 
 ## Try the static local lab
 
@@ -96,7 +98,9 @@ fallback on an individual glyph is not proved by them. The sample geometry
 can be affected by shaping, rasterization, browser and OS fonts. No same-engine
 screenshot is a universal reference. Native review for reph, mark placement,
 conjuncts and clipping is still required. Optional CDP glyph diagnostics,
-licensed Latin-only asset, screenshots and HarfBuzz remain future work.
+licensed Latin-only asset and screenshots remain future work. Optional trusted
+HarfBuzz diagnostics are implemented; no actual hb-shape run is claimed. See
+[HarfBuzz workflow](11-harfbuzz.md).
 
 ## Threat and evidence boundaries
 
@@ -110,7 +114,8 @@ local checkout, not a malicious bundled asset directory. There is no public
 network listener and no remote font fetch. Do not use a reverse proxy to share
 this local preview.
 
-No actual engine, human reviewer, visual or IME results may be claimed unless
-obtained and recorded separately. On this environment pinned engine executables
-were unavailable; an official Chromium download attempt had failed. The
-optional adapter reports absence rather than replacing missing evidence.
+Actual engine, human reviewer, visual or IME results require their own evidence.
+During the earlier local preparation, pinned engine executables were unavailable
+and a Chromium download attempt failed. The later exact hosted workflow linked
+above verifies synthetic engine observations only. The optional adapter reports
+absence rather than replacing missing evidence.
