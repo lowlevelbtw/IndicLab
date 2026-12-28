@@ -1,0 +1,423 @@
+{
+  "scope": "actual editor state commands through their exported functions, no DOM/physical keyboard; app-specific deletion granularity may differ from Unicode 17; no confirmed upstream defect",
+  "versions": {
+    "node_modules/@codemirror/commands": "6.11.2",
+    "node_modules/@codemirror/language": "6.13.1",
+    "node_modules/@codemirror/state": "6.7.6",
+    "node_modules/@codemirror/streamparser": "6.0.0",
+    "node_modules/@codemirror/view": "6.44.5",
+    "node_modules/@marijn/find-cluster-break": "1.0.4",
+    "node_modules/prosemirror-commands": "1.7.3",
+    "node_modules/prosemirror-model": "1.26.0",
+    "node_modules/prosemirror-state": "1.4.4",
+    "node_modules/prosemirror-transform": "1.14.0",
+    "node_modules/prosemirror-view": "1.46.0"
+  },
+  "observations": [
+    {
+      "id": "ASCII-control",
+      "scalars": [
+        "0061"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xay",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "xy",
+        "wholeFirstCluster": true,
+        "backward": {
+          "handled": true,
+          "actual": "xy",
+          "anchor": 1
+        },
+        "expectedWholeLastCluster": "xy",
+        "wholeLastCluster": true,
+        "forwardBreakUtf16": 2,
+        "expectedForwardBreakUtf16": 2
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xay",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "emoji-control",
+      "scalars": [
+        "1F600"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "x😀y",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "xy",
+        "wholeFirstCluster": true,
+        "backward": {
+          "handled": true,
+          "actual": "xy",
+          "anchor": 1
+        },
+        "expectedWholeLastCluster": "xy",
+        "wholeLastCluster": true,
+        "forwardBreakUtf16": 3,
+        "expectedForwardBreakUtf16": 3
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "x😀y",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-001",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "093F"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xक्षिy",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xषिy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "xy",
+        "wholeFirstCluster": false,
+        "backward": {
+          "handled": true,
+          "actual": "xक्षy",
+          "anchor": 4
+        },
+        "expectedWholeLastCluster": "xy",
+        "wholeLastCluster": false,
+        "forwardBreakUtf16": 3,
+        "expectedForwardBreakUtf16": 5
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xक्षिy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-002",
+      "scalars": [
+        "0928",
+        "092E",
+        "0938",
+        "094D",
+        "0924",
+        "0947"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xनमस्तेy",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xमस्तेy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "xमस्तेy",
+        "wholeFirstCluster": true,
+        "backward": {
+          "handled": true,
+          "actual": "xनमस्तy",
+          "anchor": 6
+        },
+        "expectedWholeLastCluster": "xनमy",
+        "wholeLastCluster": false,
+        "forwardBreakUtf16": 2,
+        "expectedForwardBreakUtf16": 2
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xनमस्तेy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-003",
+      "scalars": [
+        "0915",
+        "094D",
+        "200C",
+        "0937"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xक्‌षy",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xषy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "xषy",
+        "wholeFirstCluster": true,
+        "backward": {
+          "handled": true,
+          "actual": "xक्‌y",
+          "anchor": 4
+        },
+        "expectedWholeLastCluster": "xक्‌y",
+        "wholeLastCluster": true,
+        "forwardBreakUtf16": 4,
+        "expectedForwardBreakUtf16": 4
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xक्‌षy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-004",
+      "scalars": [
+        "0915",
+        "094D",
+        "200D",
+        "0937"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xक्‍षy",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "xy",
+        "wholeFirstCluster": true,
+        "backward": {
+          "handled": true,
+          "actual": "xकy",
+          "anchor": 2
+        },
+        "expectedWholeLastCluster": "xy",
+        "wholeLastCluster": false,
+        "forwardBreakUtf16": 5,
+        "expectedForwardBreakUtf16": 5
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xक्‍षy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-005",
+      "scalars": [
+        "0915",
+        "093F"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xकिy",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "xy",
+        "wholeFirstCluster": true,
+        "backward": {
+          "handled": true,
+          "actual": "xकy",
+          "anchor": 2
+        },
+        "expectedWholeLastCluster": "xy",
+        "wholeLastCluster": false,
+        "forwardBreakUtf16": 3,
+        "expectedForwardBreakUtf16": 3
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xकिy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-006",
+      "scalars": [
+        "0041",
+        "1F600",
+        "0915",
+        "094D",
+        "0937"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xA😀क्षy",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "x😀क्षy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "x😀क्षy",
+        "wholeFirstCluster": true,
+        "backward": {
+          "handled": true,
+          "actual": "xA😀क्y",
+          "anchor": 6
+        },
+        "expectedWholeLastCluster": "xA😀y",
+        "wholeLastCluster": false,
+        "forwardBreakUtf16": 2,
+        "expectedForwardBreakUtf16": 2
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xA😀क्षy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-008",
+      "scalars": [
+        "0915",
+        "094D",
+        "000D",
+        "000A",
+        "092E",
+        "093E"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xक्\nमाy",
+        "initialDocumentEqualsInput": false,
+        "forward": {
+          "handled": true,
+          "actual": "x\nमाy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "x\nमाy",
+        "wholeFirstCluster": true,
+        "backward": {
+          "handled": true,
+          "actual": "xक्\nमy",
+          "anchor": 5
+        },
+        "expectedWholeLastCluster": "xक्\ny",
+        "wholeLastCluster": false,
+        "forwardBreakUtf16": 3,
+        "expectedForwardBreakUtf16": 3
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xक्\r\nमाy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-009",
+      "scalars": [
+        "093F",
+        "0915",
+        "093E"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xिकाy",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xकाy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": null,
+        "wholeFirstCluster": null,
+        "backward": {
+          "handled": true,
+          "actual": "xिकy",
+          "anchor": 3
+        },
+        "expectedWholeLastCluster": "xिy",
+        "wholeLastCluster": false,
+        "forwardBreakUtf16": 2,
+        "expectedForwardBreakUtf16": null
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xिकाy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    },
+    {
+      "id": "GRA-010",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "1F1EE",
+        "1F1F3",
+        "092E"
+      ],
+      "reference": "unicode-segmenter 0.17.3 / Unicode 17 differential, not native-reviewed Unicode18 or an editor-specific contract",
+      "codemirror": {
+        "initialDocument": "xक्ष🇮🇳मy",
+        "initialDocumentEqualsInput": true,
+        "forward": {
+          "handled": true,
+          "actual": "xष🇮🇳मy",
+          "anchor": 1
+        },
+        "expectedWholeFirstCluster": "x🇮🇳मy",
+        "wholeFirstCluster": false,
+        "backward": {
+          "handled": true,
+          "actual": "xक्ष🇮🇳y",
+          "anchor": 8
+        },
+        "expectedWholeLastCluster": "xक्ष🇮🇳y",
+        "wholeLastCluster": true,
+        "forwardBreakUtf16": 3,
+        "expectedForwardBreakUtf16": 4
+      },
+      "prosemirror": {
+        "handled": true,
+        "roundtrip": "xक्ष🇮🇳मy",
+        "actual": "xy",
+        "expected": "xy",
+        "explicitSelectionExact": true
+      }
+    }
+  ]
+}
