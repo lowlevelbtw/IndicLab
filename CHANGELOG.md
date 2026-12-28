@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.10 — JUnit diagnostic fidelity
+- Preserve TAB, LF and CR in parsed XML attributes and text with numeric character references, including CRLF evidence.
+- Add a regression covering actual runner output for error and observation messages and adapter names. Existing XML markup escaping and prohibited-code-point placeholders remain unchanged.
+
 ## 0.1.0-alpha.9 — explicit application chunk-policy diagnostics
 - Reject sparse scalar-boundary arrays in the truncation API.
 - Add an independent-boundary chunk verification helper with precise cumulative offsets, invalid boundaries, and zero-based over-budget chunk indexes; unassessable grapheme budgets are null.

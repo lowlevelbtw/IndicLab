@@ -1,9 +1,11 @@
 # Public source development preview
 
-IndicLab 0.1.0-alpha.9, Apache-2.0 for original code, synthetic fixtures and documentation. Public source preview authorized 2026-12-28; npm publication remains disabled. Unicode and Noto data retain separate notices.
+IndicLab 0.1.0-alpha.10, Apache-2.0 for original code, synthetic fixtures and documentation. Public source preview authorized 2026-12-28; npm publication remains disabled. Unicode and Noto data retain separate notices.
 
 Before the public integration, Node 22 and 24 each passed 80/80 native tests, and actual offline package consumer checks passed. The official Unicode 17 normalization/grapheme tests had zero mismatches on matching Unicode 17 runtime; Unicode 18 data differed on that runtime and is reported as version mismatch, not conformance failure. 67 candidate IDs represent 60 exact distinct sequences; zero native reviewer approvals. Pinned browser and HarfBuzz executable unavailable locally; no visual, IME or stable linguistic corpus claim. Hosted CI and human review remain required. Local evidence is a historical development checkpoint; licensing/metadata and documentation updates require fresh package checks.
 
 Public follow-up: the exact prior alpha.8 core CI passed all six jobs [run 52269538078](https://github.com/lowlevelbtw/IndicLab/actions/runs/52269538078), real three-engine synthetic browser observations and actual HarfBuzz diagnostics are verified in the release checklist and evidence. The [external component evaluation](docs/packet05-external-component-evidence.md) is recorded; human/native/IME, two confirmed uncovered application defects and independent release signoff remain open. Historical preparation claims above are scoped to their earlier checkpoints.
 
-Alpha.9 development follow-up: new explicit application chunk-policy diagnostics and a sparse-boundary validation correction. Existing corpus/oracle files, detached review ledger, and original planning materials are unchanged. Fresh package and browser verification required.
+Alpha.9 development follow-up: new explicit application chunk-policy diagnostics and a sparse-boundary validation correction. Existing corpus/oracle files, detached review ledger, and original planning materials are unchanged. The exact alpha.9 core [run 52297350065](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350065) passed all six jobs and real three-engine browser [run 52297350146](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350146) passed.
+
+Alpha.10 follow-up: XML character references preserve diagnostic TAB/LF/CR through JUnit XML parsing. The same candidate corpus and release gates remain in force; fresh exact-version CI is required.

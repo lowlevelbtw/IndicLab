@@ -157,6 +157,32 @@ describe('runner exit-code contract and reporters', () => {
     );
   });
 
+  it('preserves XML attribute whitespace in diagnostic messages and adapter names', async () => {
+    // XML parsers normalize raw TAB/LF/CR in attributes to spaces. Numeric
+    // character references preserve the exact code points, including CRLF.
+    const text = 'before\tक\nafter\r\n😀 & < > " \'';
+    const expected = 'before&#x9;क&#xA;after&#xD;&#xA;😀 &amp; &lt; &gt; &quot; &apos;';
+    assert.equal(escapeXml(text), expected);
+    // A literal character-reference-shaped string must remain literal text.
+    assert.equal(escapeXml('literal &#x9;'), 'literal &amp;#x9;');
+
+    const loaded = loadCorpus(SEED_PATH, { mode: 'seed-draft' });
+    const cases = loaded.corpus.cases.filter(c => c.id === 'NOR-001' || c.id === 'SHP-001');
+    const report = await runCases(cases, {
+      ...makePassingMockAdapter(),
+      id: 'Deva\tadapter\n1\r2',
+      probe: c => ({
+        kind: c.id === 'NOR-001' ? 'error' : 'observation',
+        message: text,
+      }),
+    }, { mode: 'seed-draft' });
+    const xml = formatJunitReport(report);
+    assert.ok(xml.includes('name="adapterId" value="Deva&#x9;adapter&#xA;1&#xD;2"'));
+    assert.ok(xml.includes(`<error message="${expected}" type="error">`));
+    assert.ok(xml.includes(`<skipped message="${expected}" type="observation" />`));
+    assert.equal(report.body.exitCode, EXIT_CODES.ERROR);
+  });
+
   it('escapes XML 1.0 special chars and illegal control chars in JUnit and sanitizes CLI output', async () => {
     const escaped = escapeXml('<tag attr="x&\'y">\x00\x07\x0B\x1F\x7F</tag>');
     assert.ok(!escaped.includes('\x00'));

@@ -1,3 +1,10 @@
+# Alpha.10 report fidelity changes vs alpha.9
+
+- src/reporters/junit.ts / test/unit/runner-reporters.test.mjs
+- package.json / package-lock.json / src/core/runner.ts (version only)
+- test/integration/cli.test.mjs / scripts/pack-smoke.mjs (version assertions only)
+- README.md / PROJECT_STATE.md / KNOWN_LIMITATIONS.md / CHANGELOG.md / docs/12-release-gates.md / CHANGED_FILES.md / SHA256SUMS.txt
+
 # Alpha.8 watchdog-only changes vs frozen alpha.7
 
 - test/helpers/bounded-operation.mjs

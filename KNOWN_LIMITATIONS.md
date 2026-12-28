@@ -1,6 +1,10 @@
+# Current checkpoint (alpha.10) — JUnit diagnostic fidelity
+
+XML parsing now preserves TAB, LF and CR in adapter metadata and diagnostic attributes, rather than replacing them with spaces. XML-illegal code points continue to be represented by placeholders; JSON remains the canonical full report. Fresh exact-version CI and external human release gates remain required.
+
 # Current checkpoint (alpha.9) — explicit application chunk policies
 
-`verifyChunksByBoundaries` enforces the caller's explicit, structurally valid scalar boundary policy and never calls the host segmenter. It is not an independent conformance oracle or a linguistic attestation. Cluster-alignment or grapheme-budget evidence is unassessable as declared when reassembly fails or reference cuts split a cluster; the latter budget is reported as null. Existing corpus, Unicode mismatch, human review and physical IME gates remain unchanged. Earlier alpha.8 browser/HarfBuzz evidence below is historical until exact alpha.9 CI is complete.
+`verifyChunksByBoundaries` enforces the caller's explicit, structurally valid scalar boundary policy and never calls the host segmenter. It is not an independent conformance oracle or a linguistic attestation. Cluster-alignment or grapheme-budget evidence is unassessable as declared when reassembly fails or reference cuts split a cluster; the latter budget is reported as null. Existing corpus, Unicode mismatch, human review and physical IME gates remain unchanged. Exact alpha.9 hosted core and browser diagnostics passed (see release checklist); earlier alpha.8 HarfBuzz evidence remains historical.
 
 # Current checkpoint (alpha.8) — Packet 05 development candidate
 

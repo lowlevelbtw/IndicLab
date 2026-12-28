@@ -1,13 +1,13 @@
 # Packet 05 release checklist
 
-**Status: public alpha.9 source development preview. Registry release not approved.** Alpha.9 adds an explicit chunk policy helper and sparse boundary rejection; earlier alpha.8 evidence remains scoped to the original tested source. Fresh package and diagnostic runs are required.
+**Status: alpha.10 source development preview. Registry release not approved.** Alpha.10 preserves whitespace in parsed JUnit diagnostics; the exact prior alpha.9 source passed [all six core jobs](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350065). Fresh exact-version package and diagnostic runs are required.
 
 | Gate | Requirement and current disposition |
 |---|---|
 | G0 owner | Source preview approved with Apache-2.0 for original materials; third-party notices retained. Separate registry name and release authorization remain pending. |
 | G1 integrity | Development candidate only: 67 case IDs / 60 exact unique scalar arrays; 37 historical cases preserved; all draft, ledger empty. Local fixture/schema/manifest tests are not stable corpus review. |
 | G2 correctness | Native candidate assertion checks and version-gated official published Unicode data rows; required grapheme checks are incomplete on Unicode 17 for draft Unicode 18 oracles. Mutation and boundary evidence is separate. Full conformance is not claimed. |
-| G3 browsers | COMPLETE for alpha.8 hosted synthetic diagnostics: [browser run 52248733166](https://github.com/lowlevelbtw/IndicLab/actions/runs/52248733166) on commit 008d9a2a0aa9ed66e66e1b83de916c608f9f9da03cb3d52cf08b8895100435f9 repeated the 41-fixture observation matrix three times on Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5. No visual correctness, branded browser, real mobile or physical IME evidence. |
+| G3 browsers | COMPLETE for exact prior alpha.9 hosted synthetic diagnostics: [browser run 52297350146](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350146) on commit 24a33c0f3284d76ab2b7e05f6094e8c9d9e0ae90da8290627eaaba18605e9338 repeated the 41-fixture observation matrix three times on Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5. No visual correctness, branded browser, real mobile or physical IME evidence. |
 | G4 human | BLOCKED: zero authentic native-review approvals; no two real IME configurations, no human linguistic or visual signoff. |
 | G5 security | Local bounded-input/output, path, escaping, contract and mutation checks must pass. Dependency audit and static review are recorded with scope; no claim that testing establishes security or OS isolation of trusted adapters. |
 | G6 distribution | Clean installation, TypeScript build, native tests, offline tarball consumer, data/asset hashes, dependency inventory, SBOM, and exact-version evidence. Registry release remains gated by G0 and G8. |

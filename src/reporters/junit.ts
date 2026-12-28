@@ -4,7 +4,9 @@ import type { CaseResult, RunReport } from '../core/types.js';
  * Escapes a string for safe inclusion in XML 1.0 attributes and text nodes.
  * Replaces XML 1.0 disallowed control characters (0x00-0x08, 0x0B, 0x0C,
  * 0x0E-0x1F, 0x7F, 0xFFFE, 0xFFFF) with explicit U+XXXX placeholders so
- * untrusted inputs can never produce malformed XML.
+ * untrusted inputs can never produce malformed XML. Encodes TAB, LF and CR
+ * as character references so XML attribute and line-ending normalization
+ * cannot silently alter diagnostic text.
  */
 export function escapeXml(input: string): string {
   let out = '';
@@ -39,6 +41,15 @@ export function escapeXml(input: string): string {
       continue;
     }
     switch (code) {
+      case 0x09: // TAB
+        out += '&#x9;';
+        break;
+      case 0x0a: // LF
+        out += '&#xA;';
+        break;
+      case 0x0d: // CR
+        out += '&#xD;';
+        break;
       case 0x26: // &
         out += '&amp;';
         break;

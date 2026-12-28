@@ -1,7 +1,7 @@
 # IndicLab
 
 Candidate-only application-level regression harness for Indian-language software,
-starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.9); not a
+starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.10); not a
 published release.** 67 unreviewed case IDs, 60 distinct exact scalar sequences, 26 machine assertion candidates, 41 observations. No native-speaker review or real IME evidence. Stable mode
 refuses all candidate corpora.
 
@@ -66,7 +66,7 @@ and install the tarball using its actual absolute path:
 
 ```sh
 npm init -y
-npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.9.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.10.tgz
 npm exec --offline -- indiclab --version
 ```
 
@@ -130,7 +130,7 @@ are separately licensed; see [NOTICE](NOTICE.md) and the preserved
 
 ## Development and release gates
 
-This is a public source development preview, not a registry package or production-readiness certification. Follow [the release checklist](docs/12-release-gates.md) and the [CI documentation](docs/packet05-ci.md) for the executable local checks. The original [CI proposal](docs/05-ci-release.md) is retained unmodified. The exact public alpha.8 source commit passed all six hosted core jobs ([core run 52248733234](https://github.com/lowlevelbtw/IndicLab/actions/runs/52248733234)) and the real three-engine synthetic observation workflow ([browser run 52248733166](https://github.com/lowlevelbtw/IndicLab/actions/runs/52248733166)): 41 observations per engine, three repeats on pinned Chromium, Firefox and WebKit. This is not visual correctness, native-speaker approval, real IME or physical device evidence. Human review, independent application usefulness and package release remain separate gates.
+This is a public source development preview, not a registry package or production-readiness certification. Follow [the release checklist](docs/12-release-gates.md) and the [CI documentation](docs/packet05-ci.md) for the executable local checks. The original [CI proposal](docs/05-ci-release.md) is retained unmodified. The exact previous public alpha.9 source passed all six hosted core jobs ([core run 52297350065](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350065)) and the real three-engine synthetic observation workflow ([browser run 52297350146](https://github.com/lowlevelbtw/IndicLab/actions/runs/52297350146)): 41 observations per engine, three repeats on pinned Chromium, Firefox and WebKit. This is not visual correctness, native-speaker approval, real IME or physical device evidence. Alpha.10 preserves TAB, LF and CR in parsed JUnit diagnostic attributes; fresh exact-version CI is required. Human review, independent application usefulness and package release remain separate gates.
 
 ## Browser Lab (candidate observations only)
 
