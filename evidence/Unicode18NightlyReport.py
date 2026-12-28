@@ -31,7 +31,7 @@ for version in ("17.0.0", "18.0.0"):
     r = load(stem + ".json")["body"]
     s = r["summary"]
     insist(r["mode"] == "seed-draft" and r["strictProfile"] == version, "Report profile mismatch")
-    insist(r["adapter"]["unicodeVersion"] == "18.0", "Adapter version mismatch")
+    insist(r["adapter"]["unicodeVersion"] == "18.0.0", "Adapter version mismatch")
     insist(s["requiredCases"] == 26 and s["totalCases"] == 26 and s["optionalCases"] == 0, "Unexpected selected count")
     insist(len(r["results"]) == 26 and all(x["required"] for x in r["results"]), "Candidate case count")
     insist(code(stem) == r["exitCode"], "CLI/report exit mismatch")
