@@ -42,6 +42,7 @@
     "schemas/fixture.schema.json",
     "docs/04-corpus-review.md",
     "README.md",
+    "LICENSE",
     "NOTICE.md",
     "vendor/unicode",
     "web",

@@ -20,6 +20,8 @@ const npm=(args,cwd)=>{
 const write=(file,value)=>fs.writeFileSync(path.join(out,file),JSON.stringify(value,null,2)+'\n',{flag:'wx'});
 const pkg=json(path.join(root,'package.json'));
 assert.equal(pkg.private,true,'Draft checkpoint must not be publishable');
+assert.equal(pkg.license,'Apache-2.0');
+assert.ok(pkg.files.includes('LICENSE'),'Owner-approved license must be explicitly allowlisted');
 assert.deepEqual(pkg.dependencies,{});
 assert.equal(pkg.peerDependencies.playwright,'1.62.1');
 assert.equal(pkg.peerDependenciesMeta.playwright.optional,true);
@@ -79,5 +81,5 @@ for(const [scope,rel] of projects){
   assert.match(parsed.spdxVersion,/^SPDX-/);
   write(`sbom-${scope}.spdx.json`,parsed);
 }
-write('dependency-inventory.json',{scope:'Separate lock graphs; browser toolchain not part of runtime tarball. License declarations observed, not legal clearance.',runtimeDependencies:0,optionalPeer:'playwright@1.62.1',projectLicense:'owner approval pending',dependencies:deps});
-console.log(JSON.stringify({kind:'release-inventory',packageFiles:pack.files.length,packageBytes:pack.size,dependencyRecords:deps.length,locks:projects.length,projectLicense:'pending'}));
+write('dependency-inventory.json',{scope:'Separate lock graphs; browser toolchain not part of runtime tarball. License declarations observed, not legal clearance.',runtimeDependencies:0,optionalPeer:'playwright@1.62.1',projectLicense:pkg.license,dependencies:deps});
+console.log(JSON.stringify({kind:'release-inventory',packageFiles:pack.files.length,packageBytes:pack.size,dependencyRecords:deps.length,locks:projects.length,projectLicense:pkg.license}));

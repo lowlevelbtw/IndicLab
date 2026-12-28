@@ -32,17 +32,19 @@ try {
   const installRes = npmRun(['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', tarballPath], consumerDir);
   assert.equal(installRes.status, 0, `Consumer npm install failed: ${installRes.stderr}`);
 
-  // Verify referenced license doc and NOTICE.md are included in installed tarball (ILAB-10)
+  // Verify project license, historical corpus-governance document and third-party NOTICE.
   const installedRoot = path.join(consumerDir, 'node_modules', 'indiclab');
   assert.ok(
     fs.existsSync(path.join(installedRoot, 'docs', '04-corpus-review.md')),
-    'Referenced license file docs/04-corpus-review.md missing from packed tarball',
+    'Historical corpus-governance document missing from packed tarball',
   );
   assert.ok(
     fs.existsSync(path.join(installedRoot, 'NOTICE.md')),
     'NOTICE.md missing from packed tarball',
   );
 
+  assert.deepEqual(fs.readFileSync(path.join(installedRoot,'LICENSE')), fs.readFileSync(path.join(projectRoot,'LICENSE')), 'Installed project LICENSE differs');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(installedRoot,'package.json'),'utf8')).license,'Apache-2.0');
   assert.ok(fs.existsSync(path.join(installedRoot,'web','index.html')));
   assert.ok(fs.existsSync(path.join(installedRoot,'web','fonts','manifest.json')));
   assert.ok(fs.existsSync(path.join(installedRoot,'docs','09-browser-lab.md')));
