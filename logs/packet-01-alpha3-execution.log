@@ -1,0 +1,549 @@
+=== INDICLAB PACKET 01 ALPHA.3 EXECUTION LOG ===
+UTC: 2026-12-23T14:37:57Z
+
+=== ENVIRONMENT ===
+Linux ace 6.12.105+ #1 SMP Sat Sep 19 19:37:41 UTC 2026 x86_64 GNU/Linux
+v18.20.4
+9.2.0
+{"node":"18.20.4","acorn":"8.8.1","ada":"2.7.8","ares":"1.18.1","base64":"0.5.2","brotli":"1.0.9","cjs_module_lexer":"1.2.2","cldr":"42.0","icu":"72.1","llhttp":"6.1.1","modules":"108","napi":"9","nghttp2":"1.52.0","openssl":"3.0.22","simdutf":"5.2.4","tz":"2022e","unicode":"15.0","uv":"1.44.2","uvwasi":"0.0.19","v8":"10.2.154.26-node.37","zlib":"1.2.13"}
+Python 3.11.2
+
+=== PRIOR ARCHIVE SHA-256 CHECK ===
+40f0e9bc8c25fc8d69fd9c04bb06e942a4796810312afb7c1396def5b94ce8a4  /working_dir/c_0accd6024c79d589/user_uploaded_files/ttl=63d/user_uploaded/IndicLab_Engineering_Handoff_v0.1.zip
+e08157fad6148fa5b082f324f2619d8936cc69106b244ac2cb69d6bb7606b954  /working_dir/c_0accd6024c79d589/artifacts/file_generation/ttl=63d/output/IndicLab_Packet01_Foundations_v0.1.0-alpha.1.zip
+098f6b9f775e7655108ea5d0acc98743b91b71b24d5ff011b71a9f24566bc00e  /working_dir/c_0accd6024c79d589/user_uploaded_files/ttl=63d/user_uploaded/IndicLab_Packet01_Independent_Audit_and_Corrections.zip
+340145594318dacdf27db1b0c2f3b5769a4b30089a7f18685d20d97430e2758d  /working_dir/c_0accd6024c79d589/artifacts/file_generation/ttl=63d/output/IndicLab_Packet01_Foundations_v0.1.0-alpha.2.zip
+
+=== 15/15 ORIGINAL BASELINE CHECK ===
+README.md: FAILED
+corpus/hi-Deva.seed.json: OK
+docs/01-research.md: OK
+docs/02-product.md: OK
+docs/03-architecture.md: OK
+docs/04-corpus-review.md: OK
+docs/05-ci-release.md: OK
+docs/06-contributing-security.md: OK
+docs/07-gemini-prompts.md: OK
+docs/08-verification.md: OK
+evidence.txt: OK
+schemas/fixture.schema.json: OK
+tools/check_seed.py: OK
+tools/make_seed.py: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+
+=== BEFORE: alpha3-hardening.test.mjs AGAINST alpha.2 ===
+TAP version 13
+# Subtest: Packet 01 alpha.3 Deep Hardening Regressions
+    # Subtest: canonicalJsonStringify rejects cycles, non-finite numbers, BigInt, and non-plain objects (Date/Map/Set/RegExp)
+    not ok 1 - canonicalJsonStringify rejects cycles, non-finite numbers, BigInt, and non-plain objects (Date/Map/Set/RegExp)
+      ---
+      duration_ms: 12.12774
+      location: 'file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:49:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + Comparison {}
+        - Comparison {
+        -   code: 'CYCLIC_DATA'
+        - }
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        code: 'CYCLIC_DATA'
+      actual:
+      error: 'Maximum call stack size exceeded'
+      name: 'RangeError'
+      stack: |-
+        Function.isArray (<anonymous>)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:10:15)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:21:46)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:21:46)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:21:46)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:21:46)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:21:46)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:21:46)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:21:46)
+        canonicalJsonStringify (file:///working_dir/c_0accd6024c79d589/work/alpha2-ref/IndicLab/dist/core/canonical.js:21:46)
+      operator: 'throws'
+      stack: |-
+        TestContext.<anonymous> (file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:52:12)
+        Test.runInAsyncScope (node:async_hooks:203:9)
+        Test.run (node:internal/test_runner/test:631:25)
+        Test.start (node:internal/test_runner/test:542:17)
+        node:internal/test_runner/test:946:71
+        node:internal/per_context/primordials:487:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:455:29)
+        node:internal/per_context/primordials:487:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: validateRunReport rejects loose timestamps, category/oracle mismatch, unpaired surrogates in message, and invalid environment values
+    not ok 2 - validateRunReport rejects loose timestamps, category/oracle mismatch, unpaired surrogates in message, and invalid environment values
+      ---
+      duration_ms: 7.401316
+      location: 'file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:61:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:68:12)
+        async Test.run (node:internal/test_runner/test:632:9)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:374:7)
+      ...
+    # Subtest: runner rejects non-plain observation objects, invalid adapter.environment, non-ascending boundaries, and explicit empty filters
+    not ok 3 - runner rejects non-plain observation objects, invalid adapter.environment, non-ascending boundaries, and explicit empty filters
+      ---
+      duration_ms: 2.916766
+      location: 'file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:104:12)
+        async Test.run (node:internal/test_runner/test:632:9)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:374:7)
+      ...
+    # Subtest: escapeXml replaces lone UTF-16 surrogates while preserving valid astral surrogate pairs
+    not ok 4 - escapeXml replaces lone UTF-16 surrogates while preserving valid astral surrogate pairs
+      ---
+      duration_ms: 0.921392
+      location: 'file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:138:3'
+      failureType: 'testCodeFailure'
+      error: 'false == true'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:141:12)
+        Test.runInAsyncScope (node:async_hooks:203:9)
+        Test.run (node:internal/test_runner/test:631:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:374:18)
+        Test.postRun (node:internal/test_runner/test:715:19)
+        Test.run (node:internal/test_runner/test:673:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:374:7)
+      ...
+    # Subtest: sanitizeTerminalText neutralizes bidi override controls while preserving ZWJ/ZWNJ
+    not ok 5 - sanitizeTerminalText neutralizes bidi override controls while preserving ZWJ/ZWNJ
+      ---
+      duration_ms: 0.433855
+      location: 'file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:145:3'
+      failureType: 'testCodeFailure'
+      error: 'false == true'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:148:12)
+        Test.runInAsyncScope (node:async_hooks:203:9)
+        Test.run (node:internal/test_runner/test:631:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:374:18)
+        Test.postRun (node:internal/test_runner/test:715:19)
+        Test.run (node:internal/test_runner/test:673:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:374:7)
+      ...
+    # Subtest: assertNotOverwritingInput detects hardlink aliases to protected input files
+    not ok 6 - assertNotOverwritingInput detects hardlink aliases to protected input files
+      ---
+      duration_ms: 2.446166
+      location: 'file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:153:3'
+      failureType: 'testCodeFailure'
+      error: 'Missing expected exception.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        code: 'OVERWRITE_INPUT_REFUSED'
+      operator: 'throws'
+      stack: |-
+        TestContext.<anonymous> (file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:160:14)
+        Test.runInAsyncScope (node:async_hooks:203:9)
+        Test.run (node:internal/test_runner/test:631:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:374:18)
+        Test.postRun (node:internal/test_runner/test:715:19)
+        Test.run (node:internal/test_runner/test:673:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:374:7)
+      ...
+    # Subtest: validateCorpus rejects malformed https:// URLs without hostname
+    not ok 7 - validateCorpus rejects malformed https:// URLs without hostname
+      ---
+      duration_ms: 1.451918
+      location: 'file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:168:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:172:12)
+        Test.runInAsyncScope (node:async_hooks:203:9)
+        Test.run (node:internal/test_runner/test:631:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:374:18)
+        Test.postRun (node:internal/test_runner/test:715:19)
+        Test.run (node:internal/test_runner/test:673:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:374:7)
+      ...
+    1..7
+not ok 1 - Packet 01 alpha.3 Deep Hardening Regressions
+  ---
+  duration_ms: 30.388059
+  type: 'suite'
+  location: 'file:///working_dir/c_0accd6024c79d589/work/indiclab-alpha3/IndicLab/test/unit/alpha3-hardening.test.mjs:48:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.272198
+EXIT=1
+
+=== CLEAN INSTALL ===
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'indiclab@0.1.0-alpha.3',
+npm WARN EBADENGINE   required: { node: '>=22.0.0' },
+npm WARN EBADENGINE   current: { node: 'v18.20.4', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 3 packages in 322ms
+
+=== TYPECHECK ===
+
+> indiclab@0.1.0-alpha.3 typecheck
+> tsc --noEmit
+
+
+=== BUILD ===
+
+> indiclab@0.1.0-alpha.3 build
+> npm run clean && tsc -p tsconfig.json && node scripts/chmod-cli.mjs
+
+
+> indiclab@0.1.0-alpha.3 clean
+> node -e "import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))"
+
+
+=== FULL TEST SUITE (npm test) ===
+
+> indiclab@0.1.0-alpha.3 test
+> npm run test:unit && npm run test:integration
+
+
+> indiclab@0.1.0-alpha.3 test:unit
+> node --test test/unit/*.test.mjs
+
+TAP version 13
+# Subtest: Packet 01 alpha.3 Deep Hardening Regressions
+    # Subtest: canonicalJsonStringify rejects cycles, non-finite numbers, BigInt, and non-plain objects (Date/Map/Set/RegExp)
+    ok 1 - canonicalJsonStringify rejects cycles, non-finite numbers, BigInt, and non-plain objects (Date/Map/Set/RegExp)
+      ---
+      duration_ms: 2.388686
+      ...
+    # Subtest: validateRunReport rejects loose timestamps, category/oracle mismatch, unpaired surrogates in message, and invalid environment values
+    ok 2 - validateRunReport rejects loose timestamps, category/oracle mismatch, unpaired surrogates in message, and invalid environment values
+      ---
+      duration_ms: 10.584016
+      ...
+    # Subtest: runner rejects non-plain observation objects, invalid adapter.environment, non-ascending boundaries, and explicit empty filters
+    ok 3 - runner rejects non-plain observation objects, invalid adapter.environment, non-ascending boundaries, and explicit empty filters
+      ---
+      duration_ms: 2.479606
+      ...
+    # Subtest: escapeXml replaces lone UTF-16 surrogates while preserving valid astral surrogate pairs
+    ok 4 - escapeXml replaces lone UTF-16 surrogates while preserving valid astral surrogate pairs
+      ---
+      duration_ms: 0.287313
+      ...
+    # Subtest: sanitizeTerminalText neutralizes bidi override controls while preserving ZWJ/ZWNJ
+    ok 5 - sanitizeTerminalText neutralizes bidi override controls while preserving ZWJ/ZWNJ
+      ---
+      duration_ms: 0.435283
+      ...
+    # Subtest: assertNotOverwritingInput detects hardlink aliases to protected input files
+    ok 6 - assertNotOverwritingInput detects hardlink aliases to protected input files
+      ---
+      duration_ms: 2.34473
+      ...
+    # Subtest: validateCorpus rejects malformed https:// URLs without hostname
+    ok 7 - validateCorpus rejects malformed https:// URLs without hostname
+      ---
+      duration_ms: 2.13582
+      ...
+    1..7
+ok 1 - Packet 01 alpha.3 Deep Hardening Regressions
+  ---
+  duration_ms: 23.066083
+  type: 'suite'
+  ...
+# Subtest: Packet 01 Independent Audit Remediation (ILAB-01..ILAB-12)
+    # Subtest: ILAB-01: unconditionally refuses stable mode even with forged review="approved", rejects invalid mode, unknown caseIds, and zero-required runs
+    ok 1 - ILAB-01: unconditionally refuses stable mode even with forged review="approved", rejects invalid mode, unknown caseIds, and zero-required runs
+      ---
+      duration_ms: 7.213991
+      ...
+    # Subtest: ILAB-02: binds grapheme oracle version to case.expected.unicode (18.0.0) and rejects mismatched/unknown/contradictory versions
+    ok 2 - ILAB-02: binds grapheme oracle version to case.expected.unicode (18.0.0) and rejects mismatched/unknown/contradictory versions
+      ---
+      duration_ms: 5.222366
+      ...
+    # Subtest: ILAB-03: prevents adapter mutation of oracle/expected and validates adapter outputs and corpusDigest
+    ok 3 - ILAB-03: prevents adapter mutation of oracle/expected and validates adapter outputs and corpusDigest
+      ---
+      duration_ms: 2.51696
+      ...
+    # Subtest: ILAB-04: rejects contradictory manifest review/stable claims, mismatched language/script, extra fields, and duplicate packs
+    ok 4 - ILAB-04: rejects contradictory manifest review/stable claims, mismatched language/script, extra fields, and duplicate packs
+      ---
+      duration_ms: 4.35133
+      ...
+    # Subtest: ILAB-05: rejects tampered reports (stale or recomputed digest) across json/cli/junit and strips ESC from all CLI fields
+    ok 5 - ILAB-05: rejects tampered reports (stale or recomputed digest) across json/cli/junit and strips ESC from all CLI fields
+      ---
+      duration_ms: 942.569109
+      ...
+    # Subtest: ILAB-06: rejects POSIX FIFOs without hanging and rejects oversized sparse regular files
+    ok 6 - ILAB-06: rejects POSIX FIFOs without hanging and rejects oversized sparse regular files
+      ---
+      duration_ms: 551.534745
+      ...
+    # Subtest: ILAB-07: rejects internal, dangling, and parent-directory symlinks in writeFileAtomic without clobbering referent
+    ok 7 - ILAB-07: rejects internal, dangling, and parent-directory symlinks in writeFileAtomic without clobbering referent
+      ---
+      duration_ms: 2.754307
+      ...
+    # Subtest: ILAB-08: rejects invalid UTF-8 bytes and unpaired UTF-16 surrogates in JSON without silent replacement
+    ok 8 - ILAB-08: rejects invalid UTF-8 bytes and unpaired UTF-16 surrogates in JSON without silent replacement
+      ---
+      duration_ms: 0.581624
+      ...
+    # Subtest: ILAB-09: counts JSON Schema string length by Unicode code points (accepts 300 astral chars, rejects 513)
+    ok 9 - ILAB-09: counts JSON Schema string length by Unicode code points (accepts 300 astral chars, rejects 513)
+      ---
+      duration_ms: 3.295568
+      ...
+    # Subtest: ILAB-10: package.json marks private:true and includes referenced license doc in files
+    ok 10 - ILAB-10: package.json marks private:true and includes referenced license doc in files
+      ---
+      duration_ms: 0.299445
+      ...
+    # Subtest: ILAB-12 & CLI consistency: bounds observations/outputs, handles cancellation on rejection, and rejects conflicting CLI flags
+    ok 11 - ILAB-12 & CLI consistency: bounds observations/outputs, handles cancellation on rejection, and rejects conflicting CLI flags
+      ---
+      duration_ms: 725.579912
+      ...
+    1..11
+ok 2 - Packet 01 Independent Audit Remediation (ILAB-01..ILAB-12)
+  ---
+  duration_ms: 2249.558558
+  type: 'suite'
+  ...
+# Subtest: runner exit-code contract and reporters
+    # Subtest: refuses candidate cases in default stable mode
+    ok 1 - refuses candidate cases in default stable mode
+      ---
+      duration_ms: 10.778721
+      ...
+    # Subtest: rejects zero required selected cases in strict mode
+    ok 2 - rejects zero required selected cases in strict mode
+      ---
+      duration_ms: 5.812102
+      ...
+    # Subtest: returns exit 0 when all required pass, keeps observations non-assertive, and produces deterministic bodyDigest
+    ok 3 - returns exit 0 when all required pass, keeps observations non-assertive, and produces deterministic bodyDigest
+      ---
+      duration_ms: 17.798882
+      ...
+    # Subtest: returns exit 1 on required assertion failure and exit 2 takes precedence over exit 1
+    ok 4 - returns exit 1 on required assertion failure and exit 2 takes precedence over exit 1
+      ---
+      duration_ms: 8.270425
+      ...
+    # Subtest: reports version-mismatch with exit 2 under strictProfile when adapter Unicode version differs or is unknown
+    ok 5 - reports version-mismatch with exit 2 under strictProfile when adapter Unicode version differs or is unknown
+      ---
+      duration_ms: 2.068547
+      ...
+    # Subtest: returns exit 130 on AbortSignal interruption
+    ok 6 - returns exit 130 on AbortSignal interruption
+      ---
+      duration_ms: 1.409724
+      ...
+    # Subtest: escapes XML 1.0 special chars and illegal control chars in JUnit and sanitizes CLI output
+    ok 7 - escapes XML 1.0 special chars and illegal control chars in JUnit and sanitizes CLI output
+      ---
+      duration_ms: 10.08765
+      ...
+    1..7
+ok 3 - runner exit-code contract and reporters
+  ---
+  duration_ms: 58.847556
+  type: 'suite'
+  ...
+# Subtest: scalars: exact decode and offset conversion
+    # Subtest: handles empty scalar array
+    ok 1 - handles empty scalar array
+      ---
+      duration_ms: 1.373739
+      ...
+    # Subtest: decodes Devanagari conjunct क्षि without silent normalization
+    ok 2 - decodes Devanagari conjunct क्षि without silent normalization
+      ---
+      duration_ms: 0.591754
+      ...
+    # Subtest: handles astral mixed text (ASCII + emoji + Devanagari) and roundtrips offsets
+    ok 3 - handles astral mixed text (ASCII + emoji + Devanagari) and roundtrips offsets
+      ---
+      duration_ms: 0.853848
+      ...
+    # Subtest: rejects surrogate code points, out-of-range, lowercase, and non-canonical hex
+    ok 4 - rejects surrogate code points, out-of-range, lowercase, and non-canonical hex
+      ---
+      duration_ms: 0.331849
+      ...
+    # Subtest: rejects ill-formed UTF-16 lone surrogates in encodeTextToScalars
+    ok 5 - rejects ill-formed UTF-16 lone surrogates in encodeTextToScalars
+      ---
+      duration_ms: 0.156307
+      ...
+    1..5
+ok 4 - scalars: exact decode and offset conversion
+  ---
+  duration_ms: 5.608583
+  type: 'suite'
+  ...
+# Subtest: validation and security guardrails
+    # Subtest: validates the bundled hi-Deva seed corpus and manifest SHA-256
+    ok 1 - validates the bundled hi-Deva seed corpus and manifest SHA-256
+      ---
+      duration_ms: 13.813553
+      ...
+    # Subtest: rejects invalid schema, unsupported versions, duplicates, and scalar surrogates
+    ok 2 - rejects invalid schema, unsupported versions, duplicates, and scalar surrogates
+      ---
+      duration_ms: 7.084143
+      ...
+    # Subtest: rejects oversize JSON, excessive depth, malformed JSON, and prototype pollution keys
+    ok 3 - rejects oversize JSON, excessive depth, malformed JSON, and prototype pollution keys
+      ---
+      duration_ms: 3.72752
+      ...
+    # Subtest: rejects path traversal, null bytes, symlink escapes, and overwriting input files
+    ok 4 - rejects path traversal, null bytes, symlink escapes, and overwriting input files
+      ---
+      duration_ms: 3.908255
+      ...
+    # Subtest: strips ANSI escape sequences and control characters for terminal output
+    ok 5 - strips ANSI escape sequences and control characters for terminal output
+      ---
+      duration_ms: 0.447542
+      ...
+    1..5
+ok 5 - validation and security guardrails
+  ---
+  duration_ms: 31.461777
+  type: 'suite'
+  ...
+1..5
+# tests 35
+# suites 5
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3359.079115
+
+> indiclab@0.1.0-alpha.3 test:integration
+> node --test test/integration/*.test.mjs
+
+TAP version 13
+# Subtest: CLI integration tests
+    # Subtest: prints help and version with exit 0
+    ok 1 - prints help and version with exit 0
+      ---
+      duration_ms: 358.334539
+      ...
+    # Subtest: refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft
+    ok 2 - refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft
+      ---
+      duration_ms: 528.852527
+      ...
+    # Subtest: lists sorted cases, verifies manifest assets, and executes run/report atomic outputs
+    ok 3 - lists sorted cases, verifies manifest assets, and executes run/report atomic outputs
+      ---
+      duration_ms: 935.198043
+      ...
+    # Subtest: rejects zero required selected cases, lab stub, and unknown commands with exit 2
+    ok 4 - rejects zero required selected cases, lab stub, and unknown commands with exit 2
+      ---
+      duration_ms: 535.645806
+      ...
+    1..4
+ok 1 - CLI integration tests
+  ---
+  duration_ms: 2361.085618
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2549.095223
+
+=== CONSUMER PACK SMOKE ===
+
+> indiclab@0.1.0-alpha.3 pack:smoke
+> node scripts/pack-smoke.mjs
+
+Packed tarball: indiclab-0.1.0-alpha.3.tgz (67241 bytes)
+Consumer ESM import smoke passed
+Pack + consumer smoke PASSED.
+
+=== DETERMINISTIC DIST REBUILD CHECK ===
+
+> indiclab@0.1.0-alpha.3 build
+> npm run clean && tsc -p tsconfig.json && node scripts/chmod-cli.mjs
+
+
+> indiclab@0.1.0-alpha.3 clean
+> node -e "import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))"
+
+DIST_BUILD_1=d1307f49525b96bf077e6693dec518ad640d75ad887b006264a19a8caa29dc22
+DIST_BUILD_2=d1307f49525b96bf077e6693dec518ad640d75ad887b006264a19a8caa29dc22
+DETERMINISTIC_DIST=PASS

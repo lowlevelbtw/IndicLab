@@ -1,0 +1,68 @@
+{
+  "reportVersion": 1,
+  "kind": "browser-lab",
+  "toolVersion": "0.1.0-alpha.5",
+  "corpusDigest": "f5d2a8635cd3196b347b0beb93a5b6be70309f8ab4529dbc022b35605dc54583",
+  "profile": "hi-Deva",
+  "engineViewport": {
+    "width": 900,
+    "height": 700
+  },
+  "deviceScaleFactor": 1,
+  "platform": "linux",
+  "osRelease": "6.18.64",
+  "architecture": "x64",
+  "nodeVersion": "v24.24.0",
+  "fonts": [
+    {
+      "file": "NotoSansDevanagari-Regular.ttf",
+      "family": "IndicLab Sans Devanagari",
+      "version": "2.001",
+      "devanagariMainBlockCmapCount": 128,
+      "sha256": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f"
+    },
+    {
+      "file": "NotoSerifDevanagari-Regular.ttf",
+      "family": "IndicLab Serif Devanagari",
+      "version": "2.001",
+      "devanagariMainBlockCmapCount": 128,
+      "sha256": "662c3cd6e17dd0561f53fe28ce6c32d7d64e650119f4bb0428fc50206bbc46fe"
+    },
+    {
+      "file": "NotoSans-Regular.ttf",
+      "family": "IndicLab Main Block Control",
+      "version": "2.004",
+      "devanagariMainBlockCmapCount": 0,
+      "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+    }
+  ],
+  "selectedCases": 22,
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": null,
+      "observations": [],
+      "status": "unavailable",
+      "message": "Pinned Playwright browser executable is not installed; no browser observation."
+    },
+    {
+      "engine": "firefox",
+      "version": null,
+      "observations": [],
+      "status": "unavailable",
+      "message": "Pinned Playwright browser executable is not installed; no browser observation."
+    },
+    {
+      "engine": "webkit",
+      "version": null,
+      "observations": [],
+      "status": "unavailable",
+      "message": "Pinned Playwright browser executable is not installed; no browser observation."
+    }
+  ],
+  "playwrightVersion": "1.62.1",
+  "expectedPlaywrightVersion": "1.62.1",
+  "physicalImeVerified": false,
+  "disclaimer": "Candidate-only diagnostics. No required assertions, physical IME, linguistic visual review, per-glyph fallback or conformance claim.",
+  "exitCode": 2
+}

@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 1,
+  "license": "OFL-1.1",
+  "source": "Unmodified local environment-installed files; metadata inspected from font name and cmap tables. Upstream revision unknown.",
+  "fonts": [
+    {
+      "file": "NotoSansDevanagari-Regular.ttf",
+      "family": "IndicLab Sans Devanagari",
+      "version": "2.001",
+      "sha256": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+      "devanagariMainBlockCmapCount": 128,
+      "copyright": "Copyright 2015 Google Inc. All Rights Reserved."
+    },
+    {
+      "file": "NotoSerifDevanagari-Regular.ttf",
+      "family": "IndicLab Serif Devanagari",
+      "version": "2.001",
+      "sha256": "662c3cd6e17dd0561f53fe28ce6c32d7d64e650119f4bb0428fc50206bbc46fe",
+      "devanagariMainBlockCmapCount": 128,
+      "copyright": "Copyright 2019 Google Inc. All Rights Reserved."
+    },
+    {
+      "file": "NotoSans-Regular.ttf",
+      "family": "IndicLab Main Block Control",
+      "version": "2.004",
+      "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+      "devanagariMainBlockCmapCount": 0,
+      "copyright": "Copyright 2015 Google LLC. All Rights Reserved."
+    }
+  ]
+}

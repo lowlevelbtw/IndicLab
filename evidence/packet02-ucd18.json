@@ -1,0 +1,268 @@
+{
+  "unicodeDataVersion": "18.0.0",
+  "runtimeUnicode": "17.0",
+  "icu": "78.3",
+  "node": "v24.24.0",
+  "segmentationRequestedLocale": "und",
+  "segmentationResolvedLocale": "en-US",
+  "status": "version-mismatch",
+  "exitCode": 2,
+  "scope": "Published data rows only; not full Unicode conformance or linguistic review. Version mismatch rows are differential observations, never conformance assertions.",
+  "normalization": {
+    "rows": 20171,
+    "duplicateRows": 13,
+    "checks": 403420,
+    "mismatches": 672,
+    "samples": [
+      {
+        "line": 493,
+        "form": "NFKC",
+        "inputColumn": 1,
+        "expectedColumn": 4
+      },
+      {
+        "line": 493,
+        "form": "NFKC",
+        "inputColumn": 2,
+        "expectedColumn": 4
+      },
+      {
+        "line": 493,
+        "form": "NFKC",
+        "inputColumn": 3,
+        "expectedColumn": 4
+      },
+      {
+        "line": 493,
+        "form": "NFKD",
+        "inputColumn": 1,
+        "expectedColumn": 5
+      },
+      {
+        "line": 493,
+        "form": "NFKD",
+        "inputColumn": 2,
+        "expectedColumn": 5
+      },
+      {
+        "line": 493,
+        "form": "NFKD",
+        "inputColumn": 3,
+        "expectedColumn": 5
+      },
+      {
+        "line": 495,
+        "form": "NFKC",
+        "inputColumn": 1,
+        "expectedColumn": 4
+      },
+      {
+        "line": 495,
+        "form": "NFKC",
+        "inputColumn": 2,
+        "expectedColumn": 4
+      },
+      {
+        "line": 495,
+        "form": "NFKC",
+        "inputColumn": 3,
+        "expectedColumn": 4
+      },
+      {
+        "line": 495,
+        "form": "NFKD",
+        "inputColumn": 1,
+        "expectedColumn": 5
+      },
+      {
+        "line": 495,
+        "form": "NFKD",
+        "inputColumn": 2,
+        "expectedColumn": 5
+      },
+      {
+        "line": 495,
+        "form": "NFKD",
+        "inputColumn": 3,
+        "expectedColumn": 5
+      },
+      {
+        "line": 496,
+        "form": "NFKC",
+        "inputColumn": 1,
+        "expectedColumn": 4
+      },
+      {
+        "line": 496,
+        "form": "NFKC",
+        "inputColumn": 2,
+        "expectedColumn": 4
+      },
+      {
+        "line": 496,
+        "form": "NFKC",
+        "inputColumn": 3,
+        "expectedColumn": 4
+      },
+      {
+        "line": 496,
+        "form": "NFKD",
+        "inputColumn": 1,
+        "expectedColumn": 5
+      },
+      {
+        "line": 496,
+        "form": "NFKD",
+        "inputColumn": 2,
+        "expectedColumn": 5
+      },
+      {
+        "line": 496,
+        "form": "NFKD",
+        "inputColumn": 3,
+        "expectedColumn": 5
+      },
+      {
+        "line": 1237,
+        "form": "NFKC",
+        "inputColumn": 1,
+        "expectedColumn": 4
+      },
+      {
+        "line": 1237,
+        "form": "NFKC",
+        "inputColumn": 2,
+        "expectedColumn": 4
+      }
+    ]
+  },
+  "grapheme": {
+    "rows": 853,
+    "duplicateRows": 2,
+    "checks": 853,
+    "mismatches": 10,
+    "available": true,
+    "samples": [
+      {
+        "line": 179,
+        "expected": [
+          0,
+          2
+        ],
+        "actual": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "line": 180,
+        "expected": [
+          0,
+          3
+        ],
+        "actual": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "line": 659,
+        "expected": [
+          0,
+          2
+        ],
+        "actual": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "line": 660,
+        "expected": [
+          0,
+          3
+        ],
+        "actual": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "line": 859,
+        "expected": [
+          0,
+          3
+        ],
+        "actual": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "line": 860,
+        "expected": [
+          0,
+          3
+        ],
+        "actual": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "line": 871,
+        "expected": [
+          0,
+          4
+        ],
+        "actual": [
+          0,
+          2,
+          4
+        ]
+      },
+      {
+        "line": 875,
+        "expected": [
+          0,
+          2
+        ],
+        "actual": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "line": 876,
+        "expected": [
+          0,
+          2
+        ],
+        "actual": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "line": 879,
+        "expected": [
+          0,
+          2
+        ],
+        "actual": [
+          0,
+          1,
+          2
+        ]
+      }
+    ]
+  }
+}

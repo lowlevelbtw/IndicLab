@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": 1,
+  "profile": "hi-Deva",
+  "status": "candidate",
+  "cases": [
+    {
+      "id": "NOR-001",
+      "revision": 1,
+      "category": "normalization",
+      "scalars": [
+        "0958"
+      ],
+      "purpose": "Check canonical normalization without losing nukta",
+      "source": "https://www.unicode.org/reports/tr15/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "form": "NFC",
+        "scalars": [
+          "0915",
+          "093C"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "NOR-002",
+      "revision": 1,
+      "category": "normalization",
+      "scalars": [
+        "0915",
+        "093C"
+      ],
+      "purpose": "Check canonical normalization without losing nukta",
+      "source": "https://www.unicode.org/reports/tr15/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "form": "NFC",
+        "scalars": [
+          "0915",
+          "093C"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "NOR-003",
+      "revision": 1,
+      "category": "normalization",
+      "scalars": [
+        "095E"
+      ],
+      "purpose": "Check canonical normalization without losing nukta",
+      "source": "https://www.unicode.org/reports/tr15/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "form": "NFC",
+        "scalars": [
+          "092B",
+          "093C"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "NOR-004",
+      "revision": 1,
+      "category": "normalization",
+      "scalars": [
+        "095C"
+      ],
+      "purpose": "Check canonical normalization without losing nukta",
+      "source": "https://www.unicode.org/reports/tr15/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "form": "NFC",
+        "scalars": [
+          "0921",
+          "093C"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-001",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "093F"
+      ],
+      "purpose": "Default extended grapheme boundaries, not an editing policy",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          4
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-002",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "0928",
+        "092E",
+        "0938",
+        "094D",
+        "0924",
+        "0947"
+      ],
+      "purpose": "Default extended grapheme boundaries, not an editing policy",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          1,
+          2,
+          6
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-003",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "0915",
+        "094D",
+        "200C",
+        "0937"
+      ],
+      "purpose": "Default extended grapheme boundaries, not an editing policy",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          3,
+          4
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-004",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "0915",
+        "094D",
+        "200D",
+        "0937"
+      ],
+      "purpose": "Default extended grapheme boundaries, not an editing policy",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          4
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-005",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "0915",
+        "093F"
+      ],
+      "purpose": "Default extended grapheme boundaries, not an editing policy",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          2
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-006",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "0041",
+        "1F600",
+        "0915",
+        "094D",
+        "0937"
+      ],
+      "purpose": "Default extended grapheme boundaries, not an editing policy",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          1,
+          2,
+          5
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-007",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [],
+      "purpose": "Default extended grapheme boundaries, not an editing policy",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-001",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "0915",
+        "093F"
+      ],
+      "purpose": "Pre-base vowel rendering",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-002",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "0930",
+        "094D",
+        "0915"
+      ],
+      "purpose": "Reph placement",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-003",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "0936",
+        "094D",
+        "0930",
+        "0943"
+      ],
+      "purpose": "Conjunct with vowel mark",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-004",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "091F",
+        "094D",
+        "0935",
+        "093F"
+      ],
+      "purpose": "Conjunct and pre-base vowel",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-005",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "0915",
+        "0901"
+      ],
+      "purpose": "Chandrabindu placement",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "EDT-001",
+      "revision": 1,
+      "category": "editing",
+      "scalars": [
+        "0905",
+        "0915",
+        "094D",
+        "0937",
+        "0930"
+      ],
+      "purpose": "Arrow and selection trace",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "EDT-002",
+      "revision": 1,
+      "category": "editing",
+      "scalars": [
+        "0915",
+        "094D",
+        "200C",
+        "0937"
+      ],
+      "purpose": "Backspace with ZWNJ",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "EDT-003",
+      "revision": 1,
+      "category": "editing",
+      "scalars": [
+        "0915",
+        "093C",
+        "093F"
+      ],
+      "purpose": "Delete around combining marks",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "EDT-004",
+      "revision": 1,
+      "category": "editing",
+      "scalars": [
+        "0041",
+        "1F600",
+        "0939",
+        "093F",
+        "0902",
+        "0926",
+        "0940"
+      ],
+      "purpose": "Mixed UTF-16 offsets",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "TRU-001",
+      "revision": 1,
+      "category": "truncation",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "093F",
+        "0041"
+      ],
+      "purpose": "Application-defined maximal whole-EGC prefix within UTF-8 budget; not Unicode conformance",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "policy-candidate",
+      "expected": {
+        "unit": "utf8",
+        "budget": 1,
+        "scalars": []
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "TRU-002",
+      "revision": 1,
+      "category": "truncation",
+      "scalars": [
+        "0915",
+        "093F",
+        "092E"
+      ],
+      "purpose": "Application-defined maximal whole-EGC prefix within UTF-8 budget; not Unicode conformance",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "policy-candidate",
+      "expected": {
+        "unit": "utf8",
+        "budget": 6,
+        "scalars": [
+          "0915",
+          "093F"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "TRU-003",
+      "revision": 1,
+      "category": "truncation",
+      "scalars": [
+        "0939",
+        "093F",
+        "0902",
+        "0926",
+        "0940"
+      ],
+      "purpose": "Application-defined maximal whole-EGC prefix within UTF-8 budget; not Unicode conformance",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "policy-candidate",
+      "expected": {
+        "unit": "utf8",
+        "budget": 8,
+        "scalars": []
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "TRU-004",
+      "revision": 1,
+      "category": "truncation",
+      "scalars": [
+        "1F600",
+        "0915",
+        "093F"
+      ],
+      "purpose": "Application-defined maximal whole-EGC prefix within UTF-8 budget; not Unicode conformance",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "policy-candidate",
+      "expected": {
+        "unit": "utf8",
+        "budget": 4,
+        "scalars": [
+          "1F600"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "FNT-001",
+      "revision": 1,
+      "category": "fallback",
+      "scalars": [
+        "0048",
+        "0069",
+        "006E",
+        "0064",
+        "0069",
+        "0020",
+        "0939",
+        "093F",
+        "0902",
+        "0926",
+        "0940"
+      ],
+      "purpose": "Mixed Latin/Devanagari fallback",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "FNT-002",
+      "revision": 1,
+      "category": "fallback",
+      "scalars": [
+        "0915",
+        "093C"
+      ],
+      "purpose": "Base and mark across font coverage",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "FNT-003",
+      "revision": 1,
+      "category": "fallback",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "093F"
+      ],
+      "purpose": "Conjunct under fallback",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "FNT-004",
+      "revision": 1,
+      "category": "fallback",
+      "scalars": [
+        "20B9",
+        "0967",
+        "0968",
+        "0969"
+      ],
+      "purpose": "Currency and digits",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-001",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "092F",
+        "0939",
+        "0020",
+        "0920",
+        "0940",
+        "0915",
+        "0020",
+        "0939",
+        "0948",
+        "0020",
+        "0964"
+      ],
+      "purpose": "Danda wrap with preceding space",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-002",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "092A",
+        "094D",
+        "0930",
+        "0936",
+        "094D",
+        "0928"
+      ],
+      "purpose": "Letter spacing across conjunct",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-003",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "0947",
+        "0924",
+        "094D",
+        "0930"
+      ],
+      "purpose": "First letter styling",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-004",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "092F",
+        "0939",
+        "0020",
+        "0920",
+        "0940",
+        "0915",
+        "0020",
+        "0939",
+        "0948",
+        "0964"
+      ],
+      "purpose": "Danda wrap without space",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-005",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "0939",
+        "093F",
+        "0902",
+        "0926",
+        "0940",
+        "0020",
+        "092D",
+        "093E",
+        "0937",
+        "093E"
+      ],
+      "purpose": "Narrow line-height and clipping",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "INP-001",
+      "revision": 1,
+      "category": "input",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937"
+      ],
+      "purpose": "IME composition and commit",
+      "source": "https://www.w3.org/TR/input-events-2/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "INP-002",
+      "revision": 1,
+      "category": "input",
+      "scalars": [
+        "0915",
+        "093F"
+      ],
+      "purpose": "Pre-base vowel entry",
+      "source": "https://www.w3.org/TR/input-events-2/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "INP-003",
+      "revision": 1,
+      "category": "input",
+      "scalars": [
+        "0915",
+        "093C"
+      ],
+      "purpose": "Nukta entry",
+      "source": "https://www.w3.org/TR/input-events-2/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "INP-004",
+      "revision": 1,
+      "category": "input",
+      "scalars": [
+        "0928",
+        "092E",
+        "0938",
+        "094D",
+        "0924",
+        "0947"
+      ],
+      "purpose": "Phonetic input commit",
+      "source": "https://www.w3.org/TR/input-events-2/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "NOR-005",
+      "revision": 1,
+      "category": "normalization",
+      "scalars": [
+        "0915",
+        "094D",
+        "093C"
+      ],
+      "purpose": "Canonical combining-class reorder: virama class 9 after nukta class 7; keep both marks.",
+      "source": "https://www.unicode.org/reports/tr15/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "form": "NFC",
+        "scalars": [
+          "0915",
+          "093C",
+          "094D"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "NOR-006",
+      "revision": 1,
+      "category": "normalization",
+      "scalars": [
+        "0928",
+        "093C"
+      ],
+      "purpose": "Canonical composition of NA with NUKTA, unlike excluded composition pairs in starter set.",
+      "source": "https://www.unicode.org/reports/tr15/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "form": "NFC",
+        "scalars": [
+          "0929"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "NOR-007",
+      "revision": 1,
+      "category": "normalization",
+      "scalars": [
+        "0959",
+        "093E",
+        "0041",
+        "030A"
+      ],
+      "purpose": "Mixed-script normalization: retain Devanagari composition exclusion while allowing Latin canonical composition.",
+      "source": "https://www.unicode.org/reports/tr15/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "form": "NFC",
+        "scalars": [
+          "0916",
+          "093C",
+          "093E",
+          "00C5"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-008",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "0915",
+        "094D",
+        "000D",
+        "000A",
+        "092E",
+        "093E"
+      ],
+      "purpose": "Default EGC boundaries around controls, CRLF pair (GB3), virama and dependent vowel; not editing policy.",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          2,
+          4,
+          6
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-009",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "093F",
+        "0915",
+        "093E"
+      ],
+      "purpose": "Leading spacing mark separated from following base; attached final spacing mark under GB9a; synthetic stress sequence.",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          1,
+          3
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-006",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "0930",
+        "094D",
+        "0915",
+        "094D",
+        "0930",
+        "0940"
+      ],
+      "purpose": "Observe reph/rakaar interaction and dependent vowel placement in complex cluster.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-007",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "0921",
+        "093C",
+        "0941",
+        "0902"
+      ],
+      "purpose": "Observe below-base nukta and vowel plus upper anusvara mark placement/collision.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-008",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "0915",
+        "094D",
+        "200D",
+        "0937",
+        "0941"
+      ],
+      "purpose": "Observe explicit ZWJ ligation behavior together with lower vowel mark; no prescribed glyph.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "EDT-005",
+      "revision": 1,
+      "category": "editing",
+      "scalars": [
+        "092B",
+        "0942",
+        "0932",
+        "0020",
+        "0968",
+        "096F"
+      ],
+      "purpose": "Trace word/number cursor navigation and modified arrow selection across script digits.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "EDT-006",
+      "revision": 1,
+      "category": "editing",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "0020",
+        "0924",
+        "094D",
+        "0930"
+      ],
+      "purpose": "Trace selection and synthetic replacement across two conjunct clusters.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "EDT-007",
+      "revision": 1,
+      "category": "editing",
+      "scalars": [
+        "0928",
+        "093C",
+        "093E",
+        "000A",
+        "0915",
+        "0940"
+      ],
+      "purpose": "Trace textarea Home/End movement across explicit line break and decomposed data.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "TRU-005",
+      "revision": 1,
+      "category": "truncation",
+      "scalars": [
+        "0915",
+        "094D",
+        "200C",
+        "0937",
+        "0042"
+      ],
+      "purpose": "Maximal whole-EGC prefix within UTF-8 budget: ZWNJ inhibition of Indic conjunct with 9-byte exact fit.",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "policy-candidate",
+      "expected": {
+        "unit": "utf8",
+        "budget": 9,
+        "scalars": [
+          "0915",
+          "094D",
+          "200C"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "TRU-006",
+      "revision": 1,
+      "category": "truncation",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "0020",
+        "1F469",
+        "200D",
+        "1F4BB"
+      ],
+      "purpose": "Maximal whole-EGC prefix: exclude 11-byte emoji ZWJ cluster when only ten bytes remain.",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "policy-candidate",
+      "expected": {
+        "unit": "utf8",
+        "budget": 20,
+        "scalars": [
+          "0915",
+          "094D",
+          "0937",
+          "0020"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "TRU-007",
+      "revision": 1,
+      "category": "truncation",
+      "scalars": [
+        "092E",
+        "093E",
+        "000D",
+        "000A",
+        "0924",
+        "093F"
+      ],
+      "purpose": "Maximal whole-EGC prefix: CRLF is atomic when only one byte remains.",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "policy-candidate",
+      "expected": {
+        "unit": "utf8",
+        "budget": 7,
+        "scalars": [
+          "092E",
+          "093E"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "FNT-005",
+      "revision": 1,
+      "category": "fallback",
+      "scalars": [
+        "1F469",
+        "200D",
+        "1F4BB",
+        "0020",
+        "092E",
+        "0947",
+        "0932"
+      ],
+      "purpose": "Observe emoji and Devanagari fallback together, including mixed metrics.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "FNT-006",
+      "revision": 1,
+      "category": "fallback",
+      "scalars": [
+        "0958",
+        "0940",
+        "0020",
+        "0915",
+        "093C",
+        "0940"
+      ],
+      "purpose": "Observe fallback across canonically equivalent Devanagari scalar sequences; no glyph equivalence assumed.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "FNT-007",
+      "revision": 1,
+      "category": "fallback",
+      "scalars": [
+        "25CC",
+        "093F",
+        "0020",
+        "0905",
+        "0940"
+      ],
+      "purpose": "Observe explicit dotted-circle coverage and combining mark rendering as an intentional synthetic diagnostic.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-006",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "00A0",
+        "092E",
+        "093E"
+      ],
+      "purpose": "Observe narrow wrapping around a no-break space between Devanagari clusters.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-007",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "0947",
+        "200B",
+        "0924",
+        "094D",
+        "0930",
+        "0940"
+      ],
+      "purpose": "Observe narrow soft wrapping at zero-width-space between conjunct clusters.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-008",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "092E",
+        "0939",
+        "093E",
+        "0938",
+        "094D",
+        "0925",
+        "093E",
+        "0928",
+        "0020",
+        "0939",
+        "0948"
+      ],
+      "purpose": "Observe CSS ellipsis/clipping under narrow width and resulting visible selection; no normative render expectation.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "INP-005",
+      "revision": 1,
+      "category": "input",
+      "scalars": [
+        "0924",
+        "094D",
+        "0930",
+        "0020",
+        "0967",
+        "0968"
+      ],
+      "purpose": "Trace keyboard layout switch for Devanagari digits mid-entry.",
+      "source": "https://www.w3.org/TR/input-events-2/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "INP-006",
+      "revision": 1,
+      "category": "input",
+      "scalars": [
+        "0924",
+        "094D",
+        "0930",
+        "0947",
+        "0902"
+      ],
+      "purpose": "Trace composition cancellation or focus loss, recording actual events and final scalar sequence.",
+      "source": "https://www.w3.org/TR/input-events-2/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "INP-007",
+      "revision": 1,
+      "category": "input",
+      "scalars": [
+        "0935",
+        "093F",
+        "0915",
+        "093E",
+        "0938"
+      ],
+      "purpose": "Trace replacing preselected synthetic input text during composition; no assumed event order.",
+      "source": "https://www.w3.org/TR/input-events-2/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "NOR-008",
+      "revision": 1,
+      "category": "normalization",
+      "scalars": [
+        "095A",
+        "093C",
+        "0042"
+      ],
+      "purpose": "Preserve repeated nukta marks after canonical decomposition of excluded GHA; do not deduplicate combining marks.",
+      "source": "https://www.unicode.org/reports/tr15/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "form": "NFC",
+        "scalars": [
+          "0917",
+          "093C",
+          "093C",
+          "0042"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "GRA-010",
+      "revision": 1,
+      "category": "grapheme",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "1F1EE",
+        "1F1F3",
+        "092E"
+      ],
+      "purpose": "Default EGC boundaries across Indic conjunct, paired regional indicators (GB12/13) and following Devanagari starter.",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "standard-candidate",
+      "expected": {
+        "unicode": "18.0.0",
+        "scalarBoundaries": [
+          0,
+          3,
+          5,
+          6
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "TRU-008",
+      "revision": 1,
+      "category": "truncation",
+      "scalars": [
+        "0915",
+        "093C",
+        "094D",
+        "0937",
+        "0041"
+      ],
+      "purpose": "Maximal whole-EGC prefix: exact full-input fit at 13 UTF-8 bytes across complex conjunct and ASCII suffix.",
+      "source": "https://www.unicode.org/reports/tr29/",
+      "oracle": "policy-candidate",
+      "expected": {
+        "unit": "utf8",
+        "budget": 13,
+        "scalars": [
+          "0915",
+          "093C",
+          "094D",
+          "0937",
+          "0041"
+        ]
+      },
+      "review": "candidate",
+      "requiresNativeReview": false,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "SHP-009",
+      "revision": 1,
+      "category": "shaping",
+      "scalars": [
+        "0915",
+        "094D",
+        "200C",
+        "0937",
+        "0942"
+      ],
+      "purpose": "Observe explicit ZWNJ suppression together with lower vowel on following base; contrast the ZWJ observation without asserting a specific glyph.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "EDT-008",
+      "revision": 1,
+      "category": "editing",
+      "scalars": [
+        "0958",
+        "0020",
+        "0915",
+        "093C"
+      ],
+      "purpose": "Trace selection/deletion separately on canonically equivalent precomposed and decomposed sequences; no required editing behavior.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "FNT-008",
+      "revision": 1,
+      "category": "fallback",
+      "scalars": [
+        "20B9",
+        "0031",
+        "0032",
+        "002E",
+        "0035",
+        "0030",
+        "0020",
+        "0967",
+        "0968",
+        "002E",
+        "096B",
+        "0966"
+      ],
+      "purpose": "Observe font fallback and digit metric differences when ASCII and Devanagari decimal price representations appear together.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    },
+    {
+      "id": "LAY-009",
+      "revision": 1,
+      "category": "wrapping",
+      "scalars": [
+        "0915",
+        "094D",
+        "0937",
+        "2011",
+        "092E",
+        "093E",
+        "0020",
+        "0924",
+        "094D",
+        "0930",
+        "002D",
+        "092E",
+        "093E"
+      ],
+      "purpose": "Observe wrapping contrast at non-breaking hyphen versus ASCII hyphen adjacent to conjuncts, with recorded width and CSS settings.",
+      "source": "https://www.w3.org/TR/deva-gap/",
+      "oracle": "observation",
+      "expected": null,
+      "review": "candidate",
+      "requiresNativeReview": true,
+      "license": "CC0-1.0-proposed"
+    }
+  ]
+}

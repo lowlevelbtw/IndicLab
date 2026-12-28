@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tgz
+*.tmp
+coverage/
+.npm/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+ci-evidence/

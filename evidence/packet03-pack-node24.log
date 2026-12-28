@@ -1,0 +1,8 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> indiclab@0.1.0-alpha.5 pack:smoke
+> node scripts/pack-smoke.mjs
+
+Packed tarball: indiclab-0.1.0-alpha.5.tgz (1498835 bytes)
+Consumer ESM import smoke passed
+Pack + consumer smoke PASSED.

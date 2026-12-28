@@ -1,0 +1,26 @@
+{
+  "unicodeDataVersion": "17.0.0",
+  "runtimeUnicode": "17.0",
+  "icu": "78.3",
+  "node": "v24.24.0",
+  "segmentationRequestedLocale": "und",
+  "segmentationResolvedLocale": "en-US",
+  "status": "pass",
+  "exitCode": 0,
+  "scope": "Published data rows only; not full Unicode conformance or linguistic review. Version mismatch rows are differential observations, never conformance assertions.",
+  "normalization": {
+    "rows": 20034,
+    "duplicateRows": 13,
+    "checks": 400680,
+    "mismatches": 0,
+    "samples": []
+  },
+  "grapheme": {
+    "rows": 766,
+    "duplicateRows": 2,
+    "checks": 766,
+    "mismatches": 0,
+    "available": true,
+    "samples": []
+  }
+}

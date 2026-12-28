@@ -1,0 +1,86 @@
+{
+  "name": "indiclab",
+  "version": "0.1.0-alpha.8",
+  "private": true,
+  "description": "Candidate-only application-level regression harness for Indian-language software",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "indiclab": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./reporters": {
+      "types": "./dist/reporters/index.d.ts",
+      "import": "./dist/reporters/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser/index.d.ts",
+      "import": "./dist/browser/index.js"
+    },
+    "./review": {
+      "types": "./dist/review/index.d.ts",
+      "import": "./dist/review/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "corpus/hi-Deva.seed.json",
+    "corpus/manifest.json",
+    "schemas/fixture.schema.json",
+    "docs/04-corpus-review.md",
+    "README.md",
+    "NOTICE.md",
+    "vendor/unicode",
+    "web",
+    "docs/09-browser-lab.md",
+    "corpus/hi-Deva.candidate.json",
+    "corpus/manifest.seed.json",
+    "reviews/ledger.json",
+    "schemas/review-ledger.schema.json",
+    "docs/10-review-ledger.md",
+    "docs/11-harfbuzz.md",
+    "docs/packet04-candidate-protocols.md",
+    "CHANGELOG.md",
+    "KNOWN_LIMITATIONS.md",
+    "docs/12-release-gates.md",
+    "docs/packet05-ci.md",
+    "docs/05-ci-release.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run clean && tsc -p tsconfig.json && node scripts/chmod-cli.mjs",
+    "test:unit": "node --test --test-concurrency=1 test/unit/*.test.mjs",
+    "test:integration": "node --test --test-concurrency=1 test/integration/*.test.mjs",
+    "test": "npm run test:unit && npm run test:integration && npm run test:browser && npm run test:harfbuzz",
+    "pack:smoke": "node scripts/pack-smoke.mjs",
+    "test:browser": "node --test test/browser/*.test.mjs",
+    "test:harfbuzz": "node --test test/harfbuzz/*.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "typescript": "5.8.3"
+  },
+  "peerDependencies": {
+    "playwright": "1.62.1"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

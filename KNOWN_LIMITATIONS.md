@@ -1,0 +1,44 @@
+# Current checkpoint (alpha.8) — Packet 05 development candidate
+
+The candidate corpus remains 67 records / 60 distinct exact scalar sequences, with 26 machine assertion candidates and 41 observations. No native-reviewed corpus, trusted reviewer approvals, real IME evidence, or public license is claimed. A declared runtime Unicode-version mismatch intentionally returns incomplete (exit 2), not success or a conformance regression.
+
+The local build, tests, dependency audit, deterministic outputs and package checks are distinct from hosted CI and real browser execution. Consult the exact-version evidence and [release checklist](docs/12-release-gates.md) for the tested environment and marked blockers. Browser engines and real hb-shape must be verified on actual installed binaries; mock or instrumented tests prove only the controlled API contract. The proposed 2-vCPU performance benchmark must be described by actual workload and limits; synthetic benchmark rows are not corpus coverage. The public repository, licensing, native/human review, real application usefulness and independent signoff are not inferred from a green test run. No GitHub push or npm publication is performed by the project.
+
+# Current checkpoint (alpha.6)
+
+67 candidate IDs/60 distinct exact scalar arrays; 26 machine assertion candidates, 41 observations, zero reviewed cases/native approvals. Detached review records verify structure, exact digests, and evidence bytes only; identity/authenticity, human competence and rights remain unverified. Stable mode always refuses. HarfBuzz executable optional, no real executable observed in current environment. Browser engine and real IME evidence remain absent. Historical Packet03 limitations below remain applicable.
+
+# Current checkpoint (alpha.5)
+
+Browser Lab is an observation-only development preview. Browser execution evidence must be tied to each actual binary version; missing engines remain incomplete. Synthetic events, Playwright keyboard actions and font availability do not establish real IME, shaping quality or per-glyph font fallback. No native-speaker review or public license is claimed. Historical Packet02 limitations below remain where relevant.
+
+# Current checkpoint (alpha.4)
+
+Packet 02 added native Node text probes and pinned official test-data runs.
+Node 24.24.0/ICU 78.3/Unicode 17.0 Linux x64 was measured locally; Node22, Windows and macOS remain pending. The Unicode 18 data-suite mismatch is not a conformance failure. No reference algorithm is inferred from runtime data. The published normalization row suite does not cover every assigned scalar outside Part 1; do not claim full standard conformance. All candidate/owner/human/IME/browser gates remain open. Historical limitations below apply specifically to alpha.3.
+
+# Packet 01 (0.1.0-alpha.3) — Assumptions, Deviations, and Known Limitations
+
+## Execution Environment (Gemini Sandbox)
+- OS: Linux `6.12.105+` x64
+- Node.js: `v18.20.4` (ICU `72.1`, Node Unicode `15.0`)
+- npm: `9.2.0`
+- Python: `3.11.2` (`jsonschema` `4.23.0`)
+
+## Node.js Support Policy & Verification Status (ILAB-11)
+- `package.json` sets `"engines": { "node": ">=22.0.0" }` to match ADR-01's planned Node 22/24 support lanes.
+- **Node 24.24.0 (Linux x64):** Independently verified by ChatGPT on `alpha.1` (must be re-verified on `alpha.3`).
+- **Node 18.20.4 (Linux x64):** Historical execution environment in this Gemini sandbox (`npm ci` emits expected `EBADENGINE` warning and exits `0`; all 39 tests and consumer pack smoke pass).
+- **Node 22, Windows, macOS:** Not executed yet.
+
+## Security & Integrity Notes (Residual Risks Documented Honestly)
+- **Digests vs. signatures:** `manifest.json` `sha256` and report `bodyDigest` detect accidental corruption and casual tampering; they are integrity digests, not cryptographic signatures or provenance attestations.
+- **Trusted local adapters:** Per ADR-03 and `docs/06-contributing-security.md`, local JS adapters are trusted developer code, not an OS/VM sandbox. Deep-freezing cloned cases prevents accidental oracle mutation, and output validation bounds serialized report data, but an intentionally hostile synchronous infinite loop inside a JS adapter cannot be preempted within the same single-threaded JS isolate without worker/process isolation (out of Packet 01 scope).
+- **Filesystem TOCTOU:** `readRegularFileBounded` (`lstat` + `O_NOFOLLOW` + `O_NONBLOCK` + `fstat`), `assertNotOverwritingInput` (`dev`/`ino` hardlink check), and `writeFileAtomic` (`lstat` segment walk + `wx` temp file + pre-rename `lstat` + `rename`) prevent symlink/hardlink clobbering and FIFO hangs under normal local use; concurrent kernel-level race attacks by a local attacker with write access to the same directory remain a standard POSIX filesystem limitation.
+
+## Unexecuted Checks & Out-of-Scope Items (Packet 01)
+- **No Unicode runtime probes or UCD data import:** Deferred to Packet 02 (blocked pending re-audit).
+- **No Browser Lab / Playwright / real IME testing:** Deferred to Packet 03.
+- **No HarfBuzz (`hb-shape`) diagnostics:** Deferred to Packet 04.
+- **Zero native-speaker approvals:** All 37 fixtures in `corpus/hi-Deva.seed.json` remain unreviewed candidates (`review: "candidate"`). Default `stable` mode unconditionally refuses execution.
+- **No GitHub repository, npm publication, or external network actions performed.**

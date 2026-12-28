@@ -1,0 +1,17 @@
+Node v22.16.0 ICU 77.1 Unicode 16.0
+GRA-001 [0,4] match
+GRA-002 [0,1,2,6] match
+GRA-003 [0,3,4] match
+GRA-004 [0,4] match
+GRA-005 [0,2] match
+GRA-006 [0,1,2,5] match
+GRA-007 [0] match
+TRU-001 "" match
+TRU-002 "कि" match
+TRU-003 "" match
+TRU-004 "😀" match
+Differential observations: 11 differences: 0
+Schema + scalar + unique ID validation: 37 candidate cases
+Categories: {'normalization': 4, 'grapheme': 7, 'shaping': 5, 'editing': 4, 'truncation': 4, 'fallback': 4, 'wrapping': 5, 'input': 4}
+Python Unicode 15.1.0 NFC comparisons: 4 matched (not Unicode 18 conformance)
+Native reviewer approvals: 0; browser / real IME checks: not run; official full UCD suites: not run.

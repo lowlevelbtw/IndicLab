@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object", "additionalProperties":false,
+  "required":["schemaVersion","profile","status","cases"],
+  "properties":{
+    "schemaVersion":{"const":1}, "profile":{"const":"hi-Deva"}, "status":{"const":"candidate"},
+    "cases":{"type":"array","minItems":1,"maxItems":10000,"items":{
+      "type":"object","additionalProperties":false,
+      "required":["id","revision","category","scalars","purpose","source","oracle","expected","review","requiresNativeReview","license"],
+      "properties":{
+        "id":{"type":"string","pattern":"^[A-Z]{3}-[0-9]{3}$"}, "revision":{"const":1},
+        "category":{"enum":["normalization","grapheme","shaping","editing","truncation","fallback","wrapping","input"]},
+        "scalars":{"$ref":"#/$defs/scalars"},"purpose":{"type":"string","minLength":1,"maxLength":512}, "source":{"type":"string","pattern":"^https://","maxLength":1024},
+        "oracle":{"enum":["standard-candidate","policy-candidate","observation"]},
+        "expected":{"type":["object","null"]}, "review":{"const":"candidate"},"requiresNativeReview":{"type":"boolean"},"license":{"const":"CC0-1.0-proposed"}
+      },
+      "allOf":[
+        {"if":{"properties":{"category":{"const":"normalization"}}},"then":{"properties":{"oracle":{"const":"standard-candidate"},"expected":{"type":"object","additionalProperties":false,"required":["form","scalars"],"properties":{"form":{"const":"NFC"},"scalars":{"$ref":"#/$defs/scalars"}}}}}},
+        {"if":{"properties":{"category":{"const":"grapheme"}}},"then":{"properties":{"oracle":{"const":"standard-candidate"},"expected":{"type":"object","additionalProperties":false,"required":["unicode","scalarBoundaries"],"properties":{"unicode":{"const":"18.0.0"},"scalarBoundaries":{"type":"array","minItems":1,"maxItems":4097,"items":{"type":"integer","minimum":0,"maximum":4096}}}}}}},
+        {"if":{"properties":{"category":{"const":"truncation"}}},"then":{"properties":{"oracle":{"const":"policy-candidate"},"expected":{"type":"object","additionalProperties":false,"required":["unit","budget","scalars"],"properties":{"unit":{"const":"utf8"},"budget":{"type":"integer","minimum":0},"scalars":{"$ref":"#/$defs/scalars"}}}}}},
+        {"if":{"properties":{"category":{"enum":["shaping","editing","fallback","wrapping","input"]}}},"then":{"properties":{"oracle":{"const":"observation"},"expected":{"type":"null"},"requiresNativeReview":{"const":true}}}}
+      ]
+    }}
+  }, "$defs":{"scalars":{"type":"array","maxItems":4096,"items":{"type":"string","pattern":"^[0-9A-F]{4,6}$"}}}
+}

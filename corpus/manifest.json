@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "corpusRelease": "0.1.0-packet04-candidate",
+  "schemaVersion": 1,
+  "mode": "candidate",
+  "reviewed": false,
+  "packs": [
+    {
+      "profile": "hi-Deva",
+      "language": "hi",
+      "script": "Deva",
+      "status": "candidate",
+      "file": "hi-Deva.candidate.json",
+      "sha256": "3205e8481bf7c0f3c206818a315e472d24b6dd4389b050491809cf3ad01b0f3e",
+      "caseCount": 67,
+      "reviewedCaseCount": 0,
+      "nativeReviewerApprovals": 0,
+      "unicodeProfile": "18.0.0",
+      "license": "CC0-1.0-proposed",
+      "upstreamSources": []
+    }
+  ]
+}

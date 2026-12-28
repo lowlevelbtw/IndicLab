@@ -1,0 +1,398 @@
+=== Environment ===
+$ node -e const os=require('os'); console.log(os.type(), os.release(), os.arch()); console.log('Node', process.version); console.log(JSON.stringify(process.versions));
+Linux 6.12.105+ x64
+Node v18.20.4
+{"node":"18.20.4","acorn":"8.8.1","ada":"2.7.8","ares":"1.18.1","base64":"0.5.2","brotli":"1.0.9","cjs_module_lexer":"1.2.2","cldr":"42.0","icu":"72.1","llhttp":"6.1.1","modules":"108","napi":"9","nghttp2":"1.52.0","openssl":"3.0.22","simdutf":"5.2.4","tz":"2022e","unicode":"15.0","uv":"1.44.2","uvwasi":"0.0.19","v8":"10.2.154.26-node.37","zlib":"1.2.13"}
+[exit_code=0]
+
+=== Verify prior archives untouched ===
+$ sha256sum ../../../user_uploaded_files/ttl=63d/user_uploaded/IndicLab_Engineering_Handoff_v0.1.zip ../../../artifacts/file_generation/ttl=63d/output/IndicLab_Packet01_Foundations_v0.1.0-alpha.1.zip ../../../user_uploaded_files/ttl=63d/user_uploaded/IndicLab_Packet01_Independent_Audit_and_Corrections.zip
+40f0e9bc8c25fc8d69fd9c04bb06e942a4796810312afb7c1396def5b94ce8a4  ../../../user_uploaded_files/ttl=63d/user_uploaded/IndicLab_Engineering_Handoff_v0.1.zip
+e08157fad6148fa5b082f324f2619d8936cc69106b244ac2cb69d6bb7606b954  ../../../artifacts/file_generation/ttl=63d/output/IndicLab_Packet01_Foundations_v0.1.0-alpha.1.zip
+098f6b9f775e7655108ea5d0acc98743b91b71b24d5ff011b71a9f24566bc00e  ../../../user_uploaded_files/ttl=63d/user_uploaded/IndicLab_Packet01_Independent_Audit_and_Corrections.zip
+[exit_code=0]
+
+=== Verify 15 original planning files byte-for-byte ===
+$ node -e 
+const fs = require('fs'), crypto = require('crypto');
+const lines = fs.readFileSync('planning/handoff-v0.1/SHA256SUMS.txt', 'utf8').trim().split('\n');
+let count = 0;
+for (const line of lines) {
+  const [hash, file] = line.trim().split(/\s+/);
+  const target = (file === 'README.md' || file === 'SHA256SUMS.txt') ? 'planning/handoff-v0.1/' + file : file;
+  const actual = crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex');
+  if (actual !== hash) { console.error('MISMATCH', target, actual, hash); process.exit(1); }
+  console.log('OK', target, actual);
+  count++;
+}
+console.log('Verified preserved files (plus SHA256SUMS.txt itself = 15):', count);
+
+OK planning/handoff-v0.1/README.md 527bb10282a40df3dccfaa1ed61617ae07994117c3eee29c3f04fa0e1e45ab57
+OK corpus/hi-Deva.seed.json f5d2a8635cd3196b347b0beb93a5b6be70309f8ab4529dbc022b35605dc54583
+OK docs/01-research.md 97b59c3ca04d18bc18ad39ff00dc413be40750b41c7362d4e42efb7c551e9ce3
+OK docs/02-product.md c83fbe874cd20541d517e253c5cd141bb2b1f6d7ce658674e91b7e0558c1c130
+OK docs/03-architecture.md 0cc5df278ec00fbea333e96a32c175520f67864c64aa705d7ca0d94d032c66ba
+OK docs/04-corpus-review.md 1401ee9908ff7b5203eeed89198443c8a1811b61c0d7d1097c53a6d3dcec7c04
+OK docs/05-ci-release.md dd5a5313f56658e6a178aca1188936352ec332d8abee7a849c24c478fe7b1582
+OK docs/06-contributing-security.md 310a2bb61506f33c389dfaad41129f151fabe6cc33021ff73f5a8bfe0eb258b0
+OK docs/07-gemini-prompts.md 81aaa3e4f39ee4e4d9f45724a9773eedba24e36ec42ba4b232d78ceb6b907816
+OK docs/08-verification.md a904b34d15cb310b0d2cf901fd24e9be1d189b49857bbe07df966c1de4691602
+OK evidence.txt bde30f2ac9b4b9cc3ff86f9cc74f24188462f25f791f73c18988f3c867e5e77e
+OK schemas/fixture.schema.json 927c3e54486396f7a00970d853d960f6b7e7a4a8539c2736ed2dde64de56e8a9
+OK tools/check_seed.py ca68c4dbdfaf14e384f2df144f2e4d7177b5a634edd4adc8421f1c3e0b6d147b
+OK tools/make_seed.py 4b00cc2e8fa096f8e2533a54ac6ceaf725dbfbdd8b1bd41faeaa9b921745018a
+Verified preserved files (plus SHA256SUMS.txt itself = 15): 14
+[exit_code=0]
+
+=== BEFORE: reproduce.mjs on alpha.1 ===
+$ node ../../../work/audit_p01/reproduce.mjs /working_dir/c_0accd6024c79d589/work/alpha1-ref/IndicLab
+P01 stable self-attestation bypass {"exit":0,"mode":"stable","review":"approved"}
+P02 invalid mode {"exit":0,"mode":"typo","disclaimer":"Stable mode."}
+P03 oracle 18 vs declared/requested 16 {"exit":0,"verdict":"pass","oracle":"18.0.0"}
+P04 unknown version without strict profile {"exit":0,"verdict":"pass"}
+P05 adapter mutates oracle {"exit":0,"expected":{"unicode":"18.0.0","scalarBoundaries":[0,1,4]},"storedDigest":"a128bc6580de701f3a27b9eedc5f1c1f37453539e0cbae5e3ac1346043d0f277","currentDigest":"cb62effc8e1968254ba4d03d90fc48664b7bd38511b68cd7e093e2f85f8a49f5"}
+P06 manifest false stable review claims true
+P07 report tamper json {"exit":0,"containsEscape":false,"digestMatches":false}
+P07 report tamper cli {"exit":0,"containsEscape":true,"digestMatches":false}
+P07 report tamper junit {"exit":0,"containsEscape":false,"digestMatches":false}
+P08 internal symlink write {"victim":"changed","linkStillSymlink":true}
+P09 asset FIFO {"exit":null,"error":"ETIMEDOUT","signal":"SIGTERM"}
+P09 report FIFO {"exit":null,"error":"ETIMEDOUT","signal":"SIGTERM"}
+P10 invalid UTF8 replacement {"purpose":"�"}
+P11 zero required override {"exit":0,"required":0}
+P12 referenced license excluded {"license":"SEE LICENSE IN docs/04-corpus-review.md","packFiles":["dist","corpus/hi-Deva.seed.json","corpus/manifest.json","schemas/fixture.schema.json","README.md","NOTICE.md"]}
+[exit_code=0]
+
+=== BEFORE: audit-remediation.test.mjs on alpha.1 (expected 11/11 failures) ===
+$ node -e 
+const { spawnSync } = require('child_process');
+const r = spawnSync(process.execPath, ['--test', 'test/unit/audit-remediation.test.mjs'], {
+  env: { ...process.env, INDICLAB_TEST_ROOT: '/working_dir/c_0accd6024c79d589/work/alpha1-ref/IndicLab' },
+  encoding: 'utf8',
+});
+const summary = r.stdout.split('\n').filter(l => /^# (tests|suites|pass|fail|skipped|not ok)|^\s+(not ok|ok) \d+ - ILAB-/.test(l)).join('\n');
+console.log(summary);
+console.log('observed_exit=' + r.status);
+process.exit(r.status !== 0 ? 0 : 1);
+
+    not ok 1 - ILAB-01: unconditionally refuses stable mode even with forged review="approved", rejects invalid mode, unknown caseIds, and zero-required runs
+    not ok 2 - ILAB-02: binds grapheme oracle version to case.expected.unicode (18.0.0) and rejects mismatched/unknown/contradictory versions
+    not ok 3 - ILAB-03: prevents adapter mutation of oracle/expected and validates adapter outputs and corpusDigest
+    not ok 4 - ILAB-04: rejects contradictory manifest review/stable claims, mismatched language/script, extra fields, and duplicate packs
+    not ok 5 - ILAB-05: rejects tampered reports (stale or recomputed digest) across json/cli/junit and strips ESC from all CLI fields
+    not ok 6 - ILAB-06: rejects POSIX FIFOs without hanging and rejects oversized sparse regular files
+    not ok 7 - ILAB-07: rejects internal, dangling, and parent-directory symlinks in writeFileAtomic without clobbering referent
+    not ok 8 - ILAB-08: rejects invalid UTF-8 bytes and unpaired UTF-16 surrogates in JSON without silent replacement
+    not ok 9 - ILAB-09: counts JSON Schema string length by Unicode code points (accepts 300 astral chars, rejects 513)
+    not ok 10 - ILAB-10: package.json marks private:true and includes referenced license doc in files
+    not ok 11 - ILAB-12 & CLI consistency: bounds observations/outputs, handles cancellation on rejection, and rejects conflicting CLI flags
+# tests 11
+# suites 1
+# pass 0
+# fail 11
+# skipped 0
+observed_exit=1
+[exit_code=0]
+
+=== Clean install (npm ci --ignore-scripts --no-audit --no-fund) ===
+$ npm ci --ignore-scripts --no-audit --no-fund
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'indiclab@0.1.0-alpha.2',
+npm WARN EBADENGINE   required: { node: '>=22.0.0' },
+npm WARN EBADENGINE   current: { node: 'v18.20.4', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 3 packages in 325ms
+[exit_code=0]
+
+=== Typecheck (npm run typecheck) ===
+$ npm run typecheck
+
+> indiclab@0.1.0-alpha.2 typecheck
+> tsc --noEmit
+
+[exit_code=0]
+
+=== Build (npm run build) ===
+$ npm run build
+
+> indiclab@0.1.0-alpha.2 build
+> npm run clean && tsc -p tsconfig.json && node scripts/chmod-cli.mjs
+
+
+> indiclab@0.1.0-alpha.2 clean
+> node -e "import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))"
+
+[exit_code=0]
+
+=== Full test suite (npm test) ===
+$ npm test
+
+> indiclab@0.1.0-alpha.2 test
+> npm run test:unit && npm run test:integration
+
+
+> indiclab@0.1.0-alpha.2 test:unit
+> node --test test/unit/*.test.mjs
+
+TAP version 13
+# Subtest: Packet 01 Independent Audit Remediation (ILAB-01..ILAB-12)
+    # Subtest: ILAB-01: unconditionally refuses stable mode even with forged review="approved", rejects invalid mode, unknown caseIds, and zero-required runs
+    ok 1 - ILAB-01: unconditionally refuses stable mode even with forged review="approved", rejects invalid mode, unknown caseIds, and zero-required runs
+      ---
+      duration_ms: 6.796011
+      ...
+    # Subtest: ILAB-02: binds grapheme oracle version to case.expected.unicode (18.0.0) and rejects mismatched/unknown/contradictory versions
+    ok 2 - ILAB-02: binds grapheme oracle version to case.expected.unicode (18.0.0) and rejects mismatched/unknown/contradictory versions
+      ---
+      duration_ms: 4.566826
+      ...
+    # Subtest: ILAB-03: prevents adapter mutation of oracle/expected and validates adapter outputs and corpusDigest
+    ok 3 - ILAB-03: prevents adapter mutation of oracle/expected and validates adapter outputs and corpusDigest
+      ---
+      duration_ms: 1.990594
+      ...
+    # Subtest: ILAB-04: rejects contradictory manifest review/stable claims, mismatched language/script, extra fields, and duplicate packs
+    ok 4 - ILAB-04: rejects contradictory manifest review/stable claims, mismatched language/script, extra fields, and duplicate packs
+      ---
+      duration_ms: 3.803359
+      ...
+    # Subtest: ILAB-05: rejects tampered reports (stale or recomputed digest) across json/cli/junit and strips ESC from all CLI fields
+    ok 5 - ILAB-05: rejects tampered reports (stale or recomputed digest) across json/cli/junit and strips ESC from all CLI fields
+      ---
+      duration_ms: 902.680644
+      ...
+    # Subtest: ILAB-06: rejects POSIX FIFOs without hanging and rejects oversized sparse regular files
+    ok 6 - ILAB-06: rejects POSIX FIFOs without hanging and rejects oversized sparse regular files
+      ---
+      duration_ms: 522.4973
+      ...
+    # Subtest: ILAB-07: rejects internal, dangling, and parent-directory symlinks in writeFileAtomic without clobbering referent
+    ok 7 - ILAB-07: rejects internal, dangling, and parent-directory symlinks in writeFileAtomic without clobbering referent
+      ---
+      duration_ms: 2.67704
+      ...
+    # Subtest: ILAB-08: rejects invalid UTF-8 bytes and unpaired UTF-16 surrogates in JSON without silent replacement
+    ok 8 - ILAB-08: rejects invalid UTF-8 bytes and unpaired UTF-16 surrogates in JSON without silent replacement
+      ---
+      duration_ms: 0.55995
+      ...
+    # Subtest: ILAB-09: counts JSON Schema string length by Unicode code points (accepts 300 astral chars, rejects 513)
+    ok 9 - ILAB-09: counts JSON Schema string length by Unicode code points (accepts 300 astral chars, rejects 513)
+      ---
+      duration_ms: 3.112066
+      ...
+    # Subtest: ILAB-10: package.json marks private:true and includes referenced license doc in files
+    ok 10 - ILAB-10: package.json marks private:true and includes referenced license doc in files
+      ---
+      duration_ms: 0.28138
+      ...
+    # Subtest: ILAB-12 & CLI consistency: bounds observations/outputs, handles cancellation on rejection, and rejects conflicting CLI flags
+    ok 11 - ILAB-12 & CLI consistency: bounds observations/outputs, handles cancellation on rejection, and rejects conflicting CLI flags
+      ---
+      duration_ms: 718.075092
+      ...
+    1..11
+ok 1 - Packet 01 Independent Audit Remediation (ILAB-01..ILAB-12)
+  ---
+  duration_ms: 2170.508808
+  type: 'suite'
+  ...
+# Subtest: runner exit-code contract and reporters
+    # Subtest: refuses candidate cases in default stable mode
+    ok 1 - refuses candidate cases in default stable mode
+      ---
+      duration_ms: 11.688772
+      ...
+    # Subtest: rejects zero required selected cases in strict mode
+    ok 2 - rejects zero required selected cases in strict mode
+      ---
+      duration_ms: 4.942887
+      ...
+    # Subtest: returns exit 0 when all required pass, keeps observations non-assertive, and produces deterministic bodyDigest
+    ok 3 - returns exit 0 when all required pass, keeps observations non-assertive, and produces deterministic bodyDigest
+      ---
+      duration_ms: 15.623547
+      ...
+    # Subtest: returns exit 1 on required assertion failure and exit 2 takes precedence over exit 1
+    ok 4 - returns exit 1 on required assertion failure and exit 2 takes precedence over exit 1
+      ---
+      duration_ms: 11.124388
+      ...
+    # Subtest: reports version-mismatch with exit 2 under strictProfile when adapter Unicode version differs or is unknown
+    ok 5 - reports version-mismatch with exit 2 under strictProfile when adapter Unicode version differs or is unknown
+      ---
+      duration_ms: 1.96482
+      ...
+    # Subtest: returns exit 130 on AbortSignal interruption
+    ok 6 - returns exit 130 on AbortSignal interruption
+      ---
+      duration_ms: 1.307447
+      ...
+    # Subtest: escapes XML 1.0 special chars and illegal control chars in JUnit and sanitizes CLI output
+    ok 7 - escapes XML 1.0 special chars and illegal control chars in JUnit and sanitizes CLI output
+      ---
+      duration_ms: 13.904271
+      ...
+    1..7
+ok 2 - runner exit-code contract and reporters
+  ---
+  duration_ms: 63.146495
+  type: 'suite'
+  ...
+# Subtest: scalars: exact decode and offset conversion
+    # Subtest: handles empty scalar array
+    ok 1 - handles empty scalar array
+      ---
+      duration_ms: 1.293848
+      ...
+    # Subtest: decodes Devanagari conjunct क्षि without silent normalization
+    ok 2 - decodes Devanagari conjunct क्षि without silent normalization
+      ---
+      duration_ms: 0.646529
+      ...
+    # Subtest: handles astral mixed text (ASCII + emoji + Devanagari) and roundtrips offsets
+    ok 3 - handles astral mixed text (ASCII + emoji + Devanagari) and roundtrips offsets
+      ---
+      duration_ms: 0.742958
+      ...
+    # Subtest: rejects surrogate code points, out-of-range, lowercase, and non-canonical hex
+    ok 4 - rejects surrogate code points, out-of-range, lowercase, and non-canonical hex
+      ---
+      duration_ms: 0.26163
+      ...
+    # Subtest: rejects ill-formed UTF-16 lone surrogates in encodeTextToScalars
+    ok 5 - rejects ill-formed UTF-16 lone surrogates in encodeTextToScalars
+      ---
+      duration_ms: 0.128775
+      ...
+    1..5
+ok 3 - scalars: exact decode and offset conversion
+  ---
+  duration_ms: 5.385656
+  type: 'suite'
+  ...
+# Subtest: validation and security guardrails
+    # Subtest: validates the bundled hi-Deva seed corpus and manifest SHA-256
+    ok 1 - validates the bundled hi-Deva seed corpus and manifest SHA-256
+      ---
+      duration_ms: 13.180658
+      ...
+    # Subtest: rejects invalid schema, unsupported versions, duplicates, and scalar surrogates
+    ok 2 - rejects invalid schema, unsupported versions, duplicates, and scalar surrogates
+      ---
+      duration_ms: 6.873092
+      ...
+    # Subtest: rejects oversize JSON, excessive depth, malformed JSON, and prototype pollution keys
+    ok 3 - rejects oversize JSON, excessive depth, malformed JSON, and prototype pollution keys
+      ---
+      duration_ms: 3.972549
+      ...
+    # Subtest: rejects path traversal, null bytes, symlink escapes, and overwriting input files
+    ok 4 - rejects path traversal, null bytes, symlink escapes, and overwriting input files
+      ---
+      duration_ms: 4.122557
+      ...
+    # Subtest: strips ANSI escape sequences and control characters for terminal output
+    ok 5 - strips ANSI escape sequences and control characters for terminal output
+      ---
+      duration_ms: 0.454509
+      ...
+    1..5
+ok 4 - validation and security guardrails
+  ---
+  duration_ms: 31.157784
+  type: 'suite'
+  ...
+1..4
+# tests 28
+# suites 4
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3054.34338
+
+> indiclab@0.1.0-alpha.2 test:integration
+> node --test test/integration/*.test.mjs
+
+TAP version 13
+# Subtest: CLI integration tests
+    # Subtest: prints help and version with exit 0
+    ok 1 - prints help and version with exit 0
+      ---
+      duration_ms: 365.261124
+      ...
+    # Subtest: refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft
+    ok 2 - refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft
+      ---
+      duration_ms: 535.653839
+      ...
+    # Subtest: lists sorted cases, verifies manifest assets, and executes run/report atomic outputs
+    ok 3 - lists sorted cases, verifies manifest assets, and executes run/report atomic outputs
+      ---
+      duration_ms: 946.455825
+      ...
+    # Subtest: rejects zero required selected cases, lab stub, and unknown commands with exit 2
+    ok 4 - rejects zero required selected cases, lab stub, and unknown commands with exit 2
+      ---
+      duration_ms: 554.655012
+      ...
+    1..4
+ok 1 - CLI integration tests
+  ---
+  duration_ms: 2405.028765
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2598.309487
+[exit_code=0]
+
+=== Pack + consumer smoke (npm run pack:smoke) ===
+$ npm run pack:smoke
+
+> indiclab@0.1.0-alpha.2 pack:smoke
+> node scripts/pack-smoke.mjs
+
+Packed tarball: indiclab-0.1.0-alpha.2.tgz (64230 bytes)
+Consumer ESM import smoke passed
+Pack + consumer smoke PASSED.
+[exit_code=0]
+
+=== Rebuild dist equivalence check ===
+$ node -e 
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { spawnSync } = require('child_process');
+function hashDist() {
+  const h = crypto.createHash('sha256');
+  function walk(d) {
+    for (const e of fs.readdirSync(d).sort()) {
+      const p = path.join(d, e);
+      if (fs.statSync(p).isDirectory()) walk(p);
+      else { h.update(p); h.update(fs.readFileSync(p)); }
+    }
+  }
+  walk('dist');
+  return h.digest('hex');
+}
+const h1 = hashDist();
+const b = spawnSync('npm', ['run', 'build'], { encoding: 'utf8' });
+if (b.status !== 0) { console.error(b.stderr); process.exit(1); }
+const h2 = hashDist();
+console.log('dist_hash_1=' + h1);
+console.log('dist_hash_2=' + h2);
+if (h1 !== h2) { console.error('DIST MISMATCH'); process.exit(1); }
+console.log('dist rebuild equivalence: OK');
+
+dist_hash_1=f024d75cba78205d85d84c30e0f4a1ee8dba2c53bf556dd8be748670d2a9de36
+dist_hash_2=f024d75cba78205d85d84c30e0f4a1ee8dba2c53bf556dd8be748670d2a9de36
+dist rebuild equivalence: OK
+[exit_code=0]
+

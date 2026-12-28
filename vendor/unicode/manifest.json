@@ -1,0 +1,13 @@
+{
+  "source": "Unicode Character Database, official released files",
+  "retrieved": "2026-12-27",
+  "license": "Unicode License v3",
+  "licenseUrl": "https://www.unicode.org/license.txt",
+  "licenseSha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+  "files": [
+    {"version":"17.0.0","file":"17.0.0/NormalizationTest.txt","source":"https://www.unicode.org/Public/17.0.0/ucd/NormalizationTest.txt","bytes":2827429,"rows":20034,"sha256":"5019ffd530751a741900c849c0e010332f142a3612234639bd200b82138a87db"},
+    {"version":"17.0.0","file":"17.0.0/GraphemeBreakTest.txt","source":"https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt","bytes":126570,"rows":766,"sha256":"e2d134d2c52919bace503ebb6a551c1855fe1a1faec18478c78fff254a1793ec"},
+    {"version":"18.0.0","file":"18.0.0/NormalizationTest.txt","source":"https://www.unicode.org/Public/18.0.0/ucd/NormalizationTest.txt","bytes":2863708,"rows":20171,"sha256":"25a50d816764b04abfb4a646d3eb2b2a803284c3873d9a06757b94fe4513dde3"},
+    {"version":"18.0.0","file":"18.0.0/GraphemeBreakTest.txt","source":"https://www.unicode.org/Public/18.0.0/ucd/auxiliary/GraphemeBreakTest.txt","bytes":137090,"rows":853,"sha256":"b0cf047ee94485bbdc846de2b902f5f8a815f6b674f9d04223cddadd91c9df31"}
+  ]
+}

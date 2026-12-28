@@ -1,0 +1,29 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"IndicLab detached candidate review ledger v1",
+  "type":"object","additionalProperties":false,
+  "required":["schemaVersion","profile","records"],
+  "properties":{"schemaVersion":{"const":1},"profile":{"const":"hi-Deva"},"records":{"type":"array","maxItems":1000,"items":{"$ref":"#/$defs/record"}}},
+  "$defs":{
+    "sha":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "record":{"type":"object","additionalProperties":false,"required":["body","recordDigest"],"properties":{"body":{"$ref":"#/$defs/body"},"recordDigest":{"$ref":"#/$defs/sha"}}},
+    "body":{"type":"object","additionalProperties":false,
+      "required":["schemaVersion","profile","caseId","revision","caseDigest","oracle","scope","source","reviewer","decision","rationale","createdAt","supersedes","evidence"],
+      "properties":{
+        "schemaVersion":{"const":1},"profile":{"const":"hi-Deva"},"revision":{"const":1},
+        "caseId":{"type":"string","minLength":1,"maxLength":64},"caseDigest":{"$ref":"#/$defs/sha"},
+        "oracle":{"enum":["standard-candidate","policy-candidate","observation"]},
+        "scope":{"enum":["technical","linguistic","visual","ime"]},
+        "source":{"type":"object","additionalProperties":false,"required":["url","version","sha256"],"properties":{"url":{"type":"string","format":"uri","maxLength":2048},"version":{"type":"string","minLength":1,"maxLength":64},"sha256":{"oneOf":[{"$ref":"#/$defs/sha"},{"type":"null"}]}}},
+        "reviewer":{"type":"object","additionalProperties":false,"required":["pseudonym","competence","humanDeclared","publicPseudonymConsent","conflicts"],"properties":{"pseudonym":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"competence":{"enum":["technical","native-hindi","devanagari-specialist","ime-human"]},"humanDeclared":{"const":true},"publicPseudonymConsent":{"const":true},"conflicts":{"type":"string","minLength":1,"maxLength":512}}},
+        "decision":{"enum":["approve","reject","withdraw"]},"rationale":{"type":"string","minLength":1,"maxLength":2048},
+        "createdAt":{"type":"string","format":"date-time","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"},
+        "supersedes":{"oneOf":[{"$ref":"#/$defs/sha"},{"type":"null"}]},
+        "evidence":{"type":"array","maxItems":16,"items":{"$ref":"#/$defs/evidence"}}
+      }
+    },
+    "evidence":{"type":"object","additionalProperties":false,"required":["path","sha256","kind","context"],"properties":{"path":{"type":"string","pattern":"^[A-Za-z0-9_./-]{1,240}$"},"sha256":{"$ref":"#/$defs/sha"},"kind":{"enum":["standard-source","test-report","screenshot","ime-trace","notes"]},"context":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/screenshot"},{"$ref":"#/$defs/ime"}]}}},
+    "screenshot":{"type":"object","additionalProperties":false,"required":["browser","browserVersion","os","fontSha256","viewport"],"properties":{"browser":{"type":"string","minLength":1,"maxLength":64},"browserVersion":{"type":"string","minLength":1,"maxLength":128},"os":{"type":"string","minLength":1,"maxLength":128},"fontSha256":{"$ref":"#/$defs/sha"},"viewport":{"type":"string","minLength":1,"maxLength":64}}},
+    "ime":{"type":"object","additionalProperties":false,"required":["os","inputMethod","configuration","humanActions","committedScalars","compositionObserved","physicalImeDeclared"],"properties":{"os":{"type":"string","minLength":1,"maxLength":128},"inputMethod":{"type":"string","minLength":1,"maxLength":128},"configuration":{"type":"string","minLength":1,"maxLength":128},"humanActions":{"type":"string","minLength":1,"maxLength":2048},"committedScalars":{"type":"array","maxItems":4096,"items":{"type":"string","pattern":"^[0-9A-F]{4,6}$"}},"compositionObserved":{"type":"boolean"},"physicalImeDeclared":{"const":true}}}
+  }
+}

@@ -1,0 +1,18 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> indiclab@0.1.0-alpha.5 test:browser
+> node --test test/browser/*.test.mjs
+
+✔ loopback exact allowlist, response security metadata, no arbitrary routes (63.198532ms)
+✔ exact fixture payload and license-pinned font bytes (29.622222ms)
+✔ asset integrity failure and invalid observation selections fail closed (43.480072ms)
+✔ abort and invalid engines preserve explicit incomplete status (10.859445ms)
+✔ static module syntax and no inline script or style (not browser execution) (115.567708ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 553.337955

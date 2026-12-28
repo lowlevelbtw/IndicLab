@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IndicLab — Browser observation lab</title>
+<link rel="stylesheet" href="/lab.css">
+<script type="module" src="/lab.js"></script>
+</head>
+<body>
+<main>
+<h1>IndicLab browser observation lab</h1>
+<p>Candidate fixtures only. Observations are not conformance, visual correctness, or human review. Use synthetic text only; never enter personal data.</p>
+<div class="controls"><label>Fixture <select id="case-select"></select></label><button id="reset" type="button">Reset fixture</button></div>
+<p id="fixture" lang="hi"></p>
+<section>
+<h2>Editing, selection and input</h2>
+<p>Use arrow keys, Shift+arrow, Backspace and Delete. For a manual physical IME trace, explicitly select the label below and follow the instructions. Browser events cannot independently prove a physical IME.</p>
+<label>Trace source <select id="mode"><option value="manual-keyboard">Manual keyboard (self-reported)</option><option value="manual-ime-self-reported">Manual physical IME (self-reported)</option></select></label>
+<label for="editor-input">Input</label><input id="editor-input" type="text" lang="hi" autocomplete="off" maxlength="1024" spellcheck="false">
+<label for="editor-textarea">Textarea</label><textarea id="editor-textarea" lang="hi" maxlength="1024" autocomplete="off" spellcheck="false"></textarea>
+<label id="editable-label">Contenteditable</label><div id="editor-editable" role="textbox" aria-labelledby="editable-label" aria-multiline="true" lang="hi" contenteditable="plaintext-only" spellcheck="false"></div>
+<div class="controls"><button id="capture" type="button">Capture selection and events</button><button id="synthetic" type="button">Dispatch synthetic composition (input)</button><button id="clear-trace" type="button">Clear trace</button></div>
+</section>
+<section>
+<h2>Fonts, wrapping and shaping</h2>
+<p>Fixed font bytes and CSS; boxes and font availability are diagnostics, not glyph-fallback or linguistic correctness assertions. Review the actual rendering.</p>
+<div id="rendering" aria-live="polite"></div>
+<button id="capture-layout" type="button">Capture geometry and font loading</button>
+</section>
+<section><h2>Local diagnostic JSON</h2><p>Review, then copy manually if needed. No export to remote services.</p><pre id="output" tabindex="0"></pre></section>
+</main>
+</body>
+</html>

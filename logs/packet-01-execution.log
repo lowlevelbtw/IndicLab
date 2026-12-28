@@ -1,0 +1,334 @@
+=== Environment ===
+$ node -e const os=require('os'); console.log(os.type(), os.release(), os.arch()); console.log('Node', process.version); console.log(JSON.stringify(process.versions));
+Linux 6.12.105+ x64
+Node v18.20.4
+{"node":"18.20.4","acorn":"8.8.1","ada":"2.7.8","ares":"1.18.1","base64":"0.5.2","brotli":"1.0.9","cjs_module_lexer":"1.2.2","cldr":"42.0","icu":"72.1","llhttp":"6.1.1","modules":"108","napi":"9","nghttp2":"1.52.0","openssl":"3.0.22","simdutf":"5.2.4","tz":"2022e","unicode":"15.0","uv":"1.44.2","uvwasi":"0.0.19","v8":"10.2.154.26-node.37","zlib":"1.2.13"}
+[exit_code=0]
+
+=== Verify original handoff archive SHA-256 ===
+$ sha256sum ../../user_uploaded_files/ttl=63d/user_uploaded/IndicLab_Engineering_Handoff_v0.1.zip
+40f0e9bc8c25fc8d69fd9c04bb06e942a4796810312afb7c1396def5b94ce8a4  ../../user_uploaded_files/ttl=63d/user_uploaded/IndicLab_Engineering_Handoff_v0.1.zip
+[exit_code=0]
+
+=== Verify preserved 15 planning files against original SHA256SUMS.txt ===
+$ node -e 
+const fs = require('fs'), crypto = require('crypto');
+const lines = fs.readFileSync('planning/handoff-v0.1/SHA256SUMS.txt', 'utf8').trim().split('\n');
+let count = 0;
+for (const line of lines) {
+  const [hash, file] = line.trim().split(/\s+/);
+  const target = (file === 'README.md' || file === 'SHA256SUMS.txt') ? 'planning/handoff-v0.1/' + file : file;
+  const actual = crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex');
+  if (actual !== hash) { console.error('MISMATCH', target, actual, hash); process.exit(1); }
+  console.log('OK', target, actual);
+  count++;
+}
+console.log('Verified preserved files:', count);
+
+OK planning/handoff-v0.1/README.md 527bb10282a40df3dccfaa1ed61617ae07994117c3eee29c3f04fa0e1e45ab57
+OK corpus/hi-Deva.seed.json f5d2a8635cd3196b347b0beb93a5b6be70309f8ab4529dbc022b35605dc54583
+OK docs/01-research.md 97b59c3ca04d18bc18ad39ff00dc413be40750b41c7362d4e42efb7c551e9ce3
+OK docs/02-product.md c83fbe874cd20541d517e253c5cd141bb2b1f6d7ce658674e91b7e0558c1c130
+OK docs/03-architecture.md 0cc5df278ec00fbea333e96a32c175520f67864c64aa705d7ca0d94d032c66ba
+OK docs/04-corpus-review.md 1401ee9908ff7b5203eeed89198443c8a1811b61c0d7d1097c53a6d3dcec7c04
+OK docs/05-ci-release.md dd5a5313f56658e6a178aca1188936352ec332d8abee7a849c24c478fe7b1582
+OK docs/06-contributing-security.md 310a2bb61506f33c389dfaad41129f151fabe6cc33021ff73f5a8bfe0eb258b0
+OK docs/07-gemini-prompts.md 81aaa3e4f39ee4e4d9f45724a9773eedba24e36ec42ba4b232d78ceb6b907816
+OK docs/08-verification.md a904b34d15cb310b0d2cf901fd24e9be1d189b49857bbe07df966c1de4691602
+OK evidence.txt bde30f2ac9b4b9cc3ff86f9cc74f24188462f25f791f73c18988f3c867e5e77e
+OK schemas/fixture.schema.json 927c3e54486396f7a00970d853d960f6b7e7a4a8539c2736ed2dde64de56e8a9
+OK tools/check_seed.py ca68c4dbdfaf14e384f2df144f2e4d7177b5a634edd4adc8421f1c3e0b6d147b
+OK tools/make_seed.py 4b00cc2e8fa096f8e2533a54ac6ceaf725dbfbdd8b1bd41faeaa9b921745018a
+Verified preserved files: 14
+[exit_code=0]
+
+=== Clean install (npm ci --ignore-scripts) ===
+$ npm ci --ignore-scripts --no-audit --no-fund
+
+added 3 packages in 351ms
+[exit_code=0]
+
+=== Typecheck (npm run typecheck) ===
+$ npm run typecheck
+
+> indiclab@0.1.0-alpha.1 typecheck
+> tsc --noEmit
+
+[exit_code=0]
+
+=== Build (npm run build) ===
+$ npm run build
+
+> indiclab@0.1.0-alpha.1 build
+> npm run clean && tsc -p tsconfig.json && node scripts/chmod-cli.mjs
+
+
+> indiclab@0.1.0-alpha.1 clean
+> node -e "import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))"
+
+[exit_code=0]
+
+=== Unit + Integration Tests (npm test) ===
+$ npm test
+
+> indiclab@0.1.0-alpha.1 test
+> npm run test:unit && npm run test:integration
+
+
+> indiclab@0.1.0-alpha.1 test:unit
+> node --test test/unit/*.test.mjs
+
+TAP version 13
+# Subtest: runner exit-code contract and reporters
+    # Subtest: refuses candidate cases in default stable mode
+    ok 1 - refuses candidate cases in default stable mode
+      ---
+      duration_ms: 10.147687
+      ...
+    # Subtest: rejects zero required selected cases in strict mode
+    ok 2 - rejects zero required selected cases in strict mode
+      ---
+      duration_ms: 3.443334
+      ...
+    # Subtest: returns exit 0 when all required pass, keeps observations non-assertive, and produces deterministic bodyDigest
+    ok 3 - returns exit 0 when all required pass, keeps observations non-assertive, and produces deterministic bodyDigest
+      ---
+      duration_ms: 12.788168
+      ...
+    # Subtest: returns exit 1 on required assertion failure and exit 2 takes precedence over exit 1
+    ok 4 - returns exit 1 on required assertion failure and exit 2 takes precedence over exit 1
+      ---
+      duration_ms: 5.244557
+      ...
+    # Subtest: reports version-mismatch with exit 2 under strictProfile when adapter Unicode version differs or is unknown
+    ok 5 - reports version-mismatch with exit 2 under strictProfile when adapter Unicode version differs or is unknown
+      ---
+      duration_ms: 1.237534
+      ...
+    # Subtest: returns exit 130 on AbortSignal interruption
+    ok 6 - returns exit 130 on AbortSignal interruption
+      ---
+      duration_ms: 1.088508
+      ...
+    # Subtest: escapes XML 1.0 special chars and illegal control chars in JUnit and sanitizes CLI output
+    ok 7 - escapes XML 1.0 special chars and illegal control chars in JUnit and sanitizes CLI output
+      ---
+      duration_ms: 8.052617
+      ...
+    1..7
+ok 1 - runner exit-code contract and reporters
+  ---
+  duration_ms: 44.722627
+  type: 'suite'
+  ...
+# Subtest: scalars: exact decode and offset conversion
+    # Subtest: handles empty scalar array
+    ok 1 - handles empty scalar array
+      ---
+      duration_ms: 1.537946
+      ...
+    # Subtest: decodes Devanagari conjunct क्षि without silent normalization
+    ok 2 - decodes Devanagari conjunct क्षि without silent normalization
+      ---
+      duration_ms: 0.555702
+      ...
+    # Subtest: handles astral mixed text (ASCII + emoji + Devanagari) and roundtrips offsets
+    ok 3 - handles astral mixed text (ASCII + emoji + Devanagari) and roundtrips offsets
+      ---
+      duration_ms: 0.926041
+      ...
+    # Subtest: rejects surrogate code points, out-of-range, lowercase, and non-canonical hex
+    ok 4 - rejects surrogate code points, out-of-range, lowercase, and non-canonical hex
+      ---
+      duration_ms: 0.24991
+      ...
+    # Subtest: rejects ill-formed UTF-16 lone surrogates in encodeTextToScalars
+    ok 5 - rejects ill-formed UTF-16 lone surrogates in encodeTextToScalars
+      ---
+      duration_ms: 0.136264
+      ...
+    1..5
+ok 2 - scalars: exact decode and offset conversion
+  ---
+  duration_ms: 5.641614
+  type: 'suite'
+  ...
+# Subtest: validation and security guardrails
+    # Subtest: validates the bundled hi-Deva seed corpus and manifest SHA-256
+    ok 1 - validates the bundled hi-Deva seed corpus and manifest SHA-256
+      ---
+      duration_ms: 9.987678
+      ...
+    # Subtest: rejects invalid schema, unsupported versions, duplicates, and scalar surrogates
+    ok 2 - rejects invalid schema, unsupported versions, duplicates, and scalar surrogates
+      ---
+      duration_ms: 5.826314
+      ...
+    # Subtest: rejects oversize JSON, excessive depth, malformed JSON, and prototype pollution keys
+    ok 3 - rejects oversize JSON, excessive depth, malformed JSON, and prototype pollution keys
+      ---
+      duration_ms: 3.856162
+      ...
+    # Subtest: rejects path traversal, null bytes, symlink escapes, and overwriting input files
+    ok 4 - rejects path traversal, null bytes, symlink escapes, and overwriting input files
+      ---
+      duration_ms: 4.794001
+      ...
+    # Subtest: strips ANSI escape sequences and control characters for terminal output
+    ok 5 - strips ANSI escape sequences and control characters for terminal output
+      ---
+      duration_ms: 0.436977
+      ...
+    1..5
+ok 3 - validation and security guardrails
+  ---
+  duration_ms: 27.496997
+  type: 'suite'
+  ...
+1..3
+# tests 17
+# suites 3
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 649.693426
+
+> indiclab@0.1.0-alpha.1 test:integration
+> node --test test/integration/*.test.mjs
+
+TAP version 13
+# Subtest: CLI integration tests
+    # Subtest: prints help and version with exit 0
+    ok 1 - prints help and version with exit 0
+      ---
+      duration_ms: 344.248598
+      ...
+    # Subtest: refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft
+    ok 2 - refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft
+      ---
+      duration_ms: 521.765993
+      ...
+    # Subtest: lists sorted cases, verifies manifest assets, and executes run/report atomic outputs
+    ok 3 - lists sorted cases, verifies manifest assets, and executes run/report atomic outputs
+      ---
+      duration_ms: 892.992738
+      ...
+    # Subtest: rejects zero required selected cases, lab stub, and unknown commands with exit 2
+    ok 4 - rejects zero required selected cases, lab stub, and unknown commands with exit 2
+      ---
+      duration_ms: 514.582338
+      ...
+    1..4
+ok 1 - CLI integration tests
+  ---
+  duration_ms: 2276.504021
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2459.829202
+[exit_code=0]
+
+=== Pack + Consumer Smoke (npm run pack:smoke) ===
+$ npm run pack:smoke
+
+> indiclab@0.1.0-alpha.1 pack:smoke
+> node scripts/pack-smoke.mjs
+
+Packed tarball: indiclab-0.1.0-alpha.1.tgz (45681 bytes)
+Consumer ESM import smoke passed
+Pack + consumer smoke PASSED.
+[exit_code=0]
+
+=== CLI --help ===
+$ node dist/cli/index.js --help
+IndicLab 0.1.0-alpha.1 — Packet 01 (Foundations)
+Status: Candidate seed draft only. No reviewed stable corpus, no Unicode or browser engine yet.
+
+Usage:
+  indiclab <command> [options]
+
+Commands:
+  list           List sorted corpus cases with digests and encoding lengths
+  validate       Validate corpus schema, semantics, and review-mode gate
+  run            Execute cases via the Packet 01 stub adapter (never falsely passes)
+  report         Reformat a saved JSON report to cli, json, or junit
+  assets verify  Verify corpus/manifest.json SHA-256 hashes and schema integrity
+  lab            Reserved for Packet 03 (Browser Lab — not implemented in Packet 01)
+  help           Show this help message
+
+Common options:
+  --allow-seed-draft       Explicitly permit unreviewed candidate seed fixtures
+                           (default stable mode refuses unreviewed candidates)
+  --corpus <path>          Path to a corpus JSON file (defaults to bundled hi-Deva seed)
+  --manifest <path>        Path to corpus manifest JSON (for assets verify)
+  --profile <profile>      Filter/declare profile (supported: hi-Deva)
+  --category <cat>         Filter by category (repeatable)
+  --case <id>              Filter by case ID (repeatable, e.g. GRA-001)
+  --strict-profile <ver>   Require exact declared Unicode version (e.g. 18.0.0)
+  --format <fmt>           Output format: cli | json | junit (default: cli)
+  --out <path>             Write report atomically to file (within --out-dir or cwd)
+  --out-dir <dir>          Base directory allowed for --out (default: current working dir)
+  --input <path>           Input JSON report file (for report command)
+  -h, --help               Show help
+  -v, --version            Show version
+
+Exit codes:
+  0    All required checks passed (or command succeeded)
+  1    One or more required assertions failed
+  2    Invalid config/data/schema, stable mode refusal, zero required cases,
+       incomplete required checks (unsupported/version-mismatch/needs-review), or error
+  130  Interrupted (SIGINT)
+[exit_code=0]
+
+=== CLI assets verify ===
+$ node dist/cli/index.js assets verify
+[OK] hi-Deva hi-Deva.seed.json sha256=f5d2a8635cd3196b347b0beb93a5b6be70309f8ab4529dbc022b35605dc54583 schemaValid=true caseCountMatch=true
+[exit_code=0]
+
+=== CLI validate (default stable mode - expects exit 2) ===
+$ node -e 
+const { spawnSync } = require('child_process');
+const r = spawnSync(process.execPath, ['dist/cli/index.js', 'validate'], { encoding: 'utf8' });
+process.stdout.write(r.stdout + r.stderr + 'observed_exit=' + r.status + '\n');
+process.exit(r.status === 2 ? 0 : 1);
+
+Error [STABLE_CORPUS_UNAVAILABLE]: Default stable mode refused to load unreviewed candidate cases. No reviewed stable corpus is available in Packet 01; pass --allow-seed-draft (mode: "seed-draft") explicitly to inspect or run candidate fixtures.
+observed_exit=2
+[exit_code=0]
+
+=== CLI validate --allow-seed-draft (expects exit 0) ===
+$ node dist/cli/index.js validate --allow-seed-draft
+Valid corpus (hi-Deva, mode=seed-draft, status=candidate, cases=37, reviewed=0, sha256=f5d2a8635cd3196b347b0beb93a5b6be70309f8ab4529dbc022b35605dc54583)
+[exit_code=0]
+
+=== CLI run --allow-seed-draft (stub adapter - expects exit 2) ===
+$ node -e 
+const { spawnSync } = require('child_process');
+const r = spawnSync(process.execPath, ['dist/cli/index.js', 'run', '--allow-seed-draft', '--format', 'cli'], { encoding: 'utf8' });
+const lines = r.stdout.split('\n').slice(0, 10).join('\n');
+process.stdout.write(lines + '\n...\n' + r.stderr + 'observed_exit=' + r.status + '\n');
+process.exit(r.status === 2 ? 0 : 1);
+
+IndicLab 0.1.0-alpha.1 | Profile: hi-Deva | Mode: seed-draft
+Disclaimer: SEED DRAFT MODE: Candidate fixtures are unreviewed (0 native-speaker approvals) and do not constitute standards conformance or production approval.
+Adapter: indiclab-foundations-stub (0.1.0-alpha.1) | Unicode declared: unknown
+Corpus SHA-256: f5d2a8635cd3196b347b0beb93a5b6be70309f8ab4529dbc022b35605dc54583
+Body SHA-256:   bfc09bb826f0e75fa7bc3cbd60ea3c7bc70d048965f3ea5da0c4a67e615a111e
+Generated At:   2026-12-19T17:25:23.749Z
+Summary: total=37 required=15 (pass=0, fail=0, incomplete=15) optional=22
+Counts: pass=0 fail=0 observation=0 needs-review=0 unsupported=37 version-mismatch=0 error=0
+Exit Code: 2
+
+...
+observed_exit=2
+[exit_code=0]
+

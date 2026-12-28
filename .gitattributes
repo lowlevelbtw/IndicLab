@@ -1,0 +1,3 @@
+# This project contains immutable byte-hashed candidate, Unicode and planning assets.
+# Preserve source bytes exactly on all CI operating systems; do not autocrlf them.
+* -text

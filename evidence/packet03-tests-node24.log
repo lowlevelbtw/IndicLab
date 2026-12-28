@@ -1,0 +1,138 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> indiclab@0.1.0-alpha.5 test
+> npm run test:unit && npm run test:integration && npm run test:browser
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> indiclab@0.1.0-alpha.5 test:unit
+> node --test test/unit/*.test.mjs
+
+▶ Packet 01 alpha.3 Deep Hardening Regressions
+  ✔ canonicalJsonStringify rejects cycles, non-finite numbers, BigInt, and non-plain objects (Date/Map/Set/RegExp) (10.848733ms)
+  ✔ validateRunReport rejects loose timestamps, category/oracle mismatch, unpaired surrogates in message, and invalid environment values (49.246225ms)
+  ✔ runner rejects non-plain observation objects, invalid adapter.environment, non-ascending boundaries, and explicit empty filters (3.816532ms)
+  ✔ escapeXml replaces lone UTF-16 surrogates while preserving valid astral surrogate pairs (0.439142ms)
+  ✔ sanitizeTerminalText neutralizes bidi override controls while preserving ZWJ/ZWNJ (0.392976ms)
+  ✔ assertNotOverwritingInput detects hardlink aliases to protected input files (8.334478ms)
+  ✔ validateCorpus rejects malformed https:// URLs without hostname (2.491733ms)
+✔ Packet 01 alpha.3 Deep Hardening Regressions (78.634666ms)
+▶ Packet 01 Independent Audit Remediation (ILAB-01..ILAB-12)
+  ✔ ILAB-01: unconditionally refuses stable mode even with forged review="approved", rejects invalid mode, unknown caseIds, and zero-required runs (6.784107ms)
+  ✔ ILAB-02: binds grapheme oracle version to case.expected.unicode (18.0.0) and rejects mismatched/unknown/contradictory versions (7.062607ms)
+  ✔ ILAB-03: prevents adapter mutation of oracle/expected and validates adapter outputs and corpusDigest (3.033507ms)
+  ✔ ILAB-04: rejects contradictory manifest review/stable claims, mismatched language/script, extra fields, and duplicate packs (3.346032ms)
+  ✔ ILAB-05: rejects tampered reports (stale or recomputed digest) across json/cli/junit and strips ESC from all CLI fields (1416.907589ms)
+  ✔ ILAB-06: rejects POSIX FIFOs without hanging and rejects oversized sparse regular files (734.679059ms)
+  ✔ ILAB-07: rejects internal, dangling, and parent-directory symlinks in writeFileAtomic without clobbering referent (1.949518ms)
+  ✔ ILAB-08: rejects invalid UTF-8 bytes and unpaired UTF-16 surrogates in JSON without silent replacement (0.686405ms)
+  ✔ ILAB-09: counts JSON Schema string length by Unicode code points (accepts 300 astral chars, rejects 513) (5.005818ms)
+  ✔ ILAB-10: package.json marks private:true and includes referenced license doc in files (0.600714ms)
+  ✔ ILAB-12 & CLI consistency: bounds observations/outputs, handles cancellation on rejection, and rejects conflicting CLI flags (781.126497ms)
+✔ Packet 01 Independent Audit Remediation (ILAB-01..ILAB-12) (2964.347817ms)
+▶ Exclusive new browser report writer
+  ✔ does not overwrite existing regular file or input alias (9.573645ms)
+  ✔ publishes exactly one complete file under concurrent creation and cleans temporaries (537.377697ms)
+✔ Exclusive new browser report writer (549.262387ms)
+▶ Packet 02 native text implementation
+  ✔ normalization forms use independent literal expectations and reject malformed text (3.020453ms)
+  ✔ grapheme scalar coordinates cover astral text, empty, and CRLF (20.659864ms)
+  ✔ truncation respects all budget units and independent supplied boundaries (2.562365ms)
+  ✔ detects lost chunks, split clusters, exceeded budget, and deliberate app mutations (1.687368ms)
+  ✔ candidate run fails closed on Unicode-version mismatch and stable refusal (698.611097ms)
+✔ Packet 02 native text implementation (728.950426ms)
+▶ runner exit-code contract and reporters
+  ✔ refuses candidate cases in default stable mode (27.358808ms)
+  ✔ rejects zero required selected cases in strict mode (7.316663ms)
+  ✔ returns exit 0 when all required pass, keeps observations non-assertive, and produces deterministic bodyDigest (25.962788ms)
+  ✔ returns exit 1 on required assertion failure and exit 2 takes precedence over exit 1 (13.141684ms)
+  ✔ reports version-mismatch with exit 2 under strictProfile when adapter Unicode version differs or is unknown (5.697653ms)
+  ✔ returns exit 130 on AbortSignal interruption (2.219974ms)
+  ✔ escapes XML 1.0 special chars and illegal control chars in JUnit and sanitizes CLI output (19.590462ms)
+✔ runner exit-code contract and reporters (104.005167ms)
+▶ scalars: exact decode and offset conversion
+  ✔ handles empty scalar array (2.489108ms)
+  ✔ decodes Devanagari conjunct क्षि without silent normalization (1.016082ms)
+  ✔ handles astral mixed text (ASCII + emoji + Devanagari) and roundtrips offsets (1.235142ms)
+  ✔ rejects surrogate code points, out-of-range, lowercase, and non-canonical hex (0.570077ms)
+  ✔ rejects ill-formed UTF-16 lone surrogates in encodeTextToScalars (0.321903ms)
+✔ scalars: exact decode and offset conversion (7.821077ms)
+▶ Pinned Unicode tests
+  ✔ strict parsers support BOM, CRLF and comments, retaining duplicate upstream rows (5.678317ms)
+  ✔ fails malformed rows, wrong version, empty suites, oversize and invalid scalars (39.226079ms)
+  ✔ integrity fails closed before running modified or absent files (8.387116ms)
+  ✔ executes entire pinned Unicode17 and Unicode18 datasets without matching version false pass (3170.336591ms)
+✔ Pinned Unicode tests (3226.066116ms)
+▶ validation and security guardrails
+  ✔ validates the bundled hi-Deva seed corpus and manifest SHA-256 (30.658695ms)
+  ✔ rejects invalid schema, unsupported versions, duplicates, and scalar surrogates (31.308159ms)
+  ✔ rejects oversize JSON, excessive depth, malformed JSON, and prototype pollution keys (8.643215ms)
+  ✔ rejects path traversal, null bytes, symlink escapes, and overwriting input files (4.559803ms)
+  ✔ strips ANSI escape sequences and control characters for terminal output (0.381944ms)
+✔ validation and security guardrails (77.745844ms)
+ℹ tests 46
+ℹ suites 8
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3665.374884
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> indiclab@0.1.0-alpha.5 test:integration
+> node --test test/integration/*.test.mjs
+
+▶ CLI integration tests
+  ✔ prints help and version with exit 0 (254.688515ms)
+  ✔ refuses candidate corpus in default stable mode (exit 2) and allows --allow-seed-draft (372.911878ms)
+  ✔ lists sorted cases, verifies manifest assets, and executes run/report atomic outputs (717.008975ms)
+  ✔ rejects zero required selected cases, lab stable gate, and unknown commands with exit 2 (589.804106ms)
+✔ CLI integration tests (1936.999835ms)
+▶ Browser lab CLI integration
+  ✔ preserves stable refusal and strict run zero-required gate (280.772368ms)
+  ✔ rejects invalid observation filters and engine/output configuration (873.379002ms)
+  ✔ reports optional engine status without converting diagnostics into assertions (1152.033322ms)
+  ✔ serves candidate-only manual lab on loopback, then closes on Ctrl+C (190.474346ms)
+✔ Browser lab CLI integration (2499.324363ms)
+ℹ tests 8
+ℹ suites 2
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2659.989392
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> indiclab@0.1.0-alpha.5 test:browser
+> node --test test/browser/*.test.mjs
+
+✔ loopback exact allowlist, response security metadata, no arbitrary routes (62.686871ms)
+✔ exact fixture payload and license-pinned font bytes (18.563671ms)
+✔ asset integrity failure and invalid observation selections fail closed (33.558657ms)
+✔ abort and invalid engines preserve explicit incomplete status (14.343238ms)
+✔ static module syntax and no inline script or style (not browser execution) (122.915844ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 406.175319
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

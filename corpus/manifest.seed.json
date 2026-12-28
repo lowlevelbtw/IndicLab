@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "corpusRelease": "0.1.0-seed",
+  "schemaVersion": 1,
+  "mode": "candidate",
+  "reviewed": false,
+  "packs": [
+    {
+      "profile": "hi-Deva",
+      "language": "hi",
+      "script": "Deva",
+      "status": "candidate",
+      "file": "hi-Deva.seed.json",
+      "sha256": "f5d2a8635cd3196b347b0beb93a5b6be70309f8ab4529dbc022b35605dc54583",
+      "caseCount": 37,
+      "reviewedCaseCount": 0,
+      "nativeReviewerApprovals": 0,
+      "unicodeProfile": "18.0.0",
+      "license": "CC0-1.0-proposed",
+      "upstreamSources": []
+    }
+  ]
+}
