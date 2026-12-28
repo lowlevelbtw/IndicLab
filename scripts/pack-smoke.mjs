@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const projectRoot = process.cwd();
 const npmCli = process.env.npm_execpath;
@@ -20,7 +21,7 @@ try {
   const packRes = npmRun(['pack', '--pack-destination', tmpDir], projectRoot);
   assert.equal(packRes.status, 0, `npm pack failed: ${packRes.stderr}`);
   const tarballName = packRes.stdout.trim().split('\n').pop()?.trim();
-  assert.ok(tarballName && tarballName.endsWith('.tgz'), `Unexpected npm pack output: ${packRes.stdout}`);
+  assert.ok(tarballName && path.basename(tarballName) === tarballName && tarballName.endsWith('.tgz'), `Unexpected npm pack output: ${packRes.stdout}`);
   const tarballPath = path.join(tmpDir, tarballName);
   console.log(`Packed tarball: ${tarballName} (${fs.statSync(tarballPath).size} bytes)`);
 
@@ -127,6 +128,16 @@ console.log('Consumer ESM import smoke passed');
   const esmRun = spawnSync(process.execPath, [consumerScript], { cwd: consumerDir, encoding: 'utf8' });
   assert.equal(esmRun.status, 0, `Consumer ESM script failed: ${esmRun.stderr}`);
   console.log(esmRun.stdout.trim());
+  const output = process.env.PREVIEW_ARTIFACT_DIR;
+  if (output) {
+    assert.ok(path.isAbsolute(output), 'PREVIEW_ARTIFACT_DIR must be an absolute new directory');
+    const bytes = fs.readFileSync(tarballPath);
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    fs.mkdirSync(output);
+    fs.writeFileSync(path.join(output, tarballName), bytes, { flag: 'wx' });
+    fs.writeFileSync(path.join(output, 'SHA256SUMS.txt'), `${digest}  ${tarballName}\n`, { flag: 'wx' });
+    console.log(`Tested artifact SHA-256 ${digest}`);
+  }
   console.log('Pack + consumer smoke PASSED.');
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
