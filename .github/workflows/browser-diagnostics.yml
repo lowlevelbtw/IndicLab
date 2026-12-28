@@ -9,6 +9,10 @@ on:
       - "scripts/p5-browser.mjs"
       - "ci/browser-toolchain/**"
       - "src/browser/**"
+      - "src/core/**"
+      - "src/adapters/**"
+      - "package.json"
+      - "package-lock.json"
       - "web/**"
       - "corpus/**"
 
