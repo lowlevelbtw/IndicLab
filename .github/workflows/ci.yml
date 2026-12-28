@@ -2,6 +2,8 @@ name: IndicLab candidate engineering CI
 
 on:
   push:
+    branches-ignore:
+      - evidence/original-2vcpu-text-perf
   pull_request:
   workflow_dispatch:
 

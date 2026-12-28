@@ -1,0 +1,67 @@
+name: Original enforced two-CPU text performance gate
+on:
+  push:
+    branches:
+      - evidence/original-2vcpu-text-perf
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: 517f56bd30a949568eae37edc0ff1f0559da86f5091234eaaa4cd960b7ae2078
+      IMAGE: docker.io/library/node@sha256:1e2a191da7ef812346099744c3eabe9206ad21fdde53e9c2f5d2eaa76aeb60e0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          check-latest: false
+          package-manager-cache: false
+      - name: Verify and compile exact source outside timed container
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$BASE" -- src package.json package-lock.json scripts test corpus schemas vendor web tsconfig.json
+          node -e 'const a=require("node:assert/strict");a.equal(process.version,"v24.24.0");a.equal(process.versions.icu,"78.3");a.equal(process.versions.unicode,"17.0")'
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+      - name: Measure unchanged text worker with enforced quota and offline execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/indiclab-original-text-performance"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/workflow-commit.txt"
+          printf '%s\n' "$BASE" > "$out/source-base.txt"
+          uname -a > "$out/host-uname.txt"
+          lscpu > "$out/host-lscpu.txt"
+          grep '^MemTotal:' /proc/meminfo > "$out/host-memory.txt"
+          docker version > "$out/docker-version.txt"
+          docker pull --platform linux/amd64 "$IMAGE"
+          docker image inspect "$IMAGE" --format '{{json .RepoDigests}}' > "$out/image-repodigests.json"
+          grep -F 'sha256:1e2a191da7ef812346099744c3eabe9206ad21fdde53e9c2f5d2eaa76aeb60e0' "$out/image-repodigests.json"
+          cpuset="$(python3 -c 'import os; cpus=sorted(os.sched_getaffinity(0)); assert len(cpus)>=2; print(",".join(map(str,cpus[:2])))')"
+          printf 'docker run --cpuset-cpus=%s --cpus=2 --memory=4g --memory-swap=4g --network=none --read-only image=%s\n' "$cpuset" "$IMAGE" > "$out/constraints-command.txt"
+          docker run --rm --platform linux/amd64 \
+            --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --cpuset-cpus "$cpuset" --cpus 2 --memory 4g --memory-swap 4g \
+            --user "$(id -u):$(id -g)" \
+            --env "BENCHMARK_SOURCE_BASE=$BASE" --env "BENCHMARK_COMMIT=$GITHUB_SHA" \
+            --env "BENCHMARK_IMAGE=$IMAGE" \
+            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/src,readonly" \
+            --mount "type=bind,src=$out,dst=/evidence" \
+            "$IMAGE" node /src/evidence/original-performance-2026-12-28/benchmark.mjs | tee "$out/container.stdout.jsonl"
+          (cd "$out" && sha256sum ./* > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: indiclab-original-text-performance-evidence
+          path: ${{ runner.temp }}/indiclab-original-text-performance/
+          if-no-files-found: error
+          retention-days: 30
