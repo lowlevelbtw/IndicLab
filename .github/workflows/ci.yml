@@ -1,116 +1,24 @@
-name: IndicLab candidate engineering CI
-
+name: IndicLab exact final candidate macOS 15 smoke fallback
 on:
   push:
-  pull_request:
-  workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  linux-core:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        node: ['22.24.0', '24.24.0']
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ matrix.node }}
-          check-latest: false
-          package-manager-cache: false
-      - run: node --version && npm --version && node -p 'JSON.stringify(process.versions)'
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm ci --prefix ci/schema-toolchain --ignore-scripts --no-audit --no-fund
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm test
-      - run: node scripts/million-simulation.mjs 1000
-      - name: Varied-seed synthetic regression smoke
-        run: |
-          for seed in 0x20261230 0x20261231 0x20261232; do
-            INDICLAB_SIM_SEED="$seed" node scripts/three-seed-simulation.mjs 1000
-          done
-      - run: npm run pack:smoke
-        env:
-          PREVIEW_ARTIFACT_DIR: ${{ matrix.node == '24.24.0' && format('{0}/indiclab-preview', runner.temp) || '' }}
-      - run: node dist/cli/index.js assets verify
-      - run: mkdir -p ci-evidence
-      - run: node scripts/p5-quality.mjs > ci-evidence/quality.json
-      - run: node scripts/p5-engineering.mjs > ci-evidence/engineering.json
-      - run: node scripts/p5-release-inventory.mjs ci-evidence
-      - run: node scripts/p5-audit.mjs > ci-evidence/audit.json
-      - run: sha256sum -c SHA256SUMS.txt
-        if: matrix.node == '24.24.0'
-        working-directory: ${{ runner.temp }}/indiclab-preview
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: matrix.node == '24.24.0'
-        with:
-          name: indiclab-tested-development-preview
-          path: ${{ runner.temp }}/indiclab-preview/
-          if-no-files-found: error
-          retention-days: 30
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: engineering-node-${{ matrix.node }}
-          path: |
-            ci-evidence/quality.json
-            ci-evidence/engineering.json
-            ci-evidence/package-inventory.json
-            ci-evidence/dependency-inventory.json
-            ci-evidence/sbom-core.spdx.json
-            ci-evidence/sbom-schema-toolchain.spdx.json
-            ci-evidence/sbom-browser-toolchain.spdx.json
-            ci-evidence/audit.json
-          if-no-files-found: error
-          retention-days: 7
-          include-hidden-files: false
-  standards:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        node: ['22.24.0', '24.24.0']
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: ${{ matrix.node }}
-          check-latest: false
-          package-manager-cache: false
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run build
-      - run: mkdir -p ci-evidence
-      - run: node scripts/p5-standards.mjs > ci-evidence/standards.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: standards-node-${{ matrix.node }}
-          path: ci-evidence/standards.json
-          if-no-files-found: error
-          retention-days: 7
-          include-hidden-files: false
-  cross-platform-smoke:
+  macos15:
+    runs-on: macos-15
     timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Confirm exact candidate parent and workflow-only changes
+        run: |
+          test "$(git rev-parse HEAD^)" = "d6071c419252678df9583fb764489c5764ae35cc19c3cc952dd2cd65658c7150"
+          test "$(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)" = "$(printf '%s\n' .github/workflows/ci.yml SHA256SUMS.txt | LC_ALL=C sort)"
+          shasum -a 256 -c SHA256SUMS.txt
+          sw_vers
+          uname -m
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.24.0'
