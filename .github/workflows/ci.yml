@@ -31,6 +31,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - run: node scripts/million-simulation.mjs 1000
       - run: npm run pack:smoke
         env:
           PREVIEW_ARTIFACT_DIR: ${{ matrix.node == '24.24.0' && format('{0}/indiclab-preview', runner.temp) || '' }}
