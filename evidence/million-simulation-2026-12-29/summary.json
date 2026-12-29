@@ -1,0 +1,37 @@
+{
+  "seed": "0x20261229",
+  "scale": 1,
+  "node": "v24.24.0",
+  "icu": "78.3",
+  "unicode": "17.0",
+  "platform": "linux",
+  "arch": "x64",
+  "counts": {
+    "scalars": 250000,
+    "normalization": 100000,
+    "truncation": 300000,
+    "chunks": 300000,
+    "serialization": 40000,
+    "runner": 10000
+  },
+  "mismatches": {
+    "scalars": 0,
+    "normalization": 0,
+    "truncation": 0,
+    "chunks": 0,
+    "serialization": 0,
+    "runner": 0
+  },
+  "total": 1000000,
+  "failed": 0,
+  "inputDigest": "f3fa177232c3b7f330f2ed3fc37e18590a126b2d014ee172f647782dfcc55222",
+  "timingsMs": {
+    "scalars": 21696,
+    "normalization": 37974,
+    "truncation": 171055,
+    "chunks": 74582,
+    "serialization": 1179,
+    "runner": 7535
+  },
+  "samples": []
+}
