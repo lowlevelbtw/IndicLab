@@ -9,6 +9,7 @@ on:
       - "scripts/p5-browser.mjs"
       - "ci/browser-toolchain/**"
       - "src/browser/**"
+      - "src/cli/**"
       - "src/core/**"
       - "src/adapters/**"
       - "package.json"
@@ -51,6 +52,8 @@ jobs:
             ci-evidence/browser-repeat-1.json
             ci-evidence/browser-repeat-2.json
             ci-evidence/browser-repeat-3.json
+            ci-evidence/screenshot-manifest.json
+            ci-evidence/screenshots/*.png
           if-no-files-found: error
           retention-days: 7
           include-hidden-files: false

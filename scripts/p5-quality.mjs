@@ -62,6 +62,21 @@ for(const m of ['corpus/manifest.json','corpus/manifest.seed.json']){
   verifyFile(`corpus/${pack.file}`,pack.sha256);
   assert.equal(json(`corpus/${pack.file}`).cases.length,pack.caseCount);
 }
+// Explicitly count each unique scalar sequence once in its primary category.
+const candidate=json('corpus/hi-Deva.candidate.json');
+const allocation=json('corpus/primary-category-allocation.json');
+const byId=new Map(candidate.cases.map(c=>[c.id,c]));
+assert.equal(allocation.corpusSha256,sha(regular('corpus/hi-Deva.candidate.json')));
+assert.equal(allocation.primaryIds.length,60);
+const allocated=new Set();const categories=new Map();
+for(const id of allocation.primaryIds){
+  const fixture=byId.get(id);assert.ok(fixture,'Unknown primary fixture');
+  const key=fixture.scalars.join(',');assert.ok(!allocated.has(key),'Repeated primary sequence');allocated.add(key);
+  categories.set(fixture.category,(categories.get(fixture.category)??0)+1);
+}
+assert.equal(allocated.size,new Set(candidate.cases.map(c=>c.scalars.join(','))).size);
+assert.equal(categories.size,8);assert.ok([...categories.values()].every(n=>n>=5));
+assert.deepEqual(Object.fromEntries(categories),allocation.counts);
 const ucd=json('vendor/unicode/manifest.json');
 assert.equal(ucd.license,'Unicode License v3');
 assert.equal(ucd.files.length,4);
@@ -72,9 +87,38 @@ for(const item of ucd.files){
 }
 const fonts=json('web/fonts/manifest.json');
 assert.equal(fonts.license,'OFL-1.1');
-assert.equal(fonts.fonts.length,3);
+assert.equal(fonts.fonts.length,4);
 verifyFile('web/fonts/OFL-and-copyright.txt');
-for(const font of fonts.fonts)verifyFile(`web/fonts/${font.file}`,font.sha256);
+for(const font of fonts.fonts)verifyFile(`web/fonts/${font.file}`,font.sha256,font.bytes);
+const control=fonts.fonts.find(f=>f.file==='IndicLabLatinControl-Regular.ttf');
+assert.equal(control.sourceSha256,fonts.fonts.find(f=>f.file===control.sourceFile).sha256);
+assert.equal(control.license,'OFL-1.1');
+// Inspect actual Unicode BMP format-4 cmap (both Unicode and Windows Unicode).
+const fb=regular('web/fonts/IndicLabLatinControl-Regular.ttf');
+const tables=fb.readUInt16BE(4);let cmap=null;
+for(let i=0;i<tables;i++){
+  const o=12+i*16;
+  if(fb.toString('ascii',o,o+4)==='cmap') cmap=fb.readUInt32BE(o+8);
+}
+assert.notEqual(cmap,null);assert.equal(fb.readUInt16BE(cmap),0);
+const count=fb.readUInt16BE(cmap+2);assert.equal(count,2);
+for(let i=0;i<count;i++){
+  const e=cmap+4+i*8,p=fb.readUInt16BE(e),encoding=fb.readUInt16BE(e+2),sub=cmap+fb.readUInt32BE(e+4);
+  assert.ok(p===0 || (p===3&&encoding===1),'Unexpected cmap platform');assert.equal(fb.readUInt16BE(sub),4);
+  const segments=fb.readUInt16BE(sub+6)/2;assert.ok(segments>=2&&segments<100);
+  const endAt=sub+14,startAt=endAt+segments*2+2,deltaAt=startAt+segments*2,rangeAt=deltaAt+segments*2;
+  const mapped=[];
+  for(let j=0;j<segments;j++){
+    const from=fb.readUInt16BE(startAt+2*j),to=fb.readUInt16BE(endAt+2*j),delta=fb.readInt16BE(deltaAt+2*j),range=fb.readUInt16BE(rangeAt+2*j);
+    assert.ok(from<=to&&(to<=0x7e||from===0xffff&&to===0xffff),'Unexpected cmap range');
+    for(let cp=from;cp<=to;cp++){
+      const v=range===0?(cp+delta)&0xffff:fb.readUInt16BE(rangeAt+2*j+range+2*(cp-from));
+      const glyph=range===0?v:v===0?0:(v+delta)&0xffff;
+      if(glyph!==0)mapped.push(cp);
+    }
+  }
+  assert.deepEqual(mapped,Array.from({length:95},(_,i)=>i+0x20));
+}
 
 function walk(dir){
   const files=[];

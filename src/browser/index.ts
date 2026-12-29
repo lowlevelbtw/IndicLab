@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
+import {createHash} from 'node:crypto';
 import { createRequire } from 'node:module';
 import {
-  EXIT_CODES, IndicLabError, TOOL_VERSION, type ExitCode,
+  EXIT_CODES, IndicLabError, TOOL_VERSION, computeCaseDigest, readRegularFileBounded, type ExitCode,
 } from '../core/index.js';
 import { FONT_ASSETS, selectLabCases, startBrowserLab, verifyBrowserAssets, type BrowserLabOptions, type LabCase } from './server.js';
 export {startBrowserLab, type BrowserLabOptions, type BrowserLabSession} from './server.js';
@@ -16,6 +17,35 @@ const ENGINE_DEADLINE_MS = 60_000;
 const CLEANUP_WAIT_MS = 3000;
 const CASE_MAX_BYTES = 64 * 1024;
 const ENGINE_MAX_BYTES = 4 * 1024 * 1024;
+const SCREENSHOT_MAX_BYTES = 128 * 1024;
+const ENGINE_SCREENSHOT_MAX_BYTES = 2 * 1024 * 1024;
+const FIXED_SCREENSHOT_CORPUS_SHA = '3205e8481bf7c0f3c206818a315e472d24b6dd4389b050491809cf3ad01b0f3e';
+const SCREENSHOT_CATEGORIES = new Set(['shaping','fallback','wrapping']);
+export interface BrowserScreenshot {
+  readonly id: string;
+  readonly caseDigest: string;
+  readonly region: 'rendering';
+  readonly width: number;
+  readonly height: number;
+  readonly byteLength: number;
+  readonly sha256: string;
+  readonly pngBase64: string;
+}
+
+// Screenshots are restricted to the immutable default synthetic corpus, never
+// user-supplied lab data. Verify exact file bytes and selected fixture identity.
+function assertFixedScreenshotCases(options: BrowserLabOptions, fixtures: readonly LabCase[]): void {
+  const bytes=readRegularFileBounded('corpus/hi-Deva.candidate.json',{baseDir:options.packageRoot,maxBytes:1024*1024,rejectSymlinks:true}).rawBytes;
+  if(options.corpusDigest!==FIXED_SCREENSHOT_CORPUS_SHA || createHash('sha256').update(bytes).digest('hex')!==FIXED_SCREENSHOT_CORPUS_SHA) {
+    throw new IndicLabError('BROWSER_LAB_INVALID','Screenshots require the pinned default synthetic corpus.',EXIT_CODES.ERROR);
+  }
+  const canonical=JSON.parse(bytes.toString('utf8')) as {cases: BrowserLabOptions['cases']};
+  const byId=new Map(canonical.cases.filter(c=>c.oracle==='observation').map(c=>[c.id,computeCaseDigest(c)]));
+  if(fixtures.some(c=>byId.get(c.id)!==c.caseDigest)||!fixtures.some(c=>SCREENSHOT_CATEGORIES.has(c.category))) {
+    throw new IndicLabError('BROWSER_LAB_INVALID','Screenshot selections must be pinned synthetic cases and include a rendering observation.',EXIT_CODES.ERROR);
+  }
+}
+
 
 export interface BrowserObservation {
   readonly id: string;
@@ -30,6 +60,7 @@ export interface BrowserEngineReport {
   readonly status: 'observation' | 'unavailable' | 'error';
   readonly version: string | null;
   readonly observations: readonly BrowserObservation[];
+  readonly screenshots?: readonly BrowserScreenshot[];
   readonly message?: string;
 }
 export interface BrowserLabReport {
@@ -49,6 +80,7 @@ export interface BrowserLabReport {
   readonly playwrightVersion: string|null;
   readonly expectedPlaywrightVersion: string;
   readonly engines: readonly BrowserEngineReport[];
+  readonly screenshotEvidence?: {readonly region:'rendering';readonly format:'png';readonly maxBytesPerImage:number;readonly maxBytesPerEngine:number;readonly syntheticOnly:true};
   readonly physicalImeVerified: false;
   readonly disclaimer: string;
   readonly exitCode: ExitCode;
@@ -63,6 +95,7 @@ interface Route {
 }
 interface Page {
   keyboard: {press(key: string): Promise<void>; insertText(text: string): Promise<void>};
+  locator(selector: '#rendering'): {screenshot(options:{type:'png';animations:'disabled';caret:'hide';scale:'css';timeout:number}):Promise<Buffer>};
   goto(url: string, options: {waitUntil: 'load'; timeout: number}): Promise<unknown>;
   waitForFunction(fn: () => boolean, arg: undefined, options: {timeout: number}): Promise<unknown>;
   evaluate<T>(fn: (arg: {method: string; args: unknown[]}) => T, arg: {method: string; args: unknown[]}): Promise<Awaited<T>>;
@@ -147,7 +180,7 @@ async function closeBounded(resource: {close(): Promise<void>}): Promise<boolean
 }
 
 async function observeEngine(engine: BrowserEngine, playwright: Playwright, origin: string,
-  fixtures: readonly LabCase[], signal?: AbortSignal): Promise<BrowserEngineReport> {
+  fixtures: readonly LabCase[], captureScreenshots: boolean, signal?: AbortSignal): Promise<BrowserEngineReport> {
   const base = {engine,version:null,observations:[] as BrowserObservation[]};
   const browserType = playwright[engine];
   if (!browserType || typeof browserType.executablePath !== 'function' || typeof browserType.launch !== 'function') {
@@ -166,6 +199,8 @@ async function observeEngine(engine: BrowserEngine, playwright: Playwright, orig
   let stopped=false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const observations: BrowserObservation[]=[];
+  const screenshots: BrowserScreenshot[]=[];
+  let screenshotBytes=0;
   let bytes=0;
   const run=async (): Promise<BrowserEngineReport>=>{
     browser=await browserType.launch({headless:true,timeout:8000});
@@ -188,9 +223,26 @@ async function observeEngine(engine: BrowserEngine, playwright: Playwright, orig
       if(bytes+len>ENGINE_MAX_BYTES) return {engine,version,status:'error',observations,message:'Browser diagnostic output budget exceeded; partial observations.'};
       bytes+=len;
       observations.push(result);
+      if(captureScreenshots && result.status==='observation' && SCREENSHOT_CATEGORIES.has(fixture.category)) {
+        // The existing layout probe has set the fixed fixture and waited for
+        // document.fonts.ready. Limit the capture to the static rendering grid.
+        const png=await page.locator('#rendering').screenshot({type:'png',animations:'disabled',caret:'hide',scale:'css',timeout:5000});
+        if(png.length<33 || png.length>SCREENSHOT_MAX_BYTES || screenshotBytes+png.length>ENGINE_SCREENSHOT_MAX_BYTES ||
+           png.subarray(0,8).toString('hex')!=='89504e470d0a1a0a' || png.readUInt32BE(8)!==13 || png.subarray(12,16).toString('ascii')!=='IHDR') {
+          throw new IndicLabError('BROWSER_LAB_INVALID','Screenshot exceeded its bound or was not an expected PNG.',EXIT_CODES.ERROR);
+        }
+        const width=png.readUInt32BE(16),height=png.readUInt32BE(20);
+        if(width<1||height<1||width>VIEWPORT.width||height>VIEWPORT.height) {
+          throw new IndicLabError('BROWSER_LAB_INVALID','Screenshot dimensions exceeded the fixed viewport.',EXIT_CODES.ERROR);
+        }
+        screenshotBytes+=png.length;
+        screenshots.push({id:fixture.id,caseDigest:fixture.caseDigest,region:'rendering',width,height,byteLength:png.length,
+          sha256:createHash('sha256').update(png).digest('hex'),pngBase64:png.toString('base64')});
+      }
     }
     const incomplete=observations.length!==fixtures.length || observations.some(x=>x.status==='error');
     return {engine,version,status:incomplete?'error':'observation',observations,
+      ...(captureScreenshots?{screenshots:[...screenshots]}:{}),
       ...(incomplete?{message:'One or more diagnostics were incomplete; no conformance conclusion.'}:{})};
   };
   const deadline=new Promise<BrowserEngineReport>(resolve=>{
@@ -219,8 +271,12 @@ async function observeEngine(engine: BrowserEngine, playwright: Playwright, orig
   }
 }
 
-export async function runBrowserLab(options: BrowserLabOptions & {readonly engines: readonly BrowserEngine[]}): Promise<BrowserLabReport> {
+export async function runBrowserLab(options: BrowserLabOptions & {readonly engines: readonly BrowserEngine[];readonly captureScreenshots?:boolean}): Promise<BrowserLabReport> {
   const fixtures=selectLabCases(options);
+  if(options.captureScreenshots!==undefined && typeof options.captureScreenshots!=='boolean') {
+    throw new IndicLabError('BROWSER_LAB_INVALID','Screenshot opt-in must be a boolean.',EXIT_CODES.ERROR);
+  }
+  if(options.captureScreenshots) assertFixedScreenshotCases(options,fixtures);
   if(!Array.isArray(options.engines)||options.engines.length<1||options.engines.length>3||
     new Set(options.engines).size!==options.engines.length||
     options.engines.some(e=>!ENGINE_NAMES.includes(e))) {
@@ -233,6 +289,7 @@ export async function runBrowserLab(options: BrowserLabOptions & {readonly engin
     engineViewport:VIEWPORT,deviceScaleFactor:DEVICE_SCALE_FACTOR,platform:os.platform(),osRelease:os.release(),
     architecture:os.arch(),nodeVersion:process.version,fonts:FONT_ASSETS,selectedCases:fixtures.length,engines,
     playwrightVersion,expectedPlaywrightVersion:PLAYWRIGHT_VERSION,
+    ...(options.captureScreenshots?{screenshotEvidence:{region:'rendering' as const,format:'png' as const,maxBytesPerImage:SCREENSHOT_MAX_BYTES,maxBytesPerEngine:ENGINE_SCREENSHOT_MAX_BYTES,syntheticOnly:true as const}}:{}),
     physicalImeVerified:false,
     disclaimer:'Candidate-only diagnostics. No required assertions, physical IME, linguistic visual review, per-glyph fallback or conformance claim.',
     exitCode:options.signal?.aborted?EXIT_CODES.INTERRUPTED:engines.length===options.engines.length&&engines.every(e=>e.status==='observation')?EXIT_CODES.PASS:EXIT_CODES.ERROR,
@@ -261,7 +318,7 @@ export async function runBrowserLab(options: BrowserLabOptions & {readonly engin
   try {
     for(const engine of options.engines) {
       if(options.signal?.aborted) break;
-      engines.push(await observeEngine(engine,playwright,session.url,fixtures,options.signal));
+      engines.push(await observeEngine(engine,playwright,session.url,fixtures,options.captureScreenshots===true,options.signal));
     }
   } finally { await session.close(); }
   return report();

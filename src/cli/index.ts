@@ -79,7 +79,7 @@ Options by command:
                  [--format cli|json|junit] [--out <path>] [--out-dir <dir>]
   lab:           --allow-seed-draft [--corpus <path>] [--profile hi-Deva]
                  [--case <id>] [--category observation-category]
-                 [--engine chromium|firefox|webkit|all] [--out <path>] [--out-dir <dir>]
+                 [--engine chromium|firefox|webkit|all] [--screenshots] [--out <path>] [--out-dir <dir>]
   review verify: --allow-seed-draft [--ledger <path>] [--evidence-dir <dir>] [--corpus <path>]
   repro:         --allow-seed-draft --case <id> [--corpus <path>] [--out <path>]
   harfbuzz:      --allow-seed-draft --executable <absolute path> --font sans|serif|main-block-control
@@ -198,6 +198,7 @@ export async function runCli(argv: readonly string[]): Promise<number> {
         suite: { type: 'string' },
         unicode: { type: 'string' },
         engine: { type: 'string' },
+        screenshots: { type: 'boolean' },
         ledger: { type: 'string' },
         'evidence-dir': { type: 'string' },
         executable: { type: 'string' },
@@ -570,7 +571,7 @@ export async function runCli(argv: readonly string[]): Promise<number> {
     }
 
     if (command === 'lab') {
-      assertAllowedOptions('lab', values, ['allow-seed-draft', 'corpus', 'profile', 'case', 'category', 'engine', 'out', 'out-dir']);
+      assertAllowedOptions('lab', values, ['allow-seed-draft', 'corpus', 'profile', 'case', 'category', 'engine', 'screenshots', 'out', 'out-dir']);
       validateRequestedProfile(values.profile);
       const loaded = loadSelectedCorpus();
       validateRequestedProfile(values.profile, loaded.corpus.profile);
@@ -590,6 +591,9 @@ export async function runCli(argv: readonly string[]): Promise<number> {
         c.oracle === 'observation' && (!cats || cats.includes(c.category)) && (!idSet || idSet.has(c.id)));
       if (cases.length===0) throw new IndicLabError('ZERO_LAB_CASES_SELECTED','No observation cases match the lab filters.',EXIT_CODES.ERROR);
       const engine = values.engine;
+      if(values.screenshots && (values.corpus!==undefined || engine===undefined)) {
+        throw new IndicLabError('INVALID_LAB_SCREENSHOTS','--screenshots requires --engine and the default pinned synthetic corpus (no --corpus).',EXIT_CODES.ERROR);
+      }
       if (engine !== undefined && !['chromium','firefox','webkit','all'].includes(String(engine))) {
         throw new IndicLabError('INVALID_BROWSER_ENGINE','Select chromium, firefox, webkit or all.',EXIT_CODES.ERROR);
       }
@@ -614,7 +618,7 @@ export async function runCli(argv: readonly string[]): Promise<number> {
       try {
         if (engine !== undefined) {
           const engines: BrowserEngine[] = engine === 'all' ? ['chromium','firefox','webkit'] : [engine as BrowserEngine];
-          const report = await runBrowserLab({...options,engines});
+          const report = await runBrowserLab({...options,engines,captureScreenshots:values.screenshots===true});
           const rendered = JSON.stringify(report,null,2)+'\n';
           if (typeof values.out === 'string') {
             writeFileAtomic(values.out, rendered, {

@@ -1,3 +1,7 @@
+# Current checkpoint (alpha.12) — synthetic screenshots and Latin fallback control
+
+Screenshot capture is optional, restricted to immutable default rendering fixtures and fixed grid region. Per-image and engine budgets, exact digest and engine/font/viewport metadata apply. PNG equality is tested only across repetitions in each measured engine/environment; never assume cross-engine or OS equality. Latin Control includes only printable ASCII (not all Latin scripts/characters); the previous main-block control remains separately available. Human linguistic/visual approval, actual IME and usefulness gates remain unmet. Original schema-v1 fixture license markers are historical proposals; effective project grant is Apache-2.0 per NOTICE.
+
 # Current checkpoint (alpha.11) — strict profile consistency
 
 A caller-selected strict Unicode profile requires an exact declared adapter version for every required candidate assertion, including app-policy truncation. This version gate does not establish conformance, and version-neutral policy checks without an explicit strict profile remain unchanged. Optional observations are nonassertive. Fresh exact-version CI is required.

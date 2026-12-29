@@ -86,7 +86,7 @@ from event order, event.isTrusted, framework input callbacks, or final text alon
 
 ## Font provenance and limits
 
-`web/fonts/manifest.json` identifies three **unmodified, locally installed**
+The first three entries in `web/fonts/manifest.json` identify **unmodified, locally installed**
 TTF files, inspected name-table version/copyright and exact SHA-256. The complete
 local Noto OFL1.1/copyright notice is retained beside them. No upstream commit
 or downloaded font source is claimed. Noto Sans Devanagari and Noto Serif
@@ -97,10 +97,7 @@ Font readiness/check results establish only availability diagnostics;
 fallback on an individual glyph is not proved by them. The sample geometry
 can be affected by shaping, rasterization, browser and OS fonts. No same-engine
 screenshot is a universal reference. Native review for reph, mark placement,
-conjuncts and clipping is still required. Optional CDP glyph diagnostics,
-licensed Latin-only asset and screenshots remain future work. Optional trusted
-HarfBuzz diagnostics are implemented; no actual hb-shape run is claimed. See
-[HarfBuzz workflow](11-harfbuzz.md).
+conjuncts and clipping is still required. The current preview adds the separately named OFL ASCII Latin Control subset and bounded opt-in screenshot evidence for fixed synthetic rendering fixtures. See [screenshot and font provenance](13-synthetic-screenshot-evidence.md). Optional CDP per-glyph diagnostics remain future work. Actual historical HarfBuzz 10.2.0 diagnostics are recorded in [HarfBuzz workflow](11-harfbuzz.md); these remain distinct from visual correctness.
 
 ## Threat and evidence boundaries
 

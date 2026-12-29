@@ -1,3 +1,10 @@
+## 0.1.0-alpha.12 — bounded synthetic browser screenshot evidence
+
+- Add explicit `lab --engine … --screenshots` for immutable default rendering fixtures only; captures the fixed grid as bounded PNGs with digest/identity metadata.
+- Add reproducible OFL ASCII Latin control subset, keep previous no-Devanagari-main-block control in a separate grid sample.
+- Add a unique primary-category allocation certificate and regression gate without rewriting original corpus or planning records.
+- Browser matrix includes three-repeat screenshot hash comparisons per engine. Native language/visual signoff, physical IME, G7 and registry gates remain separate.
+
 # Changelog
 
 ## 0.1.0-alpha.11 — strict Unicode profile consistency

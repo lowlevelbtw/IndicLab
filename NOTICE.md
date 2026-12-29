@@ -51,3 +51,7 @@ Schema-checking and optional-browser toolchains are independently lockfile-pinne
 under `ci/`, and are not installed into an offline package consumer. See
 `docs/packet05-ci.md` and generated release inventory for dependency versions,
 integrity and declared licenses. Only project-owned materials carry the Apache-2.0 grant; asset-specific notices remain binding.
+
+## ASCII Latin fallback control derivative
+
+`web/fonts/IndicLabLatinControl-Regular.ttf` is a reproducible, renamed subset of the existing exact Noto Sans Regular font, limited to the 95 printable ASCII code points (Latin and Common). Its embedded Google copyright and OFL-1.1 license records are retained, and the font remains under OFL-1.1, not Apache-2.0. See `web/fonts/OFL-and-copyright.txt`, manifest, and [reproduction recipe](docs/13-synthetic-screenshot-evidence.md). The immutable original fixture metadata string `CC0-1.0-proposed` is a historical schema-v1 marker only: the effective grant for original corpus materials is the owner-approved Apache-2.0 recorded above. No historical fixture IDs, digests, or planning material are rewritten. Any future stable schema must use explicit current license/rights metadata rather than interpreting that historical marker as a grant.

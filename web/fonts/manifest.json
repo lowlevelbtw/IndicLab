@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "license": "OFL-1.1",
-  "source": "Unmodified local environment-installed files; metadata inspected from font name and cmap tables. Upstream revision unknown.",
+  "source": "First three files are unmodified local environment-installed fonts; embedded versions and cmap inspected, upstream revision unknown. The fourth is a reproducible OFL subset of the exact pinned Noto Sans Regular source.",
   "fonts": [
     {
       "file": "NotoSansDevanagari-Regular.ttf",
@@ -26,6 +26,21 @@
       "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
       "devanagariMainBlockCmapCount": 0,
       "copyright": "Copyright 2015 Google LLC. All Rights Reserved."
+    },
+    {
+      "file": "IndicLabLatinControl-Regular.ttf",
+      "family": "IndicLab Latin Control",
+      "version": "1.000",
+      "sha256": "1c4a79b9a1e8619ca040ed552e3c14af533a6a851dca721e3956c24a4b5b78fd",
+      "devanagariMainBlockCmapCount": 0,
+      "copyright": "Copyright 2015 Google LLC. All Rights Reserved.",
+      "license": "OFL-1.1",
+      "sourceFile": "NotoSans-Regular.ttf",
+      "sourceSha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+      "subsetTool": "fontTools 4.61.1",
+      "unicodeCoverage": "U+0020–U+007E only (ASCII Latin and Common)",
+      "unicodeCmapCodepointCount": 95,
+      "bytes": 23560
     }
   ]
 }

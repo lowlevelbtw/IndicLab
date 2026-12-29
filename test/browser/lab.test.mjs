@@ -63,7 +63,7 @@ test('exact fixture payload and license-pinned font bytes',async()=>{
     assert.equal(payload.corpusDigest,options.corpusDigest);
     const html=(await request(session.url,'/')).body.toString();
     assert.ok(!html.includes('<text>'));
-    assert.equal(payload.fonts.length,3);
+    assert.equal(payload.fonts.length,4);
     const notice=(await request(session.url,'/fonts/OFL-and-copyright.txt')).body.toString();
     assert.match(notice,/SIL Open Font License/i);
     for(const font of payload.fonts){
@@ -72,6 +72,7 @@ test('exact fixture payload and license-pinned font bytes',async()=>{
       assert.equal(createHash('sha256').update(result.body).digest('hex'),font.sha256);
     }
     assert.equal(payload.fonts.find(f=>f.file==='NotoSans-Regular.ttf').devanagariMainBlockCmapCount,0);
+    assert.equal(payload.fonts.find(f=>f.file==='IndicLabLatinControl-Regular.ttf').sha256,'1c4a79b9a1e8619ca040ed552e3c14af533a6a851dca721e3956c24a4b5b78fd');
   } finally {await session.close();}
 });
 
@@ -118,4 +119,17 @@ test('static module syntax and no inline script or style (not browser execution)
     assert.match(script[1],/\bsrc="\/lab\.js"/);
     assert.equal(script[2].trim(),'');
   }
+});
+
+
+test('screenshots refuse any non-canonical corpus before browser launch',async()=>{
+  await assert.rejects(runBrowserLab({...options,engines:['chromium'],captureScreenshots:true}),{code:'BROWSER_LAB_INVALID'});
+  const candidate=loadCorpus(path.join(ROOT,'corpus','hi-Deva.candidate.json'),{mode:'seed-draft'});
+  const fixture=candidate.corpus.cases.find(c=>c.category==='shaping');
+  const pinned={packageRoot:ROOT,cases:[fixture],profile:candidate.corpus.profile,corpusDigest:candidate.fileSha256,engines:['chromium']};
+  await assert.rejects(runBrowserLab({...pinned,cases:[{...fixture,scalars:['0041']}],captureScreenshots:true}),{code:'BROWSER_LAB_INVALID'});
+  await assert.rejects(runBrowserLab({...pinned,captureScreenshots:'true'}),{code:'BROWSER_LAB_INVALID'});
+  const controller=new AbortController();controller.abort();
+  const report=await runBrowserLab({...pinned,captureScreenshots:true,signal:controller.signal});
+  assert.equal(report.exitCode,130);assert.equal(report.screenshotEvidence.syntheticOnly,true);
 });

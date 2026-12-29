@@ -27,6 +27,7 @@ export const FONT_ASSETS = Object.freeze([
   Object.freeze({file: 'NotoSansDevanagari-Regular.ttf', family: 'IndicLab Sans Devanagari', version: '2.001', devanagariMainBlockCmapCount: 128, sha256: '79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f'}),
   Object.freeze({file: 'NotoSerifDevanagari-Regular.ttf', family: 'IndicLab Serif Devanagari', version: '2.001', devanagariMainBlockCmapCount: 128, sha256: '662c3cd6e17dd0561f53fe28ce6c32d7d64e650119f4bb0428fc50206bbc46fe'}),
   Object.freeze({file: 'NotoSans-Regular.ttf', family: 'IndicLab Main Block Control', version: '2.004', devanagariMainBlockCmapCount: 0, sha256: '89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d'}),
+  Object.freeze({file: 'IndicLabLatinControl-Regular.ttf', family: 'IndicLab Latin Control', version: '1.000', devanagariMainBlockCmapCount: 0, sha256: '1c4a79b9a1e8619ca040ed552e3c14af533a6a851dca721e3956c24a4b5b78fd'}),
 ] as const);
 
 export const LAB_MAX_CASES = 128;

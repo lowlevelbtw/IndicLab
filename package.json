@@ -1,6 +1,6 @@
 {
   "name": "indiclab",
-  "version": "0.1.0-alpha.11",
+  "version": "0.1.0-alpha.12",
   "private": true,
   "description": "Candidate-only application-level regression harness for Indian-language software",
   "type": "module",
@@ -58,7 +58,9 @@
     "KNOWN_LIMITATIONS.md",
     "docs/12-release-gates.md",
     "docs/packet05-ci.md",
-    "docs/05-ci-release.md"
+    "docs/05-ci-release.md",
+    "corpus/primary-category-allocation.json",
+    "docs/13-synthetic-screenshot-evidence.md"
   ],
   "scripts": {
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",

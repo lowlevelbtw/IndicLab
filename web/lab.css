@@ -1,6 +1,7 @@
 @font-face { font-family: "IndicLab Sans Devanagari"; src: url("/fonts/NotoSansDevanagari-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
 @font-face { font-family: "IndicLab Serif Devanagari"; src: url("/fonts/NotoSerifDevanagari-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
 @font-face { font-family: "IndicLab Main Block Control"; src: url("/fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "IndicLab Latin Control"; src: url("/fonts/IndicLabLatinControl-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
 body { font: 16px/1.5 system-ui,sans-serif; color: #172334; background: #eef3f7; margin: 0; }
 main { max-width: 960px; margin: 0 auto; padding: 20px; }
 section { margin: 20px 0; padding: 16px; background: white; border: 1px solid #b8c9d7; border-radius: 5px; }
@@ -13,7 +14,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 #rendering { display:grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 8px; }
 .sample { font: 24px/1.5 "IndicLab Sans Devanagari",sans-serif; border:1px solid #9ba9b5; box-sizing: border-box; width: 144px; padding: 4px; min-height: 36px; white-space: normal; overflow-wrap: normal; word-break: normal; letter-spacing: normal; overflow: visible; }
 .sample.serif { font-family: "IndicLab Serif Devanagari",serif; }
-.sample.fallback { font-family: "IndicLab Main Block Control","IndicLab Sans Devanagari",sans-serif; }
+.sample.fallback { font-family: "IndicLab Latin Control","IndicLab Sans Devanagari",sans-serif; }
+.sample.main-block-fallback { font-family: "IndicLab Main Block Control","IndicLab Sans Devanagari",sans-serif; }
 .sample.anywhere { overflow-wrap: anywhere; }
 .sample.break-all { word-break: break-all; }
 .sample.spacing { letter-spacing: 2px; }

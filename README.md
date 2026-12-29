@@ -1,7 +1,7 @@
 # IndicLab
 
 Candidate-only application-level regression harness for Indian-language software,
-starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.11); not a
+starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.12); not a
 published release.** 67 unreviewed case IDs, 60 distinct exact scalar sequences, 26 machine assertion candidates, 41 observations. No native-speaker review or real IME evidence. Stable mode
 refuses all candidate corpora.
 
@@ -70,7 +70,7 @@ and install the tarball using its actual absolute path:
 
 ```sh
 npm init -y
-npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.11.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/indiclab-0.1.0-alpha.12.tgz
 npm exec --offline -- indiclab --version
 ```
 
@@ -179,3 +179,7 @@ download, shell, or arbitrary remote asset; missing executable reports unavailab
 
 See [HarfBuzz workflow](docs/11-harfbuzz.md). Glyph reports are observations, not
 universal glyph IDs, pixel equality, native typography approval or engine conformance.
+
+### Opt-in synthetic screenshot evidence
+
+With an explicitly installed pinned Playwright engine, `node dist/cli/index.js lab --allow-seed-draft --engine all --screenshots --out screenshot-report.json` captures only the fixed rendering grids of the shipped synthetic shaping, fallback and wrapping fixtures. No custom corpus or arbitrary page is accepted for screenshot capture. Each bounded PNG includes its SHA-256, case digest, and exact engine/font/viewport metadata. See [screenshot and Latin-control evidence](docs/13-synthetic-screenshot-evidence.md). No visual or linguistic correctness, physical IME or branded-browser claim follows.

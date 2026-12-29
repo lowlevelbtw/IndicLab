@@ -34,7 +34,7 @@ import {
   validateCaseEntry,
 } from './validation.js';
 
-export const TOOL_VERSION = '0.1.0-alpha.11';
+export const TOOL_VERSION = '0.1.0-alpha.12';
 
 const VALID_CATEGORY_SET = new Set<string>(PROBE_CATEGORIES);
 const VALID_PROFILE_SET = new Set<string>(SUPPORTED_PROFILES);

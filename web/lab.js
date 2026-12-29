@@ -8,7 +8,7 @@ let omittedEvents = 0;
 let traceSource = 'manual-keyboard';
 let activeCase;
 let data;
-const variantNames = ['normal','serif','fallback','anywhere','break-all','spacing','narrow-height','ellipsis','first-letter'];
+const variantNames = ['normal','serif','fallback','main-block-fallback','anywhere','break-all','spacing','narrow-height','ellipsis','first-letter'];
 const textFromScalars = fixture => String.fromCodePoint(...fixture.scalars.map(hex => Number.parseInt(hex,16)));
 const units = value => Array.from({length: value.length}, (_, i) => value.charCodeAt(i).toString(16).toUpperCase().padStart(4,'0'));
 const scalarHex = value => Array.from(value, ch => ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'));
