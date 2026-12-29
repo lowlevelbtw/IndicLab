@@ -1,0 +1,22 @@
+# Additional application-component checks (2026-12-29)
+
+These are scoped local, read-only, synthetic observations by a separate investigation; no maintainer contact, issue/comment/PR, production service, direct product feedback, independent human review, or adoption claim. Exact Node v24.24.0, ICU78.3, Unicode17. Candidate corpus 67 IDs / 60 deduplicated scalar arrays, original corpus Git blob 09a4bc5c5178db7f63f1e4f26290da3d421b1499ce77b30b064dcfb1e803a759. Native engine reference is an observation, not independent Unicode18 standards conformance.
+
+| Component | Exact source | Scoped checks | Observed mismatches |
+|---|---|---:|---:|
+| Slate 0.148.4 | [4ba7a4534d6ac1b791ae2b2f815af0ae81928071](https://github.com/ianstormtaylor/slate/tree/4ba7a4534d6ac1b791ae2b2f815af0ae81928071) | 1,124 | 0 |
+| umaki 0.17.0 | commit 74c263821da03060c2a0465616d5433308a13c6d | 2,135 | 0 |
+| assistant-ui react-ink 0.0.60 | [a1d791d49eea5603e7cff28af0ac9f3c0d6f9080](https://github.com/assistant-ui/assistant-ui/tree/a1d791d49eea5603e7cff28af0ac9f3c0d6f9080) | 2,340 | 0 |
+| family-hub | commit f1da94373ebe9b04df3ec7444ae527106fd072ad | 354 | 0 |
+| **Total** | 4 pinned components | **5,953** | **0** |
+
+No raw full execution log was retained as a repository artifact; the independent agent directly reported completed zero-exit executions and exact checks below. The local TypeScript modules were transformed using Node's `stripTypeScriptTypes(src,{mode:'transform'})` and loaded as data: ESM; assistant-ui exact reducer in `node --experimental-vm-modules --input-type=module` used `vm.SourceTextModule` and throwing controls for unused React and string-width imports.
+
+- Slate `packages/slate/src/utils/string.ts` SHA-256 214ba5f75d3afb86b75ae82ca45f9b9e530906aed43155ee9de8556a1c8f21be, Git blob 41f9bf1691c3e578c9ac8717b7687e636ff25d17. 108 curated + 896 Devanagari-block adjacent cases for forward/reverse `getCharacterDistance` full splitting compared to Intl.Segmenter('hi'); 120 more calls to IndicLab verifyChunks with grapheme budget 1 on 60 deduplicated arrays in the two directions.
+- umaki `src/libs/transform/truncate.ts` SHA-256 e5615fd8acf35e47358a6393417538fa9f3e660826bd8caf2f4e57a5385f5, Git blob 28d641bd25b4822cd23a19fb2552aedd37d4d4b8; `_split-graphemes.ts` SHA-256 56fab62d7cae8b224abddb9e485a1ef01623d7e447845465955285aeb2c5be4c, blob 7346655256b508e94fe8bac77122ce02647199de. 1,848 exact prefix/omission and budget comparisons on 108 strings × markers/budgets; 287 no-suffix actual IndicLab checkAppTextTarget exactTruncation calls on 60 distinct corpus arrays across budgets, including independently computed expected prefix. The stub roundtrip callback is not recovery evidence.
+- assistant-ui `packages/react-ink/src/primitives/textInput/useTextBuffer.ts` SHA-256 0a8126a899b7a39979518b0fa6c009d78b2fb99fdc6dc1ac67760cb34929958b, blob 0e13af0fc55431b74fb7a2b89d95790447ef88f3: 2,340 horizontal edit and word-stepping checks at valid UTF-16 EGC boundaries; exact text/cursor for first four actions, boundary for word moves. No usage through actual UI.
+- family-hub `src/family_hub/web/static/common.js` blob 7198952e4cdace714898e92a9e79b2f475d15e68: exact two pure functions excerpt from `function oskGraphemeBackLen` to before recent-used emoji list, SHA-256 2c69e1f45f44e2fd3f7573df5ba04e59562633b594355ee1aad5f1ea14c8cff5. 354 calls `oskApplyKey(s,q,q,'Backspace',{})` at valid caret boundaries, expecting deletion from prior EGC boundary to q; documented fallback incomplete, no new defect counted.
+
+Curated synthetic list: `['क','कि','की','कु','क़','क़','क्ष','ज्ञ','त्र','श्र','क्‍ष','क्‌ष','क्षि','हिन्दी','नमस्ते','हड्डियाँ','प्रार्थना','कर्म','क्‍षि','क्‌षि','अँ','अः','कॄ','कॎ','कॏ','कॕ','कॖ','कॗ','क॑','क॒','क॓','क॔','क्॑ष','क़्॑ष','क्॒ष','क्‍॑ष']` (36 strings). Slate/umaki/family-hub expand each v into [v,'A'+v+'B',v+'क']; Slate additionally for every cp U+0900..097F and x=String.fromCodePoint(cp) uses ['क'+x,x+'क','क्'+x+'ष','क'+x+'्ष','क्'+x+'षि','क्'+x+'्ष','क्'+x+'‍ष']. Umaki markers ['…','...','','क्षि'], budgets 0..graphemeCount+1. Assistant-ui uses [v,'A'+v+'B',v+' क'] with all valid UTF16 EGC boundaries and move-left/right, delete-backward/forward, move-word-left/right actions.
+
+**G7 remains PARTIAL: zero of two independently confirmed newly uncovered application defects; no independent IndicLab developer feedback.** Negative findings do not prove absence of defects. Prior five components, public feedback threads and segmentation libraries remain separately documented.

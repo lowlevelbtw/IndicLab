@@ -58,7 +58,7 @@ try {
   const execCli = args => spawnSync(process.execPath,[cliBin,...args],{cwd:consumerDir,encoding:'utf8'});
   const helpRun = execCli(['--help']);
   assert.equal(helpRun.status, 0, `CLI --help failed: ${helpRun.stderr}`);
-  assert.match(helpRun.stdout, /IndicLab 0\.1\.0-alpha\.11/);
+  assert.match(helpRun.stdout, /IndicLab 0\.1\.0-alpha\.12/);
 
   const stableRefuse = execCli(['validate']);
   assert.equal(stableRefuse.status, 2, 'Default stable mode must refuse candidate seed');
