@@ -1,0 +1,6 @@
+scalars 250000 0 46608ms
+normalization 100000 0 81006ms
+truncation 300000 0 125534ms
+chunks 300000 0 175836ms
+serialization 40000 0 3209ms
+runner 10000 0 10193ms

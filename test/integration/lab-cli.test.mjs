@@ -21,6 +21,9 @@ describe('Browser lab CLI integration',()=>{
       [['--engine','safari'],'INVALID_BROWSER_ENGINE'],
       [['--out','report.json'],'INVALID_LAB_OUTPUT'],
       [['--engine','chromium','--out-dir','.'],'INVALID_LAB_OUTPUT'],
+      [['--screenshots'],'INVALID_LAB_SCREENSHOTS'],
+      [['--engine','chromium','--screenshots','--corpus','corpus/hi-Deva.candidate.json'],'INVALID_LAB_SCREENSHOTS'],
+      [['--engine','chromium','--screenshots','--case','EDT-001'],'BROWSER_LAB_INVALID'],
     ]){
       const r=run(['lab','--allow-seed-draft',...args]);assert.equal(r.status,2);assert.match(r.stderr,new RegExp(code));
     }
@@ -32,6 +35,8 @@ describe('Browser lab CLI integration',()=>{
       const r=run(['lab','--allow-seed-draft','--case','EDT-001','--engine','chromium','--out',out,'--out-dir',temp]);
       const report=JSON.parse(fs.readFileSync(out,'utf8'));
       assert.equal(report.kind,'browser-lab');
+      assert.equal(Object.hasOwn(report,'screenshotEvidence'),false);
+      assert.equal(Object.hasOwn(report.engines[0],'screenshots'),false);
       assert.equal(r.status,report.exitCode);
       assert.equal(report.engines.length,1);
       assert.equal(report.engines[0].engine,'chromium');

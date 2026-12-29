@@ -5,9 +5,9 @@ These are scoped local, read-only, synthetic observations by a separate investig
 | Component | Exact source | Scoped checks | Observed mismatches |
 |---|---|---:|---:|
 | Slate 0.148.4 | [4ba7a4534d6ac1b791ae2b2f815af0ae81928071](https://github.com/ianstormtaylor/slate/tree/4ba7a4534d6ac1b791ae2b2f815af0ae81928071) | 1,124 | 0 |
-| umaki 0.17.0 | commit 74c263821da03060c2a0465616d5433308a13c6d | 2,135 | 0 |
+| umaki 0.17.0 | [74c263821da03060c2a0465616d5433308a13c6d](https://github.com/TsubasaHiga/umaki/tree/74c263821da03060c2a0465616d5433308a13c6d) | 2,135 | 0 |
 | assistant-ui react-ink 0.0.60 | [a1d791d49eea5603e7cff28af0ac9f3c0d6f9080](https://github.com/assistant-ui/assistant-ui/tree/a1d791d49eea5603e7cff28af0ac9f3c0d6f9080) | 2,340 | 0 |
-| family-hub | commit f1da94373ebe9b04df3ec7444ae527106fd072ad | 354 | 0 |
+| family-hub | [f1da94373ebe9b04df3ec7444ae527106fd072ad](https://github.com/drench44/family-hub/tree/f1da94373ebe9b04df3ec7444ae527106fd072ad) | 354 | 0 |
 | **Total** | 4 pinned components | **5,953** | **0** |
 
 No raw full execution log was retained as a repository artifact; the independent agent directly reported completed zero-exit executions and exact checks below. The local TypeScript modules were transformed using Node's `stripTypeScriptTypes(src,{mode:'transform'})` and loaded as data: ESM; assistant-ui exact reducer in `node --experimental-vm-modules --input-type=module` used `vm.SourceTextModule` and throwing controls for unused React and string-width imports.

@@ -1,0 +1,25 @@
+{
+  "sha256": "1c4a79b9a1e8619ca040ed552e3c14af533a6a851dca721e3956c24a4b5b78fd",
+  "bytes": 23560,
+  "unicodeTables": [
+    {
+      "platformID": 0,
+      "encodingID": 3,
+      "format": 4,
+      "count": 95,
+      "minHex": "0x20",
+      "maxHex": "0x7e"
+    },
+    {
+      "platformID": 3,
+      "encodingID": 1,
+      "format": 4,
+      "count": 95,
+      "minHex": "0x20",
+      "maxHex": "0x7e"
+    }
+  ],
+  "devanagari": 0,
+  "exactAsciiCoverage": true,
+  "fontTools": "4.61.1"
+}

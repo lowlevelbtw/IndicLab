@@ -16,7 +16,7 @@
 
 **Original text-performance target:** [enforced two-CPU diagnostic](packet05-original-performance.md) passed three independent processes of 60 distinct synthetic text assertions each; worst measured after-startup time was 19.061 ms versus the proposed 2,000 ms target. The actual candidate-corpus text selection remains 26 assertions, with the Unicode 17 version gates intact. This is measured performance evidence, not reviewed corpus coverage.
 
-**Additional synthetic simulation:** [One-million-case execution](packet05-million-simulation.md) completed with zero mismatches on the exact alpha.11 source using Node 24.24.0 / Unicode 17.0. It exercises scalar conversion, native diagnostics, truncation and chunk policy, serialization and runner version gates. It does not change the human review, physical IME, independent application usefulness or release-signoff gates.
+**Additional synthetic simulation:** [One-million-case execution](packet05-million-simulation.md) completed with zero mismatches on the exact alpha.11 source using Node 24.24.0 / Unicode 17.0. It exercises scalar conversion, native diagnostics, truncation and chunk policy, serialization and runner version gates. It does not change the human review, physical IME, independent application usefulness or release-signoff gates. The separate [alpha.12 three-seed execution](../evidence/alpha12-three-seed-simulation-2026-12-29/README.md) ran three additional million generated cases (zero mismatches), with 470 independently verified screenshot-selection guard controls.
 
 ## Local development checks
 

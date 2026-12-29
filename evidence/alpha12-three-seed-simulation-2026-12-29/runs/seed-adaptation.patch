@@ -1,0 +1,30 @@
+--- scripts/million-simulation.mjs
++++ scripts/three-seed-simulation.mjs
+@@ -12,7 +12,8 @@
+ import { runCases } from '../dist/core/runner.js';
+ import { escapeXml, formatReport } from '../dist/reporters/index.js';
+ 
+-const seed = 0x20261229;
++const seed = Number(process.env.INDICLAB_SIM_SEED ?? '0x20261229');
++assert(Number.isSafeInteger(seed) && seed > 0 && seed <= 0xffffffff, 'seed must be a nonzero uint32');
+ let state = seed;
+ function random(n) {
+   state ^= state << 13; state ^= state >>> 17; state ^= state << 5;
+@@ -40,7 +41,7 @@
+     } else parts.push(String.fromCharCode(0x0900 + random(128)));
+   }
+   // Distinguish otherwise repeated inputs without human-language semantics.
+-  const tag = '|' + i.toString(36) + '|';
++  const tag = '|' + seed.toString(36).slice(-2) + '-' + i.toString(36) + '|';
+   return i % 2 ? tag + parts.join('') : parts.join('') + tag;
+ }
+ function segmentBounds(s) {
+@@ -187,7 +188,7 @@
+ const baseCases=['normalization','grapheme','truncation'].map(c=>cases.find(x=>x.category===c));
+ const t=performance.now();
+ for(let i=0;i<limit(10000);i++){
+-  const c=structuredClone(baseCases[random(3)]); c.purpose+=' synthetic simulation '+i;
++  const c=structuredClone(baseCases[random(3)]); c.purpose+=' synthetic simulation '+seed+'-'+i;
+   const versions=[null,'17.0','18.0.0'], v=versions[random(3)], strict=versions[random(3)];
+   const capability=random(4)!==0, kind=random(4);
+   const supplied=kind===0 ? 'error':kind===1?'unsupported':'assertion';

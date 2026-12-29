@@ -32,6 +32,11 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: node scripts/million-simulation.mjs 1000
+      - name: Varied-seed synthetic regression smoke
+        run: |
+          for seed in 0x20261230 0x20261231 0x20261232; do
+            INDICLAB_SIM_SEED="$seed" node scripts/three-seed-simulation.mjs 1000
+          done
       - run: npm run pack:smoke
         env:
           PREVIEW_ARTIFACT_DIR: ${{ matrix.node == '24.24.0' && format('{0}/indiclab-preview', runner.temp) || '' }}

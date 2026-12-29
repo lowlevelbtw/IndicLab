@@ -1,0 +1,23 @@
+{
+  "scope": "Exact browser opt-in/selection/pinned-fixture guards; abort-before-engine positive controls, zero actual browser executions. Metadata and actual font hash checked separately.",
+  "attempts": 470,
+  "outcomes": {
+    "successControls": 236,
+    "rejected": 234
+  },
+  "observations": 41,
+  "rendering": 26,
+  "allocation": {
+    "normalization": 8,
+    "grapheme": 9,
+    "input": 5,
+    "shaping": 8,
+    "editing": 7,
+    "truncation": 8,
+    "fallback": 6,
+    "wrapping": 9
+  },
+  "uniqueSequences": 60,
+  "fonts": 4,
+  "corpusSha256": "3205e8481bf7c0f3c206818a315e472d24b6dd4389b050491809cf3ad01b0f3e"
+}
