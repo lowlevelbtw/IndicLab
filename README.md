@@ -1,28 +1,18 @@
-<p align="center">
-  <img src="assets/wordmark.svg" alt="IndicLab" width="350">
-</p>
+# IndicLab
 
-<p align="center">Regression testing for Hindi and Devanagari text in web applications.</p>
+**Unicode regression tests for Hindi and Devanagari.**
 
-<p align="center">
-  <a href="https://github.com/lowlevelbtw/IndicLab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/lowlevelbtw/IndicLab/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-466995"></a>
-</p>
+Know where text can split without breaking what the reader sees. IndicLab checks
+round trips, normalization, grapheme boundaries, truncation and chunking against
+explicit expectations.
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#browser-lab">Browser Lab</a> ·
-  <a href="#documentation">Documentation</a>
-</p>
+[Quick start](#quick-start) · [Browser lab](#browser-lab) · [Development guide](docs/DEVELOPMENT_GUIDE.md)
 
-A character count, byte limit or chunking function can break Indic text while its
-tests still pass. IndicLab checks the application behavior against explicit
-Unicode sequences and boundary expectations.
+![A verified chunking example: the original text reassembles, but the chunk boundary splits a grapheme.](assets/readme-specimen.svg)
 
-## See it fail
+<a id="see-it-fail"></a>
 
-For the input `क्षि😀`, the following chunks reassemble correctly and fit
-the byte budget, but split the first cluster at scalar offset 2.
+### One test, three different answers
 
 ```js
 import { verifyChunksByBoundaries } from './dist/index.js';
@@ -32,18 +22,11 @@ const result = verifyChunksByBoundaries(
 );
 ```
 
-```json
-{
-  "reassembled": true,
-  "preservesClusters": false,
-  "withinBudget": true,
-  "invalidBoundaryOffsets": [2]
-}
-```
+The example fits the byte budget and reassembles correctly, but the caller's
+boundary expectations identify scalar offset 2 as invalid. The illustration
+summarizes the actual result; it is not a rendering-conformance claim.
 
-The boundary list is explicitly supplied by the caller. The excerpt above comes
-from running the example against the current source; the full report includes
-chunk offsets and over-budget indexes.
+[Build and test history](https://github.com/lowlevelbtw/IndicLab/actions)
 
 ## Quick start
 
