@@ -1,9 +1,33 @@
-# IndicLab
+<h1 align="center">IndicLab</h1>
+<p align="center"><strong>Test the text your users actually type.</strong></p>
+<p align="center">An application-level regression harness for Indian-language software, starting with Hindi and Devanagari.</p>
 
-Candidate-only application-level regression harness for Indian-language software,
-starting with Hindi / Devanagari. **Development preview (0.1.0-alpha.12); not a
-published release.** 67 unreviewed case IDs, 60 distinct exact scalar sequences, 26 machine assertion candidates, 41 observations. No native-speaker review or real IME evidence. Stable mode
-refuses all candidate corpora.
+<p align="center">
+  <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square"></a>
+  <img alt="Development preview alpha.12" src="https://img.shields.io/badge/preview-0.1.0--alpha.12-orange?style=flat-square">
+</p>
+
+## What is IndicLab?
+
+A string can display as a single visible cluster while containing several Unicode
+code points. When an application truncates text by bytes or splits it at the wrong
+boundary, the result can lose part of a character or change what a user sees.
+
+IndicLab gives developers a way to reproduce and investigate those problems with
+exact Unicode sequences, independent expectations and explicit runtime versions.
+Start with normalization, grapheme boundaries and truncation. Use the optional
+Browser Lab for observations of editing, rendering and layout.
+
+- Check exact text roundtrips and independently specified cluster boundaries.
+- Check truncation and chunking against byte, code-point, UTF-16 and grapheme budgets.
+- Run pinned Unicode test data and report runtime version mismatches separately.
+- Export diagnostics as JSON or JUnit for review.
+
+**Development preview (0.1.0-alpha.12):** the shipped corpus has 67 unreviewed
+case IDs and 60 distinct exact scalar sequences, including 26 machine assertion
+candidates and 41 observations. Native-speaker review and real IME testing remain
+outstanding. Stable mode refuses all candidate corpora. This is not a published
+release or a claim of linguistic, visual or Unicode conformance.
 
 ## Quick start
 Node.js 22+ is required; this checkpoint ran on Node 24.24.0 / ICU 78.3 /
