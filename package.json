@@ -42,6 +42,8 @@
     "schemas/fixture.schema.json",
     "docs/04-corpus-review.md",
     "README.md",
+    "assets/indiclab-hero.webp",
+    "evidence/synthetic-browser-screenshots-2026-12-29/screenshots/chromium-SHP-005-r1.png",
     "LICENSE",
     "NOTICE.md",
     "vendor/unicode",

@@ -49,6 +49,12 @@ try {
   assert.ok(fs.existsSync(path.join(installedRoot,'web','index.html')));
   assert.ok(fs.existsSync(path.join(installedRoot,'web','fonts','manifest.json')));
   assert.ok(fs.existsSync(path.join(installedRoot,'docs','09-browser-lab.md')));
+  // Keep README images available to unpacked/offline consumers.
+  for (const image of ['assets/indiclab-hero.webp', 'evidence/synthetic-browser-screenshots-2026-12-29/screenshots/chromium-SHP-005-r1.png']) {
+    assert.ok(fs.existsSync(path.join(installedRoot, image)), `Missing README image: ${image}`);
+    assert.deepEqual(fs.readFileSync(path.join(installedRoot, image)),
+      fs.readFileSync(path.join(projectRoot, image)), `Packaged README image differs: ${image}`);
+  }
   for (const doc of ['CHANGELOG.md', 'KNOWN_LIMITATIONS.md', 'docs/12-release-gates.md', 'docs/05-ci-release.md', 'docs/packet05-ci.md']) assert.ok(fs.existsSync(path.join(installedRoot, doc)), `Missing release metadata: ${doc}`);
   assert.equal(fs.existsSync(path.join(consumerDir,'node_modules','playwright')),false,'Optional browser peer should not be installed automatically.');
 

@@ -1,14 +1,25 @@
-# IndicLab
+<p align="center">
+  <img src="assets/indiclab-hero.webp" alt="Three letterpress-inspired blocks joining along a typesetting rule" width="760">
+</p>
 
-**Unicode regression tests for Hindi and Devanagari.**
+<h1 align="center">IndicLab</h1>
 
-Know where text can split without breaking what the reader sees. IndicLab checks
-round trips, normalization, grapheme boundaries, truncation and chunking against
-explicit expectations.
+<p align="center"><strong>Test the text your users actually type.</strong></p>
 
-[Quick start](#quick-start) · [Browser lab](#browser-lab) · [Development guide](docs/DEVELOPMENT_GUIDE.md)
+<p align="center">Unicode regression tests for Hindi and Devanagari in web applications.</p>
 
-![A verified chunking example: the original text reassembles, but the chunk boundary splits a grapheme.](assets/readme-specimen.svg)
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#browser-lab">Browser lab</a> ·
+  <a href="https://github.com/lowlevelbtw/IndicLab/blob/main/docs/DEVELOPMENT_GUIDE.md">Development guide</a> ·
+  <a href="https://github.com/lowlevelbtw/IndicLab/actions">CI</a>
+</p>
+
+---
+
+A string can contain several Unicode code points even when it looks like one
+character. IndicLab tests round trips, normalization, grapheme boundaries,
+truncation and chunking against explicit expectations.
 
 <a id="see-it-fail"></a>
 
@@ -23,8 +34,7 @@ const result = verifyChunksByBoundaries(
 ```
 
 The example fits the byte budget and reassembles correctly, but the caller's
-boundary expectations identify scalar offset 2 as invalid. The illustration
-summarizes the actual result; it is not a rendering-conformance claim.
+boundary expectations identify scalar offset 2 as invalid. The result is from a real execution against the current source; it is not a rendering-conformance claim.
 
 [Build and test history](https://github.com/lowlevelbtw/IndicLab/actions)
 
@@ -66,7 +76,7 @@ Open the printed loopback URL to inspect sample controls.
   <img src="evidence/synthetic-browser-screenshots-2026-12-29/screenshots/chromium-SHP-005-r1.png" alt="Actual IndicLab Browser Lab capture showing the same Devanagari text in ten layout and font conditions." width="700">
 </p>
 
-One of the committed synthetic Chromium captures. The [browser evidence](evidence/synthetic-browser-screenshots-2026-12-29/README.md)
+One of the committed synthetic Chromium captures. The [browser evidence](https://github.com/lowlevelbtw/IndicLab/blob/main/evidence/synthetic-browser-screenshots-2026-12-29/README.md)
 covers 234 captures across Chromium, Firefox and WebKit, including repeat checks.
 The images are observations, not approval of visual or linguistic correctness.
 
@@ -76,7 +86,7 @@ The images are observations, not approval of visual or linguistic correctness.
 - [Browser diagnostics](docs/09-browser-lab.md)
 - [Corpus review](docs/04-corpus-review.md)
 - [Release gates](docs/12-release-gates.md)
-- [Contributing](CONTRIBUTING.md)
+- [Contributing](https://github.com/lowlevelbtw/IndicLab/blob/main/CONTRIBUTING.md)
 
 ## Project status
 
@@ -85,7 +95,7 @@ case IDs covering 60 distinct sequences. Native-speaker review and real IME
 evidence are outstanding; stable mode refuses the unreviewed corpus. Results do
 not establish complete Unicode conformity.
 
-See the [project state](PROJECT_STATE.md) and [known limitations](KNOWN_LIMITATIONS.md)
+See the [project state](https://github.com/lowlevelbtw/IndicLab/blob/main/PROJECT_STATE.md) and [known limitations](KNOWN_LIMITATIONS.md)
 for the current version, evidence and outstanding checks.
 
 Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE.md) for third-party assets.
