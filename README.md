@@ -40,62 +40,34 @@ boundary expectations identify scalar offset 2 as invalid. The result is from a 
 
 ## Quick start
 
-Requires Node.js 22 or newer. Build from source; there is no registry package.
+You need Node.js 22 or newer.
 
 ```bash
 git clone https://github.com/lowlevelbtw/IndicLab.git
 cd IndicLab
 npm ci --ignore-scripts --no-audit --no-fund
 npm run build
-node dist/cli/index.js list --allow-seed-draft --profile hi-Deva
 node dist/cli/index.js run --allow-seed-draft --category normalization
 ```
 
-The shipped corpus is a candidate set, so draft execution is explicit. A runtime
-version mismatch reports an incomplete result rather than a pass.
+The corpus is still under review. Draft execution is explicit.
 
-## What you can test
-
-| Check | Use it for |
-| --- | --- |
-| Exact roundtrip | Detect unexpected normalization or text loss. |
-| Grapheme boundaries | Check where text is allowed to split. |
-| Truncation and chunking | Apply byte, UTF-16, scalar and grapheme budgets. |
-| Unicode data suites | Compare against pinned published test rows. |
-| Browser diagnostics | Inspect editing, shaping, wrapping and fallback observations. |
-
-## Browser Lab
+## Browser lab
 
 ```bash
 node dist/cli/index.js lab --allow-seed-draft
 ```
 
-Open the printed loopback URL to inspect sample controls.
+Open the printed local URL to explore Devanagari text in browser controls.
 
-<p align="center">
-  <img src="evidence/synthetic-browser-screenshots-2026-12-29/screenshots/chromium-SHP-005-r1.png" alt="Actual IndicLab Browser Lab capture showing the same Devanagari text in ten layout and font conditions." width="700">
-</p>
+[View a real browser lab screenshot](evidence/synthetic-browser-screenshots-2026-12-29/screenshots/chromium-SHP-005-r1.png).
 
-One of the committed synthetic Chromium captures. The [browser evidence](https://github.com/lowlevelbtw/IndicLab/blob/main/evidence/synthetic-browser-screenshots-2026-12-29/README.md)
-covers 234 captures across Chromium, Firefox and WebKit, including repeat checks.
-The images are observations, not approval of visual or linguistic correctness.
+[Browser results](https://github.com/lowlevelbtw/IndicLab/blob/main/evidence/synthetic-browser-screenshots-2026-12-29/README.md) are diagnostic observations, not proof of linguistic correctness.
 
-## Documentation
+## Learn more
 
-- [Application integration, CLI and development](https://github.com/lowlevelbtw/IndicLab/blob/main/docs/DEVELOPMENT_GUIDE.md)
-- [Browser diagnostics](docs/09-browser-lab.md)
+- [Development guide](https://github.com/lowlevelbtw/IndicLab/blob/main/docs/DEVELOPMENT_GUIDE.md)
 - [Corpus review](docs/04-corpus-review.md)
-- [Release gates](docs/12-release-gates.md)
-- [Contributing](https://github.com/lowlevelbtw/IndicLab/blob/main/CONTRIBUTING.md)
+- [Project status](https://github.com/lowlevelbtw/IndicLab/blob/main/docs/PROJECT_STATE.md) · [Limitations](KNOWN_LIMITATIONS.md)
 
-## Project status
-
-IndicLab is available as development source. Its candidate corpus contains 67
-case IDs covering 60 distinct sequences. Native-speaker review and real IME
-evidence are outstanding; stable mode refuses the unreviewed corpus. Results do
-not establish complete Unicode conformity.
-
-See the [project state](https://github.com/lowlevelbtw/IndicLab/blob/main/PROJECT_STATE.md) and [known limitations](KNOWN_LIMITATIONS.md)
-for the current version, evidence and outstanding checks.
-
-Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE.md) for third-party assets.
+Build from source; the package has not been published. [Apache 2.0](LICENSE).
