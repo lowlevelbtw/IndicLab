@@ -60,7 +60,7 @@ node dist/cli/index.js lab --allow-seed-draft
 
 Open the printed local URL to explore Devanagari text in browser controls.
 
-[View a real browser lab screenshot](evidence/synthetic-browser-screenshots-2026-12-29/screenshots/chromium-SHP-005-r1.png).
+[View a real browser lab screenshot](https://github.com/lowlevelbtw/IndicLab/blob/main/evidence/synthetic-browser-screenshots-2026-12-29/screenshots/chromium-SHP-005-r1.png).
 
 [Browser results](https://github.com/lowlevelbtw/IndicLab/blob/main/evidence/synthetic-browser-screenshots-2026-12-29/README.md) are diagnostic observations, not proof of linguistic correctness.
 
